@@ -5,6 +5,7 @@ namespace App\Tests\Controller;
 use App\Entity\User;
 use App\Enum\UserRole;
 use Doctrine\Bundle\DoctrineBundle\Registry;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -12,6 +13,11 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class UserControllerTest extends WebTestCase
 {
+    /**
+     * The users the tests create; removed after each test, so the next run starts clean.
+     */
+    private const array CREATED_IDENTIFIERS = ['Testing', 'My Identifier', 'Value', 'Something New'];
+
     private KernelBrowser $client;
 
     private ObjectManager $manager;
@@ -45,6 +51,17 @@ final class UserControllerTest extends WebTestCase
         $user = $this->userRepository->findOneBy(['identifier' => 'admin']);
         $this->client->loginUser($user);
         $this->client->followRedirects();
+    }
+
+    protected function tearDown(): void
+    {
+        /** @var EntityManagerInterface $entityManager */
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->createQuery('DELETE FROM App\Entity\User u WHERE u.identifier IN (:identifiers)')
+            ->setParameter('identifiers', self::CREATED_IDENTIFIERS)
+            ->execute();
+
+        parent::tearDown();
     }
 
     public function testIndex(): void
