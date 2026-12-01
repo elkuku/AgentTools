@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 parameters:
     # Used when APP_STAGE is not set at all: production.
     app.stage_default: ''
