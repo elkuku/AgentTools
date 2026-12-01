@@ -31,6 +31,11 @@ $PHP $COMPOSER dump-env prod
 echo "**** Installing assets..."
 $PHP bin/console asset-map:compile
 
+# The migrations moved from DoctrineMigrations (migrations/) to App\Migrations (src/Migrations/).
+# Rename the executed ones first, or migrate would run them all again. Changes 0 rows once done.
+echo "**** Renaming the executed migrations to App\\Migrations..."
+$PHP bin/console dbal:run-sql "UPDATE doctrine_migration_versions SET version = 'App\Migrations\' || substring(version from 20) WHERE left(version, 19) = 'DoctrineMigrations\'" || exit 1
+
 echo "**** Executing db migrations..."
 $PHP bin/console doctrine:migrations:migrate -n
 

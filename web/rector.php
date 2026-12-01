@@ -12,6 +12,8 @@ return RectorConfig::configure()
     ])
     ->withSkip([
         __DIR__.'/tests/bootstrap.php',
+        // Executed migrations stay as they ran
+        __DIR__.'/src/Migrations',
     ])
     ->withPreparedSets(
         deadCode: true,
