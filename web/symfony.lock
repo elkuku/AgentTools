@@ -358,12 +358,12 @@
         ]
     },
     "symfony/telegram-notifier": {
-        "version": "8.1",
+        "version": "8.2",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
-            "version": "5.0",
-            "ref": "a3b62351bdaf9af180ffaf8a9c5ae0df70886abe"
+            "version": "8.2",
+            "ref": "35f1ed3f920ff446aa0e2a551d71de59d96accfe"
         }
     },
     "symfony/translation": {
