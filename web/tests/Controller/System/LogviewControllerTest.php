@@ -14,7 +14,11 @@ class LogviewControllerTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->logFile = \dirname(__DIR__, 3).'/var/log/deploy.log';
+        self::bootKernel();
+        $logFile = static::getContainer()->getParameter('app.test_deploy_log');
+        self::assertIsString($logFile);
+        $this->logFile = $logFile;
+        self::ensureKernelShutdown();
     }
 
     protected function tearDown(): void
