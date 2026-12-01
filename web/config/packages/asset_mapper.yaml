@@ -1,15 +1,11 @@
-framework:
-    asset_mapper:
-        # The paths to make available to the asset mapper.
-        paths:
-            assets/: ''
-            # The app's medal images, served as badges/… and custom_medals/… (MedalChecker)
-            ../app/app/src/main/res/drawable-nodpi: badges
-            ../app/app/src/main/assets/custom_medals: custom_medals
-        importmap_polyfill: false
-        missing_import_mode: strict
-
-when@prod:
-    framework:
-        asset_mapper:
-            missing_import_mode: warn
+# yaml-language-server: $schema=../schema.json
+asset_mapper:
+    # The paths to make available to the asset mapper.
+    paths:
+        assets/: ''
+        # The app's medal images, served as badges/… and custom_medals/… (MedalChecker)
+        ../app/app/src/main/res/drawable-nodpi: badges
+        ../app/app/src/main/assets/custom_medals: custom_medals
+    importmap_polyfill: false
+    metadata_dir: '%kernel.project_dir%/var/assets'
+    minimum_release_age: 604800
