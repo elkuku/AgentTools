@@ -50,6 +50,9 @@ class AgentStatApiTest extends WebTestCase
 
     private KernelBrowser $client;
 
+    /** How many notifier events there were before the last request: since Symfony 8.2 they add up over the requests of a test. */
+    private int $notifierEventsBefore = 0;
+
     protected function setUp(): void
     {
         $this->client = static::createClient();
@@ -364,6 +367,7 @@ class AgentStatApiTest extends WebTestCase
      */
     private function postJson(array $payload, ?string $googleId = self::GOOGLE_ID): void
     {
+        $this->notifierEventsBefore = \count(self::getNotifierEvents());
         $this->client->request(
             Request::METHOD_POST,
             '/api/agent-stats',
@@ -374,6 +378,7 @@ class AgentStatApiTest extends WebTestCase
 
     private function get(string $uri, ?string $googleId = self::GOOGLE_ID): void
     {
+        $this->notifierEventsBefore = \count(self::getNotifierEvents());
         $this->client->request(Request::METHOD_GET, $uri, server: $this->headers($googleId));
     }
 
@@ -435,7 +440,7 @@ class AgentStatApiTest extends WebTestCase
     {
         return \array_values(\array_map(
             static fn (MessageEvent $event): string => $event->getMessage()->getSubject(),
-            \array_filter(self::getNotifierEvents(), static fn (MessageEvent $event): bool => !$event->isQueued() && $transport === $event->getMessage()->getTransport()),
+            \array_filter(\array_slice(self::getNotifierEvents(), $this->notifierEventsBefore), static fn (MessageEvent $event): bool => !$event->isQueued() && $transport === $event->getMessage()->getTransport()),
         ));
     }
 }

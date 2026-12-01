@@ -8,7 +8,6 @@ use App\Controller\BaseController;
 use App\Enum\UserRole;
 use App\Form\StatsImportType;
 use App\Import\CsvImportJob;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -51,9 +50,7 @@ final class ImportStart extends BaseController
     {
         $errors = [];
         foreach ($form->getErrors(true) as $error) {
-            if ($error instanceof FormError) {
-                $errors[] = $error->getMessage();
-            }
+            $errors[] = $error->getMessage();
         }
 
         return $errors;
