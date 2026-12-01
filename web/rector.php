@@ -17,7 +17,6 @@ return RectorConfig::configure()
         deadCode: true,
         codeQuality: true,
         codingStyle: true,
-        earlyReturn: true
     )
     ->withAttributesSets(
         symfony: true,
