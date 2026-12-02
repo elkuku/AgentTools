@@ -20,7 +20,7 @@ agents:
     own_page: So sehen andere Benutzer dein Profil. Ändern kannst du es in deinem <a href="%url%">Profil</a>.
 
 footer:
-    made_with: Gemacht mit
+    made_with: Gemacht mit ❤️ und
     tagline: Ingress-Agentenstatistiken und Medaillen
     android_app: Android-App
     api_docs: API-Dokumentation

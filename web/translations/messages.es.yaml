@@ -20,7 +20,7 @@ agents:
     own_page: Así ven tu perfil otros usuarios. Cámbialo en tu <a href="%url%">perfil</a>.
 
 footer:
-    made_with: Hecho con
+    made_with: Hecho con ❤️ y
     tagline: estadísticas y medallas de agentes de Ingress
     android_app: App para Android
     api_docs: Documentación de la API

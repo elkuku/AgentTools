@@ -21,7 +21,7 @@ agents:
     own_page: This is how other users see your profile. Change it on your <a href="%url%">profile</a>.
 
 footer:
-    made_with: Made with
+    made_with: Made with ❤️ and
     tagline: Ingress agent stats and medals
     android_app: Android app
     api_docs: API docs
