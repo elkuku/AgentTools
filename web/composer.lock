@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7b68ed9d6e5a24435df2fea095932558",
+    "content-hash": "1f26862cb7e9fdca52d68db9cba582f4",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -2547,16 +2547,16 @@
         },
         {
             "name": "elkuku/kuku-sf-system-tools-bundle",
-            "version": "1.7.3",
+            "version": "1.7.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elkuku/SFSystemToolsBundle.git",
-                "reference": "97f96710673313e636c83c4a5a0247c2ee085414"
+                "reference": "cd1cdf9a6718b446c610050468d7eeba9920b5a2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/SFSystemToolsBundle/zipball/97f96710673313e636c83c4a5a0247c2ee085414",
-                "reference": "97f96710673313e636c83c4a5a0247c2ee085414",
+                "url": "https://api.github.com/repos/elkuku/SFSystemToolsBundle/zipball/cd1cdf9a6718b446c610050468d7eeba9920b5a2",
+                "reference": "cd1cdf9a6718b446c610050468d7eeba9920b5a2",
                 "shasum": ""
             },
             "require": {
@@ -2567,14 +2567,20 @@
                 "symfony/http-kernel": "^7.2|^8.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^12",
+                "php-cs-fixer/shim": "^3",
+                "phpstan/phpstan": "^2",
+                "phpstan/phpstan-phpunit": "^2",
+                "phpstan/phpstan-symfony": "^2",
+                "phpunit/phpunit": "^13",
+                "rector/rector": "^2",
                 "symfony/browser-kit": "^7.2|^8.0",
                 "symfony/console": "^7.2|^8.0",
                 "symfony/css-selector": "^7.2|^8.0",
                 "symfony/security-bundle": "^7.2|^8.0",
                 "symfony/twig-bundle": "^7.2|^8.0",
                 "symfony/yaml": "^7.2|^8.0",
-                "symplify/config-transformer": "^12.4"
+                "symplify/config-transformer": "^12.4",
+                "tomasvotruba/cognitive-complexity": "^1.3"
             },
             "suggest": {
                 "symfony/console": "For the About page",
@@ -2600,23 +2606,23 @@
             "description": "System tools for Symfony",
             "support": {
                 "issues": "https://github.com/elkuku/SFSystemToolsBundle/issues",
-                "source": "https://github.com/elkuku/SFSystemToolsBundle/tree/1.7.3"
+                "source": "https://github.com/elkuku/SFSystemToolsBundle/tree/1.7.5"
             },
-            "time": "2026-12-01T22:32:48+00:00",
-            "published-time": "2026-12-01T22:35:56+00:00"
+            "time": "2026-12-03T19:14:46+00:00",
+            "published-time": "2026-12-03T19:27:26+00:00"
         },
         {
             "name": "elkuku/symfony-utils",
-            "version": "0.6.1",
+            "version": "0.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elkuku/symfony-utils.git",
-                "reference": "89a1322714d8f9792e6d22ea5de7adc0306a04a5"
+                "reference": "81756fb1f7d12ff180fb5a5865453486b8edc37f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/89a1322714d8f9792e6d22ea5de7adc0306a04a5",
-                "reference": "89a1322714d8f9792e6d22ea5de7adc0306a04a5",
+                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/81756fb1f7d12ff180fb5a5865453486b8edc37f",
+                "reference": "81756fb1f7d12ff180fb5a5865453486b8edc37f",
                 "shasum": ""
             },
             "require": {
@@ -2669,10 +2675,10 @@
             "description": "Various Symfony Utilities",
             "support": {
                 "issues": "https://github.com/elkuku/symfony-utils/issues",
-                "source": "https://github.com/elkuku/symfony-utils/tree/0.6.1"
+                "source": "https://github.com/elkuku/symfony-utils/tree/0.6.2"
             },
-            "time": "2026-11-18T16:14:42+00:00",
-            "published-time": "2026-11-18T16:51:09+00:00"
+            "time": "2026-12-03T18:41:57+00:00",
+            "published-time": "2026-12-03T18:52:14+00:00"
         },
         {
             "name": "firebase/php-jwt",
@@ -11671,16 +11677,16 @@
         },
         {
             "name": "jawira/doctrine-diagram-bundle",
-            "version": "dev-main",
+            "version": "v2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jawira/doctrine-diagram-bundle.git",
-                "reference": "684ed413f964e982ab45252766aa2d955bf62d4f"
+                "reference": "1ed2a1776cde782d9ffdb3715f019bad59f61df4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jawira/doctrine-diagram-bundle/zipball/684ed413f964e982ab45252766aa2d955bf62d4f",
-                "reference": "684ed413f964e982ab45252766aa2d955bf62d4f",
+                "url": "https://api.github.com/repos/jawira/doctrine-diagram-bundle/zipball/1ed2a1776cde782d9ffdb3715f019bad59f61df4",
+                "reference": "1ed2a1776cde782d9ffdb3715f019bad59f61df4",
                 "shasum": ""
             },
             "require": {
@@ -11692,14 +11698,11 @@
                 "jawira/plantuml-client": "^1.0",
                 "jawira/plantuml-to-image": "^1.1",
                 "php": "^8.2",
-                "symfony/config": "^7.4 || ^8.0",
-                "symfony/console": "^7.4 || ^8.0",
-                "symfony/dependency-injection": "^7.4 || ^8.0",
-                "symfony/filesystem": "^7.4 || ^8.0",
-                "symfony/http-kernel": "^7.4 || ^8.0"
-            },
-            "conflict": {
-                "jawira/plantuml": "v1.2026.7.* || v1.2026.8.*"
+                "symfony/config": "^7.0 || ^8.0",
+                "symfony/console": "^7.0 || ^8.0",
+                "symfony/dependency-injection": "^7.0 || ^8.0",
+                "symfony/filesystem": "^7.0 || ^8.0",
+                "symfony/http-kernel": "^7.0 || ^8.0"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.42",
@@ -11713,7 +11716,6 @@
             "suggest": {
                 "jawira/plantuml": "Install PlantUML executable/jar with Composer."
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -11743,10 +11745,10 @@
             "support": {
                 "docs": "https://jawira.github.io/doctrine-diagram-bundle",
                 "issues": "https://github.com/jawira/doctrine-diagram-bundle/issues",
-                "source": "https://github.com/jawira/doctrine-diagram-bundle/tree/main"
+                "source": "https://github.com/jawira/doctrine-diagram-bundle/tree/v2.0.1"
             },
-            "time": "2026-11-23T12:52:53+00:00",
-            "published-time": "2026-11-23T12:52:58+00:00"
+            "time": "2026-10-21T08:28:10+00:00",
+            "published-time": "2026-10-21T08:32:38+00:00"
         },
         {
             "name": "jawira/doctrine-diagram-contracts",
@@ -16021,7 +16023,6 @@
     "aliases": [],
     "minimum-stability": "beta",
     "stability-flags": {
-        "jawira/doctrine-diagram-bundle": 20,
         "roave/security-advisories": 20
     },
     "prefer-stable": true,
