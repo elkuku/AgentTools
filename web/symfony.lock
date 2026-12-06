@@ -65,7 +65,7 @@
         "version": "1.2"
     },
     "elkuku/symfony-utils": {
-        "version": "0.8",
+        "version": "0.9",
         "recipe": {
             "repo": "github.com/elkuku/recipes",
             "branch": "main",
