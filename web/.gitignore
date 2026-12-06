@@ -34,3 +34,6 @@ phpstan.neon
 ###< php-cs-fixer/shim ###
 
 /docs/
+
+# The deployed commit, written by bin/deploy
+/sha.txt
