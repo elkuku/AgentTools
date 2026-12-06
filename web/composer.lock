@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1f26862cb7e9fdca52d68db9cba582f4",
+    "content-hash": "d2232305e906abf8c0ac4b9f0bdf6d77",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -2613,20 +2613,20 @@
         },
         {
             "name": "elkuku/symfony-utils",
-            "version": "0.6.2",
+            "version": "0.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elkuku/symfony-utils.git",
-                "reference": "81756fb1f7d12ff180fb5a5865453486b8edc37f"
+                "reference": "88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/81756fb1f7d12ff180fb5a5865453486b8edc37f",
-                "reference": "81756fb1f7d12ff180fb5a5865453486b8edc37f",
+                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26",
+                "reference": "88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1"
+                "php": ">=8.5"
             },
             "conflict": {
                 "doctrine/doctrine-bundle": "<2.5 || >=4.0",
@@ -2675,10 +2675,10 @@
             "description": "Various Symfony Utilities",
             "support": {
                 "issues": "https://github.com/elkuku/symfony-utils/issues",
-                "source": "https://github.com/elkuku/symfony-utils/tree/0.6.2"
+                "source": "https://github.com/elkuku/symfony-utils/tree/0.8.0"
             },
-            "time": "2026-12-03T18:41:57+00:00",
-            "published-time": "2026-12-03T18:52:14+00:00"
+            "time": "2026-12-05T19:31:06+00:00",
+            "published-time": "2026-12-05T19:33:56+00:00"
         },
         {
             "name": "firebase/php-jwt",

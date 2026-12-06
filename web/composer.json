@@ -13,7 +13,7 @@
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3",
         "elkuku/kuku-sf-system-tools-bundle": "^1.7",
-        "elkuku/symfony-utils": "^0.6",
+        "elkuku/symfony-utils": "^0.8",
         "google/apiclient": "^2.15",
         "league/commonmark": "^2.7",
         "nelmio/cors-bundle": "^2.6",
@@ -132,7 +132,11 @@
     "extra": {
         "symfony": {
             "allow-contrib": true,
-            "require": "8.*"
+            "require": "8.*",
+            "endpoint": [
+                "https://api.github.com/repos/elkuku/recipes/contents/index.json?ref=flex/main",
+                "flex://defaults"
+            ]
         }
     }
 }
