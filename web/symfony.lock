@@ -61,17 +61,18 @@
             "src/Migrations/.gitignore"
         ]
     },
-    "elkuku/kuku-sf-system-tools-bundle": {
-        "version": "1.2"
-    },
     "elkuku/symfony-utils": {
-        "version": "0.9",
+        "version": "0.10",
         "recipe": {
             "repo": "github.com/elkuku/recipes",
             "branch": "main",
-            "version": "0.5",
-            "ref": "9550f40d81d1680ce214e530a0f2cada9c0c2a7f"
-        }
+            "version": "0.10",
+            "ref": "6e4dd01c6fb0f0ae9f856f17a2857a065299e015"
+        },
+        "files": [
+            "config/packages/elkuku_symfony_utils.yaml",
+            "config/routes/elkuku_symfony_utils.yaml"
+        ]
     },
     "google/apiclient": {
         "version": "2.15",

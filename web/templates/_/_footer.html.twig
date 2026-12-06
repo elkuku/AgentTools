@@ -1,7 +1,7 @@
 <footer class="footer mt-auto py-3 bg-body-tertiary">
     <div class="container">
         <span class="float-end">
-            {{ 'footer.made_with'|trans }} <a href="https://symfony.com">
+            {% if git_commit() %}<span title="{{ git_commit_details().subject ?? '' }}">v {{ git_commit()|slice(0, 7) }}</span> - {% endif %}{{ 'footer.made_with'|trans }} <a href="https://symfony.com">
                 <twig:ux:icon name="fa-brands:symfony" /> Symfony
             </a>
         </span>
