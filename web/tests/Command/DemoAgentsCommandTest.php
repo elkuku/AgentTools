@@ -74,12 +74,8 @@ class DemoAgentsCommandTest extends KernelTestCase
         });
         self::assertCount(2, $long);
         self::assertNotEmpty(\array_filter($events, static fn ($event): bool => null !== $event->endDate));
-        // One over the new year, in the past
-        $newYear = \array_values(\array_filter($events, static function (TimelineEvent $event): bool {
-            $end = $event->endDate;
-
-            return $end instanceof \DateTimeImmutable && $event->date?->format('Y') !== $end->format('Y');
-        }));
+        // The New Year travel, in the past (other long events can cross a year too, depending on today)
+        $newYear = \array_values(\array_filter($events, static fn (TimelineEvent $event): bool => \str_starts_with($event->text, 'New Year in')));
         self::assertCount(1, $newYear);
         $end = $newYear[0]->endDate;
         self::assertInstanceOf(\DateTimeImmutable::class, $end);
