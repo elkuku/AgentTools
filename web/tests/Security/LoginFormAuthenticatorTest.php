@@ -46,6 +46,14 @@ class LoginFormAuthenticatorTest extends TestCase
         $this->authenticator->authenticate($request);
     }
 
+    public function testSupportsOnlyLoginPost(): void
+    {
+        $this->router->method('generate')->willReturn('/login');
+
+        self::assertTrue($this->authenticator->supports(Request::create('/login', 'POST')));
+        self::assertFalse($this->authenticator->supports(Request::create('/login', 'GET')));
+    }
+
     public function testOnAuthenticationSuccessRedirectsToTargetPath(): void
     {
         $session = new Session(new MockArraySessionStorage());
