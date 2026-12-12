@@ -24,7 +24,7 @@ class LoginFormAuthenticatorTest extends TestCase
     protected function setUp(): void
     {
         $this->router = $this->createMock(RouterInterface::class);
-        $this->authenticator = new LoginFormAuthenticator($this->router, 'test');
+        $this->authenticator = new LoginFormAuthenticator($this->router);
     }
 
     public function testAuthenticateReturnsPassport(): void
@@ -44,16 +44,6 @@ class LoginFormAuthenticatorTest extends TestCase
 
         $this->expectException(AuthenticationException::class);
         $this->authenticator->authenticate($request);
-    }
-
-    public function testAuthenticateThrowsInProdEnvironment(): void
-    {
-        $authenticator = new LoginFormAuthenticator($this->router, 'prod');
-        $request = new Request([], ['identifier' => 'user', '_csrf_token' => 'token123']);
-        $request->setSession(new Session(new MockArraySessionStorage()));
-
-        $this->expectException(\UnexpectedValueException::class);
-        $authenticator->authenticate($request);
     }
 
     public function testOnAuthenticationSuccessRedirectsToTargetPath(): void

@@ -28,15 +28,12 @@ security:
         main:
             lazy: true
             user_checker_on_refresh: true
-            entry_point: App\Security\LoginFormAuthenticator
+            # Sends anonymous users to the login page, whichever logins the environment offers.
+            entry_point_path: app_login
 
+            # The password-less LoginFormAuthenticator is added for dev and test below.
             custom_authenticators:
-                - App\Security\LoginFormAuthenticator
                 - App\Security\GoogleIdentityAuthenticator
-
-            form_login:
-                login_path: login
-                check_path: login
 
             logout:
                 path: /logout
@@ -60,3 +57,15 @@ security:
         - { path: ^/agent-stats, roles: ROLE_USER }
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
+
+when@dev:
+    security:
+        firewalls: &form_login_firewalls
+            main:
+                # Signs in as any existing user without a password: never enable it in prod.
+                custom_authenticators:
+                    - App\Security\LoginFormAuthenticator
+
+when@test:
+    security:
+        firewalls: *form_login_firewalls
