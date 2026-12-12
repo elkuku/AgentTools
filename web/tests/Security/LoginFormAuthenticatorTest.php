@@ -56,6 +56,21 @@ class LoginFormAuthenticatorTest extends TestCase
         $authenticator->authenticate($request);
     }
 
+    public function testSupportsTheLoginPostInTestEnvironment(): void
+    {
+        $this->router->method('generate')->with('app_login')->willReturn('/login');
+
+        self::assertTrue($this->authenticator->supports($this->loginPost()));
+    }
+
+    public function testDoesNotSupportTheLoginPostInProdEnvironment(): void
+    {
+        $this->router->method('generate')->with('app_login')->willReturn('/login');
+        $authenticator = new LoginFormAuthenticator($this->router, 'prod');
+
+        self::assertFalse($authenticator->supports($this->loginPost()));
+    }
+
     public function testOnAuthenticationSuccessRedirectsToTargetPath(): void
     {
         $session = new Session(new MockArraySessionStorage());
@@ -87,5 +102,13 @@ class LoginFormAuthenticatorTest extends TestCase
         );
 
         self::assertSame('/', $response->getTargetUrl());
+    }
+
+    private function loginPost(): Request
+    {
+        $request = Request::create('/login', 'POST', ['identifier' => 'user', '_csrf_token' => 'token123']);
+        $request->setSession(new Session(new MockArraySessionStorage()));
+
+        return $request;
     }
 }

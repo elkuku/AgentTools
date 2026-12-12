@@ -34,10 +34,20 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         return $this->router->generate('app_login');
     }
 
+    /**
+     * The identifier-only login form exists in dev and test alone. In prod a POST to /login
+     * (a bot, or a page left open) is not ours to handle: the login page just shows again.
+     */
+    #[\Override]
+    public function supports(Request $request): bool
+    {
+        return $this->isDevLoginEnabled() && parent::supports($request);
+    }
+
     #[\Override]
     public function authenticate(Request $request): Passport
     {
-        if (false === \in_array($this->appEnv, ['dev', 'test'], true)) {
+        if (!$this->isDevLoginEnabled()) {
             throw new \UnexpectedValueException('GTFO!');
         }
 
@@ -74,5 +84,10 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         }
 
         return new RedirectResponse($this->router->generate('app_default'));
+    }
+
+    private function isDevLoginEnabled(): bool
+    {
+        return \in_array($this->appEnv, ['dev', 'test'], true);
     }
 }
