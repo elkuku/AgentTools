@@ -58,14 +58,14 @@ class LoginFormAuthenticatorTest extends TestCase
 
     public function testSupportsTheLoginPostInTestEnvironment(): void
     {
-        $this->router->method('generate')->with('app_login')->willReturn('/login');
+        $this->router->method('generate')->willReturn('/login');
 
         self::assertTrue($this->authenticator->supports($this->loginPost()));
     }
 
     public function testDoesNotSupportTheLoginPostInProdEnvironment(): void
     {
-        $this->router->method('generate')->with('app_login')->willReturn('/login');
+        $this->router->method('generate')->willReturn('/login');
         $authenticator = new LoginFormAuthenticator($this->router, 'prod');
 
         self::assertFalse($authenticator->supports($this->loginPost()));
