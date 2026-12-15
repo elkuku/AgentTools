@@ -359,4 +359,23 @@
     <string name="stat_longest_link">Längster Link</string>
     <string name="stat_largest_field">Größtes Feld</string>
     <string name="stat_current_challenge">Aktuelle Herausforderung</string>
+
+    <!-- The import of a file -->
+    <string name="import_stats">Statistiken importieren</string>
+    <string name="import_intro">Importiert, was du auf der 4e-website gespeichert hast: Öffne dort das Kontomenü, Migrate, dann Export CSV für deine Statistiken und Export custom medals für deine Anomalie-, Jahres- und Event-Medaillen.\n\nStatistiken, die du schon hast, werden übersprungen, und nur Statistiken deines Agenten werden importiert. Eine Sondermedaille, die du schon hast, behält die höhere Stufe.</string>
+    <string name="import_choose_file">Datei wählen</string>
+    <string name="importing_stats">Statistiken werden importiert…</string>
+    <string name="importing_stats_progress">Statistiken werden importiert: %1$d von %2$d…</string>
+    <string name="importing_custom_medals">Sondermedaillen werden importiert…</string>
+    <plurals name="stats_imported">
+        <item quantity="one">%1$d Upload importiert, %2$d schon vorhandene übersprungen.</item>
+        <item quantity="other">%1$d Uploads importiert, %2$d schon vorhandene übersprungen.</item>
+    </plurals>
+    <string name="custom_medals_imported">Sondermedaillen hinzugefügt: %1$d, auf eine höhere Stufe gesetzt: %2$d, schon gespeichert: %3$d.</string>
+    <string name="import_stopped">Der Import wurde abgebrochen (%1$s). Die bis dahin importierten Statistiken sind gespeichert; importiere die Datei für den Rest noch einmal.</string>
+    <string name="import_unreadable">Die Datei kann nicht gelesen werden. Es muss eine CSV- oder JSON-Datei mit höchstens 5 MB sein.</string>
+    <plurals name="import_errors">
+        <item quantity="one">%1$d Eintrag wurde nicht importiert:</item>
+        <item quantity="other">%1$d Einträge wurden nicht importiert:</item>
+    </plurals>
 </resources>

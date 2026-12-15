@@ -23,10 +23,16 @@ fun readSharedText(intent: Intent, resolver: ContentResolver): String? {
     return text?.takeIf { it.isNotBlank() }
 }
 
-private fun readText(uri: Uri, resolver: ContentResolver): String? = try {
+/** The server takes files of up to 5 million characters. */
+private const val MAX_IMPORT_BYTES = 5_000_000
+
+/** The text of a file picked for the import; null when it cannot be read or is too big. Blocking: call off the main thread. */
+fun readImportFile(uri: Uri, resolver: ContentResolver): String? = readText(uri, resolver, MAX_IMPORT_BYTES)?.removePrefix("\uFEFF")
+
+private fun readText(uri: Uri, resolver: ContentResolver, maxBytes: Int = MAX_SHARED_BYTES): String? = try {
     resolver.openInputStream(uri)?.use { input ->
-        val bytes = input.readNBytesCompat(MAX_SHARED_BYTES + 1)
-        if (bytes.size > MAX_SHARED_BYTES) null else bytes.toString(Charsets.UTF_8)
+        val bytes = input.readNBytesCompat(maxBytes + 1)
+        if (bytes.size > maxBytes) null else bytes.toString(Charsets.UTF_8)
     }
 } catch (_: Exception) {
     // SecurityException (no read grant), FileNotFoundException, IOException

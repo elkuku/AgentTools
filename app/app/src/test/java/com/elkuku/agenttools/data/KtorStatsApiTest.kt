@@ -391,6 +391,37 @@ class KtorStatsApiTest {
     }
 
     @Test
+    fun importStatsSendsTheFileAndWhereToGoOn() = runTest {
+        val engine = MockEngine { req ->
+            assertEquals(HttpMethod.Post, req.method)
+            assertEquals("http://server/api/stats-imports", req.url.toString())
+            assertEquals("Bearer id-token", req.headers[HttpHeaders.Authorization])
+            assertEquals(Json.parseToJsonElement("""{"csv": "datetime,ap", "offset": 100, "imported": 90}"""), Json.parseToJsonElement(String(req.body.toByteArray())))
+
+            respond("""{"@type": "StatsImport", "rows": 150, "done": 150, "finished": true, "imported": 49, "skipped": 0, "errors": ["151: Wrong agent"]}""", HttpStatusCode.OK, jsonHeaders)
+        }
+
+        val result = KtorStatsApi("http://server", engine).importStats("id-token", "datetime,ap", 100, 90)
+
+        assertEquals(FileImportResult.Success(StatsImportPart(150, 150, true, 49, 0, listOf("151: Wrong agent"))), result)
+    }
+
+    @Test
+    fun importCustomMedalsMapsTheResultAndErrors() = runTest {
+        val ok = MockEngine { req ->
+            assertEquals("http://server/api/custom-medals-imports", req.url.toString())
+            assertEquals(Json.parseToJsonElement("""{"json": "{}"}"""), Json.parseToJsonElement(String(req.body.toByteArray())))
+            respond("""{"added": 2, "upgraded": 1, "kept": 3, "errors": []}""", HttpStatusCode.OK, jsonHeaders)
+        }
+        val unauthorized = MockEngine { respond(problem(401, "Unknown user."), HttpStatusCode.Unauthorized, problemHeaders) }
+        val offline = MockEngine { throw IOException("timeout") }
+
+        assertEquals(FileImportResult.Success(CustomMedalsImport(2, 1, 3)), KtorStatsApi("http://server", ok).importCustomMedals("t", "{}"))
+        assertEquals(FileImportResult.Unauthorized(UiText.Plain("Unknown user.")), KtorStatsApi("http://server", unauthorized).importCustomMedals("t", "{}"))
+        assertEquals(FileImportResult.Failure(uiText(R.string.error_network, "timeout")), KtorStatsApi("http://server", offline).importCustomMedals("t", "{}"))
+    }
+
+    @Test
     fun saveMapsUnauthorized() = runTest {
         val engine = MockEngine { respond(problem(401, "Unknown user."), HttpStatusCode.Unauthorized, problemHeaders) }
 

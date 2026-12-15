@@ -5,9 +5,11 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.compose.ui.res.stringResource
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -78,6 +80,9 @@ class MainActivity : ComponentActivity() {
                 val serverUrl by serverSettings.url.collectAsStateWithLifecycle()
                 val activity = this@MainActivity
                 var update by remember { mutableStateOf<AppUpdate?>(null) }
+                val pickImportFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                    if (uri != null) viewModel.importFile(activity) { withContext(Dispatchers.IO) { readImportFile(uri, contentResolver) } }
+                }
                 LaunchedEffect(Unit) { update = appUpdates?.check() }
                 LaunchedEffect(serverUrl) {
                     if (withContext(Dispatchers.IO) { app.customMedalSync.sync() }) viewModel.customMedalsChanged()
@@ -223,6 +228,8 @@ class MainActivity : ComponentActivity() {
                         onOpenTimeline = viewModel::openMyTimeline,
                         onOpenAgents = { viewModel.openAgents(activity) },
                         onOpenBanners = viewModel::openBannergress,
+                        // Any type: file apps report CSV files as many different ones
+                        onImport = { pickImportFile.launch(arrayOf("*/*")) },
                         onOpenEvents = viewModel::openEvents,
                         onOpenHistory = viewModel::openHistory,
                         onOpenLinks = viewModel::openLinks,

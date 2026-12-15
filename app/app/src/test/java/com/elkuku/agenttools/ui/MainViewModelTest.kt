@@ -26,8 +26,10 @@ import com.elkuku.agenttools.data.AgentsResult
 import com.elkuku.agenttools.data.CUSTOM_MEDALS
 import com.elkuku.agenttools.data.CustomMedal
 import com.elkuku.agenttools.data.CustomMedalCatalog
+import com.elkuku.agenttools.data.CustomMedalsImport
 import com.elkuku.agenttools.data.CustomMedalsResult
 import com.elkuku.agenttools.data.CustomMedalTier
+import com.elkuku.agenttools.data.FileImportResult
 import com.elkuku.agenttools.data.Link
 import com.elkuku.agenttools.data.HistoryAttendance
 import com.elkuku.agenttools.data.HistoryCache
@@ -44,6 +46,7 @@ import com.elkuku.agenttools.data.MeResult
 import com.elkuku.agenttools.data.ProfilePart
 import com.elkuku.agenttools.data.SaveResult
 import com.elkuku.agenttools.data.StatsApi
+import com.elkuku.agenttools.data.StatsImportPart
 import com.elkuku.agenttools.data.TimelineEvent
 import com.elkuku.agenttools.data.TimelineEventResult
 import com.elkuku.agenttools.data.TimelineEventsResult
@@ -1006,6 +1009,78 @@ class MainViewModelTest {
     }
 
     @Test
+    fun aStatsFileIsImportedInPartsAndTheStatsAreLoadedAgain() {
+        val viewModel = signedIn()
+        api.importParts += FileImportResult.Success(StatsImportPart(rows = 150, done = 100, finished = false, imported = 90, skipped = 10))
+        api.importParts += FileImportResult.Success(StatsImportPart(rows = 150, done = 150, finished = true, imported = 49, errors = listOf("151: Wrong agent")))
+        val imported = entry.copy(id = 2)
+        api.lists += AgentStatsResult.Success(listOf(entry, imported))
+
+        viewModel.importFile(context) { "datetime,ap" }
+
+        assertEquals(listOf(0 to 0, 100 to 90), api.importCalls)
+        val state = viewModel.state.value
+        assertEquals(listOf(entry, imported), state.entries)
+        assertTrue(state.statsOpen)
+        assertEquals(
+            Status(UiText.Lines(listOf(UiText.Plural(R.plurals.stats_imported, 139, listOf(139, 10)), UiText.Plural(R.plurals.import_errors, 1), UiText.Plain("151: Wrong agent"))), false),
+            state.status,
+        )
+        assertNull(state.progress)
+        assertFalse(state.busy)
+    }
+
+    @Test
+    fun aStoppedImportShowsWhyAndWhatWasImported() {
+        val viewModel = signedIn()
+        api.importParts += FileImportResult.Success(StatsImportPart(rows = 150, done = 100, finished = false, imported = 100))
+        api.importParts += FileImportResult.Failure(UiText.Plain("Offline"))
+        api.lists += AgentStatsResult.Success(listOf(entry, entry.copy(id = 2)))
+
+        viewModel.importFile(context) { "datetime,ap" }
+
+        assertEquals(Status(uiText(R.string.import_stopped, UiText.Plain("Offline")), true), viewModel.state.value.status)
+        assertEquals(2, viewModel.state.value.entries?.size)
+    }
+
+    @Test
+    fun anImportThatMakesNoProgressStops() {
+        val viewModel = signedIn()
+        api.importParts += FileImportResult.Success(StatsImportPart(rows = 150, done = 0, finished = false))
+        api.lists += AgentStatsResult.Success(listOf(entry))
+
+        viewModel.importFile(context) { "datetime,ap" }
+
+        assertEquals(1, api.importCalls.size)
+        assertEquals(true, viewModel.state.value.status?.isError)
+    }
+
+    @Test
+    fun aJsonFileIsCustomMedals() {
+        val viewModel = signedIn()
+        api.medalsImport = FileImportResult.Success(CustomMedalsImport(added = 2, upgraded = 1, kept = 3))
+        api.serverMedals = listOf(CustomMedalTier(orion, "platinum"))
+        api.lists += AgentStatsResult.Success(listOf(entry))
+
+        viewModel.importFile(context) { " {\"anomaly\": {}}" }
+
+        assertEquals(1, api.importedMedalFiles.size)
+        assertEquals(0, api.importCalls.size)
+        assertEquals(api.serverMedals, viewModel.state.value.customMedals)
+        assertEquals(Status(UiText.Lines(listOf(uiText(R.string.custom_medals_imported, 2, 1, 3))), false), viewModel.state.value.status)
+    }
+
+    @Test
+    fun anUnreadableFileIsReported() {
+        val viewModel = signedIn()
+
+        viewModel.importFile(context) { null }
+
+        assertEquals(Status(uiText(R.string.import_unreadable), true), viewModel.state.value.status)
+        assertEquals(0, api.importCalls.size)
+    }
+
+    @Test
     fun usersAreAskedToChooseTheVisibilityUntilTheyDismiss() {
         api.me = MeResult.Success(UserRole.USER, "TestAgent", visibilityChosen = false)
         val viewModel = signedIn()
@@ -1394,6 +1469,24 @@ class MainViewModelTest {
             eventFailure?.let { return it }
             serverEvents.removeAll { it.id == id }
             return TimelineEventResult.Success(null)
+        }
+
+        /** What the parts of a stats import answer, and the offset and imported stats each was sent. */
+        val importParts = ArrayDeque<FileImportResult<StatsImportPart>>()
+        val importCalls = mutableListOf<Pair<Int, Int>>()
+
+        override suspend fun importStats(idToken: String, csv: String, offset: Int, imported: Int): FileImportResult<StatsImportPart> {
+            if (!authorized(idToken)) return FileImportResult.Unauthorized(UiText.Plain("Expired."))
+            importCalls += offset to imported
+            return importParts.removeFirst()
+        }
+
+        var medalsImport: FileImportResult<CustomMedalsImport> = FileImportResult.Success(CustomMedalsImport())
+        val importedMedalFiles = mutableListOf<String>()
+
+        override suspend fun importCustomMedals(idToken: String, json: String): FileImportResult<CustomMedalsImport> {
+            importedMedalFiles += json
+            return medalsImport
         }
 
         /** What `GET /api/links` answers. */

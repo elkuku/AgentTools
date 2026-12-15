@@ -373,4 +373,25 @@
     <string name="stat_longest_link">Enlace más largo</string>
     <string name="stat_largest_field">Campo más grande</string>
     <string name="stat_current_challenge">Desafío actual</string>
+
+    <!-- The import of a file -->
+    <string name="import_stats">Importar estadísticas</string>
+    <string name="import_intro">Importa lo que guardaste en 4e-website: allí, abre el menú de la cuenta, Migrate, y luego Export CSV para tus estadísticas y Export custom medals para tus medallas de anomalías, anuales y de eventos.\n\nSe omiten las estadísticas que ya tienes y solo se importan las de tu agente. Una medalla especial que ya tienes conserva el nivel más alto.</string>
+    <string name="import_choose_file">Elegir un archivo</string>
+    <string name="importing_stats">Importando las estadísticas…</string>
+    <string name="importing_stats_progress">Importando las estadísticas: %1$d de %2$d…</string>
+    <string name="importing_custom_medals">Importando las medallas especiales…</string>
+    <plurals name="stats_imported">
+        <item quantity="one">%1$d subida importada, %2$d que ya tenías omitidas.</item>
+        <item quantity="many">%1$d subidas importadas, %2$d que ya tenías omitidas.</item>
+        <item quantity="other">%1$d subidas importadas, %2$d que ya tenías omitidas.</item>
+    </plurals>
+    <string name="custom_medals_imported">Medallas especiales añadidas: %1$d, subidas de nivel: %2$d, ya guardadas: %3$d.</string>
+    <string name="import_stopped">La importación se detuvo (%1$s). Las estadísticas importadas hasta entonces están guardadas; importa el archivo otra vez para el resto.</string>
+    <string name="import_unreadable">No se puede leer el archivo. Debe ser un archivo CSV o JSON de 5 MB como máximo.</string>
+    <plurals name="import_errors">
+        <item quantity="one">%1$d entrada no se importó:</item>
+        <item quantity="many">%1$d entradas no se importaron:</item>
+        <item quantity="other">%1$d entradas no se importaron:</item>
+    </plurals>
 </resources>

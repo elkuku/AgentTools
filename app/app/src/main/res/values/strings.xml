@@ -362,4 +362,23 @@
     <string name="stat_longest_link">Longest link</string>
     <string name="stat_largest_field">Largest field</string>
     <string name="stat_current_challenge">Current challenge</string>
+
+    <!-- The import of a file -->
+    <string name="import_stats">Import stats</string>
+    <string name="import_intro">Imports what you saved on 4e-website: there, open the account menu, Migrate, then Export CSV for your stats and Export custom medals for your anomaly, annual and event medals.\n\nStats you already have are skipped, and only stats of your agent are imported. A custom medal you already have keeps the higher tier.</string>
+    <string name="import_choose_file">Choose a file</string>
+    <string name="importing_stats">Importing the stats…</string>
+    <string name="importing_stats_progress">Importing the stats: %1$d of %2$d…</string>
+    <string name="importing_custom_medals">Importing the custom medals…</string>
+    <plurals name="stats_imported">
+        <item quantity="one">Imported %1$d upload, skipped %2$d you already had.</item>
+        <item quantity="other">Imported %1$d uploads, skipped %2$d you already had.</item>
+    </plurals>
+    <string name="custom_medals_imported">Custom medals added: %1$d, raised to a higher tier: %2$d, already saved: %3$d.</string>
+    <string name="import_stopped">The import stopped (%1$s). The stats imported until then are saved; import the file again for the rest.</string>
+    <string name="import_unreadable">The file cannot be read. It must be a CSV or JSON file of at most 5 MB.</string>
+    <plurals name="import_errors">
+        <item quantity="one">%1$d entry was not imported:</item>
+        <item quantity="other">%1$d entries were not imported:</item>
+    </plurals>
 </resources>

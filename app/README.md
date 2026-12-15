@@ -83,7 +83,7 @@ Clear `debug.fakeSignInEmail` and set `APP_FAKE_GOOGLE_TOKENS=0` to go back to r
   retries once.
 - `ui/MainScreen.kt` — the main screen: app bar with sign-in, or the account menu
   (`ui/AccountMenu.kt`, like web's: the Google profile picture from `GET /api/me` `avatar`, a
-  `data:` URI, opens the email and role, Settings and Sign out) next to the feature menu (☰,
+  `data:` URI, opens the email and role, Import stats, Settings and Sign out) next to the feature menu (☰,
   `FeatureMenu` in `ui/AccountMenu.kt`: Agents, Events, History and Links (also signed out); new features go
   there), status messages, the
   stats; pull down to reload. `ui/AgentsScreen.kt` (☰ → Agents): the agents who show their
@@ -92,6 +92,11 @@ Clear `debug.fakeSignInEmail` and set `APP_FAKE_GOOGLE_TOKENS=0` to go back to r
   user with what they show (`GET /api/users`), one row each with an icon per part, as web's
   `/admin/agents`. The stats header has the faction logo and the level in the faction color
   (`res/drawable-nodpi/logo_enl|res.webp`, rendered from 4e-website's SVGs, as in web).
+- Import stats (account menu): the file picker (`MainActivity`), then `MainViewModel.importFile()`:
+  a JSON object is custom medals (`POST /api/custom-medals-imports`), anything else a CSV file of
+  stats, sent to `POST /api/stats-imports` once per 100 rows (`done` is the next `offset`) with the
+  progress shown. Web has no import and edits nothing: events, attendance, banner days and the
+  visibility are only changed here.
 - `ui/EventsScreen.kt` (☰ → Events; no sign-in): the calendar of Ingress events from
   `GET /api/events` (`data/IngressEvents.kt`, the month grid as web's `EventCalendar`), with the
   month's or the picked day's events under it, as web's `/events`; the last list is kept in

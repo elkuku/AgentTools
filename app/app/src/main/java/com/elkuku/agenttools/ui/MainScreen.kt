@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -28,6 +29,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,6 +67,7 @@ fun MainScreen(
     onOpenTimeline: () -> Unit,
     onOpenAgents: () -> Unit,
     onOpenBanners: () -> Unit,
+    onImport: () -> Unit,
     onOpenEvents: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenLinks: () -> Unit,
@@ -76,6 +79,16 @@ fun MainScreen(
     update: AppUpdate? = null,
     onDismissUpdate: () -> Unit = {},
 ) {
+    var importOpen by rememberSaveable { mutableStateOf(false) }
+    if (importOpen) {
+        ImportDialog(
+            onChoose = {
+                importOpen = false
+                onImport()
+            },
+            onDismiss = { importOpen = false },
+        )
+    }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -95,6 +108,7 @@ fun MainScreen(
                             onOpenStats = onOpenStats,
                             onOpenTimeline = onOpenTimeline,
                             onOpenBanners = onOpenBanners,
+                            onImport = { importOpen = true },
                             onOpenSettings = onOpenSettings,
                             onSignOut = onSignOut,
                             enabled = !state.busy,
@@ -131,6 +145,18 @@ fun MainScreen(
             }
         }
     }
+}
+
+/** What can be imported, before the file picker. */
+@Composable
+private fun ImportDialog(onChoose: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.import_stats)) },
+        text = { Text(stringResource(R.string.import_intro), modifier = Modifier.verticalScroll(rememberScrollState())) },
+        confirmButton = { Button(onClick = onChoose) { Text(stringResource(R.string.import_choose_file)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 /** A newer release of the app: download it from its release page, or not now. */
@@ -265,6 +291,7 @@ private fun MainScreenPreview() {
             onOpenTimeline = {},
             onOpenAgents = {},
             onOpenBanners = {},
+            onImport = {},
             onOpenEvents = {},
             onOpenHistory = {},
             onOpenLinks = {},

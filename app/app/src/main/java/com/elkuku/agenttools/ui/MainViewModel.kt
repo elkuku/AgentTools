@@ -18,6 +18,7 @@ import com.elkuku.agenttools.data.BannergressSync
 import com.elkuku.agenttools.data.DoneBanner
 import com.elkuku.agenttools.data.DoneBannerResult
 import com.elkuku.agenttools.data.DoneBannersResult
+import com.elkuku.agenttools.data.FileImportResult
 import com.elkuku.agenttools.auth.GoogleAuth
 import com.elkuku.agenttools.auth.GoogleSession
 import com.elkuku.agenttools.data.AgentProfile
@@ -126,7 +127,7 @@ data class UiState(
     /** Reviewed custom medals not saved yet: before sign-in, or after a failed save. */
     val pendingMedals: List<CustomMedalTier>? = null,
     val status: Status? = null,
-    /** False until the user chose what other users see (in the settings or on web's profile page); true until loaded. */
+    /** False until the user chose what other users see (in the settings); true until loaded. */
     val visibilityChosen: Boolean = true,
     /** The user opened the settings from the prompt or chose "Later": not asked again until the next sign-in. */
     val visibilityDismissed: Boolean = false,
@@ -507,6 +508,92 @@ class MainViewModel(
         if (_state.value.session == null) return
         _state.update { it.copy(role = null, agentName = null, entries = null, timelineEvents = null, importResult = null, customMedals = null, unknownCustomMedals = NO_MEDALS, visibleParts = emptySet(), avatar = null, visibilityChosen = true, bannergress = null, doneBanners = null) }
         refresh(context)
+    }
+
+    /**
+     * Imports a file the user picked, from [read] (null when it cannot be read): a JSON object is
+     * custom medals, anything else a CSV file of stats, as 4e-website exports them. The result is
+     * shown with the user's stats.
+     */
+    fun importFile(context: Context, read: suspend () -> String?) = launchBusy {
+        if (_state.value.session == null) return@launchBusy
+        _state.update { it.copy(statsOpen = true, timelineOpen = false, importResult = null, status = null) }
+        val text = read()
+        when {
+            text.isNullOrBlank() -> _state.update { it.copy(status = Status(uiText(R.string.import_unreadable), true)) }
+            text.trimStart().startsWith("{") -> importCustomMedals(context, text)
+            else -> importStats(context, text)
+        }
+    }
+
+    /** A part of the rows per request, so a big file does not run into the server's time limit. */
+    private suspend fun importStats(context: Context, csv: String) {
+        var done = 0
+        var imported = 0
+        var skipped = 0
+        val errors = mutableListOf<String>()
+        var progress = uiText(R.string.importing_stats)
+        while (true) {
+            val result = withProgress(progress) {
+                withToken(context, { it is FileImportResult.Unauthorized }) { api.importStats(it, csv, done, imported) }
+            }
+            when (result) {
+                is FileImportResult.Success -> {
+                    val part = result.result
+                    imported += part.imported
+                    skipped += part.skipped
+                    errors += part.errors
+                    if (part.finished) break
+                    if (part.done <= done) {
+                        importStopped(context, uiText(R.string.error_unexpected_response))
+                        return
+                    }
+                    done = part.done
+                    progress = uiText(R.string.importing_stats_progress, part.done, part.rows)
+                }
+                is FileImportResult.Failure -> {
+                    importStopped(context, result.message)
+                    return
+                }
+                is FileImportResult.Unauthorized -> {
+                    signedOutBy(result.message)
+                    return
+                }
+                null -> return
+            }
+        }
+        imported(context, UiText.Plural(R.plurals.stats_imported, imported, listOf(imported, skipped)), errors)
+    }
+
+    /** The stats imported until then are saved: show them. */
+    private suspend fun importStopped(context: Context, message: UiText) {
+        _state.update { it.copy(status = Status(uiText(R.string.import_stopped, message), true)) }
+        loadRoleAndStats(context)
+    }
+
+    private suspend fun importCustomMedals(context: Context, json: String) {
+        val result = withProgress(uiText(R.string.importing_custom_medals)) {
+            withToken(context, { it is FileImportResult.Unauthorized }) { api.importCustomMedals(it, json) }
+        }
+        when (result) {
+            is FileImportResult.Success -> result.result.let {
+                imported(context, uiText(R.string.custom_medals_imported, it.added, it.upgraded, it.kept), it.errors)
+            }
+            is FileImportResult.Failure -> _state.update { it.copy(status = Status(result.message, true)) }
+            is FileImportResult.Unauthorized -> signedOutBy(result.message)
+            null -> Unit
+        }
+    }
+
+    /** The result with the first [errors], and the account and stats loaded again. */
+    private suspend fun imported(context: Context, summary: UiText, errors: List<String>) {
+        val lines = if (errors.isEmpty()) {
+            listOf(summary)
+        } else {
+            listOf(summary, UiText.Plural(R.plurals.import_errors, errors.size)) + errors.take(SHOWN_IMPORT_ERRORS).map(UiText::Plain)
+        }
+        _state.update { it.copy(status = Status(UiText.Lines(lines), false)) }
+        loadRoleAndStats(context)
     }
 
     fun dismissImportResult() = _state.update { it.copy(importResult = null) }
@@ -925,6 +1012,9 @@ class MainViewModel(
     }
 
     companion object {
+        /** At most this many rows that were not imported are listed. */
+        private const val SHOWN_IMPORT_ERRORS = 10
+
         fun allKnownMessage(count: Int): UiText = UiText.Plural(R.plurals.custom_medals_all_known, count)
 
         val NOT_STATS_MESSAGE = uiText(R.string.not_stats)

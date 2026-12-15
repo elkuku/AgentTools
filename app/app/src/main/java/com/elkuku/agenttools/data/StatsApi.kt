@@ -75,6 +75,12 @@ private data class BannergressBody(val bannergress: BannergressSync)
 private data class TimelineEventBody(val date: String, val endDate: String?, val text: String, val historyKey: String? = null)
 
 @Serializable
+private data class StatsImportBody(val csv: String, val offset: Int, val imported: Int)
+
+@Serializable
+private data class CustomMedalsImportBody(val json: String)
+
+@Serializable
 private data class TimelineEventsPage(val member: List<TimelineEvent> = emptyList())
 
 @Serializable
@@ -109,6 +115,38 @@ sealed interface CustomMedalsResult {
 
     /** E.g. a network error, or 422 for medals the server does not accept. */
     data class Failure(val message: UiText) : CustomMedalsResult
+}
+
+/** What one part of a stats import did: [done] of the file's [rows], and how many stats of this part. */
+@Serializable
+data class StatsImportPart(
+    val rows: Int,
+    val done: Int,
+    val finished: Boolean,
+    val imported: Int = 0,
+    val skipped: Int = 0,
+    /** "line: message" for the rows not imported. */
+    val errors: List<String> = emptyList(),
+)
+
+/** What an import of custom medals did: new ones, ones at a higher tier and ones the user already had. */
+@Serializable
+data class CustomMedalsImport(
+    val added: Int = 0,
+    val upgraded: Int = 0,
+    val kept: Int = 0,
+    val errors: List<String> = emptyList(),
+)
+
+/** [T]: [StatsImportPart] or [CustomMedalsImport]. */
+sealed interface FileImportResult<out T> {
+    data class Success<T>(val result: T) : FileImportResult<T>
+
+    /** The ID token was rejected (expired or invalid). */
+    data class Unauthorized(val message: UiText) : FileImportResult<Nothing>
+
+    /** E.g. a network error, or 422 for an empty file. */
+    data class Failure(val message: UiText) : FileImportResult<Nothing>
 }
 
 /** The user's role on the server, as `UserRole` in web. */
@@ -217,6 +255,15 @@ interface StatsApi {
 
     /** `DELETE /api/timeline-events/{id}`. */
     suspend fun deleteTimelineEvent(idToken: String, id: Int): TimelineEventResult
+
+    /**
+     * `POST /api/stats-imports`: imports the next rows of the [csv] file from [offset] on;
+     * [imported] are the stats the earlier parts imported.
+     */
+    suspend fun importStats(idToken: String, csv: String, offset: Int, imported: Int): FileImportResult<StatsImportPart>
+
+    /** `POST /api/custom-medals-imports`: merges the custom medals of the [json] file with the user's. */
+    suspend fun importCustomMedals(idToken: String, json: String): FileImportResult<CustomMedalsImport>
 
     /** `GET /api/links`: the Ingress link list, for everyone (no sign-in). */
     suspend fun links(): LinkListResult
@@ -634,6 +681,35 @@ class KtorStatsApi(
         )
 
         else -> TimelineEventResult.Failure(response.errorMessage() ?: uiText(R.string.error_server, response.status.value))
+    }
+
+    override suspend fun importStats(idToken: String, csv: String, offset: Int, imported: Int): FileImportResult<StatsImportPart> =
+        import(idToken, "stats-imports", StatsImportBody(csv, offset, imported))
+
+    override suspend fun importCustomMedals(idToken: String, json: String): FileImportResult<CustomMedalsImport> =
+        import(idToken, "custom-medals-imports", CustomMedalsImportBody(json))
+
+    private suspend inline fun <reified B : Any, reified T> import(idToken: String, path: String, body: B): FileImportResult<T> {
+        val response = try {
+            client.post("${baseUrl().trimEnd('/')}/api/$path") {
+                bearerAuth(idToken)
+                contentType(LdJson)
+                accept(LdJson)
+                setBody(body)
+            }
+        } catch (e: IOException) {
+            return FileImportResult.Failure(networkError(e))
+        }
+
+        return when (response.status) {
+            HttpStatusCode.OK -> response.decodeOrNull<T>()
+                ?.let { FileImportResult.Success(it) }
+                ?: FileImportResult.Failure(uiText(R.string.error_unexpected_response))
+
+            HttpStatusCode.Unauthorized -> FileImportResult.Unauthorized(response.errorMessage() ?: uiText(R.string.error_unauthorized))
+
+            else -> FileImportResult.Failure(response.errorMessage() ?: uiText(R.string.error_server, response.status.value))
+        }
     }
 
     fun close() = client.close()
