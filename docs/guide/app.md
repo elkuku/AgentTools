@@ -116,6 +116,9 @@ Below the chart, **All dates** picks a date range in a calendar where only the d
 can be chosen; the chart zooms to it. The filters show or hide medal upgrades, new levels, events,
 travels and banners.
 
+If the timeline covers more than one year, only the topmost year is open at first. Tap a year to open
+or collapse its entries.
+
 ### Compare stats
 
 **Compare** next to the date range shows, instead of the list, what you gained between two

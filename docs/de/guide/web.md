@@ -49,6 +49,9 @@ hast, wie in der [App](/de/guide/app#compare-stats), mit der Uhrzeit zur Wahl an
 mehreren Uploads. Bereich und Ansicht stehen in der Adresse der Seite, du kannst sie also teilen
 oder als Lesezeichen speichern. Fahre über das Diagramm oder eine Medaille für ihre Details.
 
+Bei mehr als einem Jahr ist zuerst nur das oberste geöffnet. Klicke auf ein Jahr, um es zu öffnen
+oder einzuklappen.
+
 Ereignisse fügst du in der [App](/de/guide/app#timeline) hinzu, dort änderst und löschst du sie auch.
 
 ## Meine Banner {#my-banners}

@@ -48,6 +48,9 @@ estadísticas**, a su lado, muestra en lugar de la lista lo que ganaste entre do
 vista están en la dirección de la página, así que puedes compartirlos o guardarlos como marcador.
 Pasa el ratón sobre el gráfico o una medalla para ver sus detalles.
 
+Con más de un año, al principio solo está abierto el primero de la lista. Haz clic en un año para
+abrirlo o contraerlo.
+
 Los eventos se añaden, cambian y eliminan en la [app](/es/guide/app#timeline).
 
 ## Mis banners {#my-banners}

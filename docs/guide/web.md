@@ -45,6 +45,8 @@ between two uploads, as the [app's](/guide/app#compare-stats), with the time to 
 several uploads. The range and the view are in the page's address, so you can share or bookmark
 them. Hover over the chart or a medal for its details.
 
+With more than one year, only the topmost is open at first. Click a year to open or collapse it.
+
 You add, change and delete events in the [app](/guide/app#timeline).
 
 ## My banners

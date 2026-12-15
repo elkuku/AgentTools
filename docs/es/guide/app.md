@@ -118,6 +118,9 @@ Debajo del gráfico, **Todo el período** elige un rango de fechas en un calenda
 pueden elegir los días con una subida; el gráfico se acerca a él. Los filtros muestran u ocultan
 medallas mejoradas, nuevos niveles, eventos, viajes y banners.
 
+Si la línea de tiempo abarca más de un año, al principio solo está abierto el primero de la lista.
+Toca un año para abrir o contraer sus entradas.
+
 ### Comparar estadísticas {#compare-stats}
 
 **Comparar**, junto al rango de fechas, muestra en lugar de la lista lo que ganaste entre dos

@@ -121,6 +121,9 @@ Unter dem Diagramm wählt **Gesamter Zeitraum** einen Datumsbereich in einem Kal
 Tage mit einem Upload wählbar sind; das Diagramm zoomt darauf. Die Filter blenden
 Medaillen-Upgrades, neue Level, Ereignisse, Reisen und Banner ein oder aus.
 
+Umfasst die Zeitleiste mehr als ein Jahr, ist zuerst nur das oberste Jahr geöffnet. Tippe auf ein
+Jahr, um seine Einträge zu öffnen oder einzuklappen.
+
 ### Statistiken vergleichen {#compare-stats}
 
 **Vergleichen** neben dem Datumsbereich zeigt statt der Liste, was du zwischen zwei Uploads
