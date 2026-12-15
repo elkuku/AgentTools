@@ -20,6 +20,24 @@ The Android app needs Android 8.0 or newer.
 Open the APK on your phone and allow installing apps from your browser or file manager when
 Android asks. How to sign in and share your stats: [Getting started](/guide/).
 
+### Updates with Obtainium (optional) {#obtainium}
+
+The app tells you when there is a new release. If you would rather install updates without opening
+the download page each time, use [Obtainium](https://github.com/ImranR98/Obtainium), a free app that gets apps
+and their updates straight from their release pages:
+
+1. Install Obtainium from its [latest release](https://github.com/ImranR98/Obtainium/releases/latest).
+2. Add an app in Obtainium and enter this address as its source:
+
+   ```text
+   https://github.com/elkuku/AgentTools
+   ```
+
+3. Allow Obtainium to install apps when Android asks.
+
+If you already have AgentTools from the release page, Obtainium recognizes it. You don't need to
+uninstall it first.
+
 ## Project
 
 | | |

@@ -21,6 +21,24 @@ Die Android-App braucht Android 8.0 oder neuer.
 Dateimanager, wenn Android danach fragt. Wie du dich anmeldest und deine Statistiken teilst:
 [Erste Schritte](/de/guide/).
 
+### Updates mit Obtainium (optional) {#obtainium}
+
+Die App sagt dir, wenn es ein neues Release gibt. Wenn du Updates installieren willst, ohne jedes Mal
+die Download-Seite zu öffnen, nimm [Obtainium](https://github.com/ImranR98/Obtainium), eine kostenlose App, die
+Apps und ihre Updates direkt von deren Release-Seiten holt:
+
+1. Installiere Obtainium von seinem [neuesten Release](https://github.com/ImranR98/Obtainium/releases/latest).
+2. Füge in Obtainium eine App hinzu und gib diese Adresse als Quelle ein:
+
+   ```text
+   https://github.com/elkuku/AgentTools
+   ```
+
+3. Erlaube Obtainium, Apps zu installieren, wenn Android danach fragt.
+
+Hast du AgentTools schon von der Release-Seite, erkennt Obtainium die App. Du musst sie nicht vorher
+deinstallieren.
+
 ## Projekt {#project}
 
 | | |
