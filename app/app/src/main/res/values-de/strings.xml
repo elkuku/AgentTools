@@ -147,6 +147,8 @@
     <string name="timeline_filter_new_level">Neues Level</string>
     <string name="timeline_filter_all_dates">Gesamter Zeitraum</string>
     <string name="timeline_filter_none">Keine Einträge passen zu den Filtern.</string>
+    <string name="timeline_year_open">Geöffnet</string>
+    <string name="timeline_year_collapsed">Eingeklappt</string>
 
     <!-- Custom medals -->
     <string name="medal_group_season">Anomalie-Saison</string>

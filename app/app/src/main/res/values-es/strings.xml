@@ -151,6 +151,8 @@
     <string name="timeline_filter_new_level">Nuevo nivel</string>
     <string name="timeline_filter_all_dates">Todo el período</string>
     <string name="timeline_filter_none">Ninguna entrada coincide con los filtros.</string>
+    <string name="timeline_year_open">Abierto</string>
+    <string name="timeline_year_collapsed">Contraído</string>
 
     <!-- Custom medals -->
     <string name="medal_group_season">Temporadas de anomalías</string>

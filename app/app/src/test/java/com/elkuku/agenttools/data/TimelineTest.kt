@@ -3,6 +3,7 @@ package com.elkuku.agenttools.data
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -177,5 +178,17 @@ class TimelineTest {
     @Test
     fun anEmptyTimeline() {
         assertEquals(emptyList<TimelineItem>(), timeline(emptyList(), emptyList()))
+    }
+
+    @Test
+    fun onlyATimelineOverSeveralYearsHasSeveralYears() {
+        val old = TimelineEvent(1, "2025-12-31", "Old")
+        val new = TimelineEvent(2, "2026-01-01", "New")
+
+        assertTrue(timeline(emptyList(), listOf(old, new)).hasSeveralYears())
+        assertFalse(timeline(emptyList(), listOf(new)).hasSeveralYears())
+        assertFalse(emptyList<TimelineItem>().hasSeveralYears())
+        // A travel over the new year is on both days
+        assertTrue(timeline(emptyList(), listOf(TimelineEvent(3, "2025-12-30", "Travel", "2026-01-02"))).hasSeveralYears())
     }
 }

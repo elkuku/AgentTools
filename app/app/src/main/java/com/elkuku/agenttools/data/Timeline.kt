@@ -161,3 +161,6 @@ fun List<TimelineItem>.filtered(
         }
         listed && (range == null || it.days.overlaps(range))
     }
+
+/** Whether the timeline has entries of several years: each can be collapsed then, as web's. */
+fun List<TimelineItem>.hasSeveralYears(): Boolean = any { it.day.year != first().day.year }

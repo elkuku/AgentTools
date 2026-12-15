@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
@@ -57,6 +58,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.elkuku.agenttools.R
@@ -70,6 +74,7 @@ import com.elkuku.agenttools.data.TimelineKind
 import com.elkuku.agenttools.data.TravelEdge
 import com.elkuku.agenttools.data.day
 import com.elkuku.agenttools.data.filtered
+import com.elkuku.agenttools.data.hasSeveralYears
 import com.elkuku.agenttools.data.isInTravel
 import com.elkuku.agenttools.data.kind
 import com.elkuku.agenttools.data.medalFor
@@ -218,14 +223,26 @@ fun Timeline(
     val travelEvents = remember(events) { events.filter { it.isTravel } }
     // The banners done that show their picture (by bannerId); collapsed at first, as web's
     var openBanners by remember { mutableStateOf(emptySet<String>()) }
+    // On a timeline over several years (whatever the filters leave) each can be collapsed, as web's:
+    // the topmost shown is open, the others are not, until the user opens (true) or collapses them
+    val collapsible = remember(items) { items.hasSeveralYears() }
+    var chosenYears by rememberSaveable { mutableStateOf(emptyMap<Int, Boolean>()) }
     Column {
         shown.forEachIndexed { index, item ->
             // A year's label before its newest entry, as web's; in a travel over the new year with its line
             val year = item.day.year
+            val collapsed = collapsible && !(chosenYears[year] ?: (year == shown.first().day.year))
             if (index == 0 || shown[index - 1].day.year != year) {
                 val inTravel = travels && ((item is TimelineItem.Event && item.edge == TravelEdge.START) || item.isInTravel(travelEvents))
-                YearRow(year, travelLine = TravelLine.THROUGH.takeIf { inTravel })
+                YearRow(
+                    year,
+                    // A collapsed year has no entries to lead the line to
+                    travelLine = TravelLine.THROUGH.takeIf { inTravel && !collapsed },
+                    open = !collapsed,
+                    onOpen = { open: Boolean -> chosenYears = chosenYears + (year to open) }.takeIf { collapsible },
+                )
             }
+            if (collapsed) return@forEachIndexed
             // The travel line goes with the travels
             val travelLine = when {
                 !travels -> null
@@ -411,15 +428,24 @@ private enum class TravelLine { END, THROUGH, START }
 
 /**
  * A year's label on the line (centered on it, as web's), before its newest entry; [travelLine] in
- * a travel over the new year.
+ * a travel over the new year. With [onOpen] a tap collapses the year or opens it again.
  */
 @Composable
-private fun YearRow(year: Int, travelLine: TravelLine?) {
+private fun YearRow(year: Int, travelLine: TravelLine?, open: Boolean, onOpen: ((Boolean) -> Unit)?) {
     val line = MaterialTheme.colorScheme.outlineVariant
     val travel = timelineColors().travel
-    Box(
+    val stateText = stringResource(if (open) R.string.timeline_year_open else R.string.timeline_year_collapsed)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
+            .then(
+                onOpen?.let {
+                    Modifier
+                        .toggleable(value = open, role = Role.Button, onValueChange = it)
+                        .semantics { stateDescription = stateText }
+                } ?: Modifier,
+            )
             .padding(bottom = 8.dp)
             .drawBehind {
                 // As TimelineRow's: the timeline 12 dp left of its 36 dp column's end, the travel line left of it
@@ -441,6 +467,14 @@ private fun YearRow(year: Int, travelLine: TravelLine?) {
                     .background(MaterialTheme.colorScheme.secondaryContainer, CircleShape)
                     .border(2.dp, MaterialTheme.colorScheme.outline, CircleShape)
                     .padding(horizontal = 10.dp, vertical = 3.dp),
+            )
+        }
+        if (onOpen != null) {
+            Icon(
+                painterResource(R.drawable.ic_bi_chevron_right),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 14.dp).size(14.dp).rotate(if (open) 90f else 0f),
             )
         }
     }

@@ -163,6 +163,7 @@ Clear `debug.fakeSignInEmail` and set `APP_FAKE_GOOGLE_TOKENS=0` to go back to r
   `UiState.timelineOpen`, over My stats), where events are added, changed and deleted
   (`TimelineEventDialog`; `POST` / `PATCH` / `DELETE /api/timeline-events`); an agent's profile shows
   them read-only with the history (`GET /api/agents/{agentName}` `events`).
+  With entries of several years (`hasSeveralYears`) only the topmost shown is open at first and a tap on a year's label opens or collapses it, as web's.
   The list shows each day in the app's language without the time (`localDate`, `FormatStyle.MEDIUM`, as web's).
   Below the chart (`RangeRow`, as web's) the date range chip opens a `DateRangePicker` where only the days with an upload are
   selectable (`data/StatsComparison.kt` `uploadDays`); on the own timeline (`Timeline(compare = true)`) a segmented

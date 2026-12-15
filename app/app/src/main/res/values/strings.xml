@@ -150,6 +150,8 @@
     <string name="timeline_filter_new_level">New level</string>
     <string name="timeline_filter_all_dates">All dates</string>
     <string name="timeline_filter_none">No entries match the filters.</string>
+    <string name="timeline_year_open">Open</string>
+    <string name="timeline_year_collapsed">Collapsed</string>
 
     <!-- Custom medals -->
     <string name="medal_group_season">Anomaly season</string>
