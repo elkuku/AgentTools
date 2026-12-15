@@ -49,6 +49,7 @@ import com.elkuku.agenttools.data.UserRole
 import com.elkuku.agenttools.data.UsersResult
 import com.elkuku.agenttools.data.VisibilityResult
 import com.elkuku.agenttools.data.importResultFor
+import com.elkuku.agenttools.data.NO_MEDALS
 import com.elkuku.agenttools.data.mergeCustomMedals
 import com.elkuku.agenttools.data.parseIngressStats
 import com.elkuku.agenttools.scan.ArgbImage
@@ -113,6 +114,8 @@ data class UiState(
     val importResult: ImportResult? = null,
     /** The user's custom medals; null until loaded. */
     val customMedals: List<CustomMedalTier>? = null,
+    /** The stored custom medals the app does not know, sent back unchanged when saving. */
+    val unknownCustomMedals: JsonObject = NO_MEDALS,
     /** Custom medals recognized in shared screenshots, for the user to review before saving. */
     val medalScan: List<RecognizedMedal>? = null,
     /** How many recognized custom medals were left out of [medalScan] because they are saved already. */
@@ -218,6 +221,7 @@ class MainViewModel(
                 timelineEvents = null,
                 importResult = null,
                 customMedals = null,
+                unknownCustomMedals = NO_MEDALS,
                 bannergress = null,
                 doneBanners = null,
                 bannergressOpen = false,
@@ -498,7 +502,7 @@ class MainViewModel(
     /** The data shown came from the old server: forget it and load it from the new one. */
     fun serverChanged(context: Context) {
         if (_state.value.session == null) return
-        _state.update { it.copy(role = null, agentName = null, entries = null, timelineEvents = null, importResult = null, customMedals = null, visibleParts = emptySet(), avatar = null, visibilityChosen = true, bannergress = null, doneBanners = null) }
+        _state.update { it.copy(role = null, agentName = null, entries = null, timelineEvents = null, importResult = null, customMedals = null, unknownCustomMedals = NO_MEDALS, visibleParts = emptySet(), avatar = null, visibilityChosen = true, bannergress = null, doneBanners = null) }
         refresh(context)
     }
 
@@ -623,7 +627,7 @@ class MainViewModel(
         // Taken before saving, so a sign-in and a save at the same time save them only once
         _state.update { it.copy(pendingMedals = null) }
         val result = withProgress(UiText.Plural(R.plurals.saving_custom_medals, medals.size)) {
-            withToken(context, { it is CustomMedalsResult.Unauthorized }) { api.saveCustomMedals(it, mergeCustomMedals(saved, medals)) }
+            withToken(context, { it is CustomMedalsResult.Unauthorized }) { api.saveCustomMedals(it, mergeCustomMedals(saved, medals), state.unknownCustomMedals) }
         }
 
         if (result !is CustomMedalsResult.Success) {
@@ -631,7 +635,7 @@ class MainViewModel(
         }
         when (result) {
             is CustomMedalsResult.Success -> _state.update {
-                it.copy(customMedals = result.medals, status = Status(UiText.Plural(R.plurals.custom_medals_saved, medals.size), false))
+                it.copy(customMedals = result.medals, unknownCustomMedals = result.unknown, status = Status(UiText.Plural(R.plurals.custom_medals_saved, medals.size), false))
             }
             is CustomMedalsResult.Failure -> _state.update { it.copy(status = Status(result.message, true)) }
             is CustomMedalsResult.Unauthorized -> signedOutBy(result.message)
@@ -650,6 +654,7 @@ class MainViewModel(
                     role = result.role,
                     agentName = result.agentName,
                     customMedals = result.customMedals,
+                    unknownCustomMedals = result.unknownCustomMedals,
                     visibleParts = result.visibleParts,
                     visibilityChosen = result.visibilityChosen,
                     avatar = result.avatar,
@@ -867,6 +872,7 @@ class MainViewModel(
             entries = null,
             timelineEvents = null,
             customMedals = null,
+            unknownCustomMedals = NO_MEDALS,
             bannergress = null,
             doneBanners = null,
             bannergressOpen = false,

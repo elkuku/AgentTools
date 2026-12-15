@@ -101,7 +101,8 @@ sealed interface SaveResult {
 }
 
 sealed interface CustomMedalsResult {
-    data class Success(val medals: List<CustomMedalTier>) : CustomMedalsResult
+    /** [unknown]: the stored entries the app does not know ([unknownCustomMedals]). */
+    data class Success(val medals: List<CustomMedalTier>, val unknown: JsonObject = NO_MEDALS) : CustomMedalsResult
 
     /** The ID token was rejected (expired or invalid). */
     data class Unauthorized(val message: UiText) : CustomMedalsResult
@@ -137,6 +138,8 @@ sealed interface MeResult {
         val avatar: String? = null,
         /** What the app synced from Bannergress; null until it did. */
         val bannergress: BannergressSync? = null,
+        /** The stored custom medals the app does not know ([unknownCustomMedals]), to send back on a save. */
+        val unknownCustomMedals: JsonObject = NO_MEDALS,
     ) : MeResult
 
     /** The ID token was rejected (expired or invalid). */
@@ -182,8 +185,11 @@ interface StatsApi {
     /** `GET /api/agent-stats`: the user's agent stats, newest first (all pages). */
     suspend fun list(idToken: String): AgentStatsResult
 
-    /** `PATCH /api/me`: replaces all of the user's custom medals. */
-    suspend fun saveCustomMedals(idToken: String, medals: List<CustomMedalTier>): CustomMedalsResult
+    /**
+     * `PATCH /api/me`: replaces all of the user's custom medals with [medals] and [keep], the stored
+     * entries the app does not know ([unknownCustomMedals]).
+     */
+    suspend fun saveCustomMedals(idToken: String, medals: List<CustomMedalTier>, keep: JsonObject = NO_MEDALS): CustomMedalsResult
 
     /** `PATCH /api/me`: what the app synced from Bannergress, replacing the last sync. */
     suspend fun saveBannergress(idToken: String, sync: BannergressSync): BannergressSaveResult
@@ -268,7 +274,18 @@ class KtorStatsApi(
 
         return when (response.status) {
             HttpStatusCode.OK -> response.decodeOrNull<MeResponse>()
-                ?.let { MeResult.Success(UserRole.fromServer(it.role), it.agentName, it.customMedals?.let(::customMedalsFromJson), it.parts, it.visibilityChosen, it.avatar, it.bannergress) }
+                ?.let {
+                    MeResult.Success(
+                        UserRole.fromServer(it.role),
+                        it.agentName,
+                        it.customMedals?.let(::customMedalsFromJson),
+                        it.parts,
+                        it.visibilityChosen,
+                        it.avatar,
+                        it.bannergress,
+                        it.customMedals?.let(::unknownCustomMedals) ?: NO_MEDALS,
+                    )
+                }
                 ?: MeResult.Failure(uiText(R.string.error_unexpected_response))
 
             HttpStatusCode.Unauthorized -> MeResult.Unauthorized(response.errorMessage() ?: uiText(R.string.error_unauthorized))
@@ -372,14 +389,14 @@ class KtorStatsApi(
         return AgentStatsResult.Success(entries)
     }
 
-    override suspend fun saveCustomMedals(idToken: String, medals: List<CustomMedalTier>): CustomMedalsResult {
+    override suspend fun saveCustomMedals(idToken: String, medals: List<CustomMedalTier>, keep: JsonObject): CustomMedalsResult {
         val response = try {
             client.patch(meUrl) {
                 bearerAuth(idToken)
                 contentType(MergePatchJson)
                 accept(LdJson)
                 // All groups: a merge patch keeps the groups it does not send
-                setBody(buildJsonObject { put("customMedals", customMedalsToJson(medals)) })
+                setBody(buildJsonObject { put("customMedals", customMedalsToJson(medals, keep)) })
             }
         } catch (e: IOException) {
             return CustomMedalsResult.Failure(networkError(e))
@@ -387,7 +404,7 @@ class KtorStatsApi(
 
         return when (response.status) {
             HttpStatusCode.OK -> response.decodeOrNull<MeResponse>()?.customMedals
-                ?.let { CustomMedalsResult.Success(customMedalsFromJson(it)) }
+                ?.let { CustomMedalsResult.Success(customMedalsFromJson(it), unknownCustomMedals(it)) }
                 ?: CustomMedalsResult.Failure(uiText(R.string.error_unexpected_response))
 
             HttpStatusCode.Unauthorized -> CustomMedalsResult.Unauthorized(response.errorMessage() ?: uiText(R.string.error_unauthorized))

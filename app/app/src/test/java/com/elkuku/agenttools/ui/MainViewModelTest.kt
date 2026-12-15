@@ -7,6 +7,7 @@ import com.elkuku.agenttools.UiText
 import com.elkuku.agenttools.auth.AuthException
 import com.elkuku.agenttools.auth.BannergressConnector
 import com.elkuku.agenttools.auth.BannergressLogin
+import com.elkuku.agenttools.data.NO_MEDALS
 import com.elkuku.agenttools.data.BannergressResult
 import com.elkuku.agenttools.data.BannergressSaveResult
 import com.elkuku.agenttools.data.BannergressSync
@@ -1136,6 +1137,19 @@ class MainViewModelTest {
     }
 
     @Test
+    fun savingKeepsTheMedalsTheAppDoesNotKnow() {
+        val viewModel = signedIn()
+        // Saved on the website, from a newer medal list than the app's
+        val unknown = JsonObject(mapOf("event" to JsonObject(mapOf("new_op" to JsonPrimitive("gold")))))
+        api.serverUnknownMedals = unknown
+
+        viewModel.saveMedalScan(context, listOf(CustomMedalTier(orion, "gold")))
+
+        assertEquals(listOf(unknown), api.keptMedals)
+        assertEquals(unknown, viewModel.state.value.unknownCustomMedals)
+    }
+
+    @Test
     fun reviewBeforeSignInIsSavedAfterSignIn() {
         val viewModel = viewModel()
 
@@ -1254,7 +1268,7 @@ class MainViewModelTest {
 
         override suspend fun me(idToken: String): MeResult {
             if (!authorized(idToken)) return MeResult.Unauthorized(UiText.Plain("Expired."))
-            return me ?: MeResult.Success(UserRole.USER, "TestAgent", serverMedals)
+            return me ?: MeResult.Success(UserRole.USER, "TestAgent", serverMedals, unknownCustomMedals = serverUnknownMedals)
         }
 
         /** What `PATCH /api/me` with the visible parts answers; null for success. */
@@ -1282,11 +1296,17 @@ class MainViewModelTest {
         var medalFailure: CustomMedalsResult? = null
         val savedMedals = mutableListOf<List<CustomMedalTier>>()
 
-        override suspend fun saveCustomMedals(idToken: String, medals: List<CustomMedalTier>): CustomMedalsResult {
+        /** The stored custom medals the app does not know, and those each save sent back. */
+        var serverUnknownMedals: JsonObject = NO_MEDALS
+        val keptMedals = mutableListOf<JsonObject>()
+
+        override suspend fun saveCustomMedals(idToken: String, medals: List<CustomMedalTier>, keep: JsonObject): CustomMedalsResult {
             medalFailure?.let { return it }
             savedMedals += medals
+            keptMedals += keep
             serverMedals = medals
-            return CustomMedalsResult.Success(medals)
+            serverUnknownMedals = keep
+            return CustomMedalsResult.Success(medals, keep)
         }
 
         /** What `GET /api/agents` answers. */

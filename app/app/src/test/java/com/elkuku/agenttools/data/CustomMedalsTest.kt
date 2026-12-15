@@ -61,6 +61,29 @@ class CustomMedalsTest {
     }
 
     @Test
+    fun unknownMedalsAreTheEntriesTheListSkips() {
+        val json = Json.parseToJsonElement(
+            """{"@id": "/api/me/custom-medals", "anomaly": {"orion": "onyx", "echo": "", "gone": ""},
+                "annual": {"voyager": 2}, "event": {"new_op": "gold"}}""",
+        ).jsonObject
+
+        assertEquals(
+            Json.parseToJsonElement("""{"anomaly": {"orion": "onyx", "gone": ""}, "event": {"new_op": "gold"}}"""),
+            unknownCustomMedals(json),
+        )
+    }
+
+    @Test
+    fun theUnknownMedalsAreSentBackAndAKnownTierWins() {
+        val keep = Json.parseToJsonElement("""{"anomaly": {"orion": "onyx", "gone": ""}, "event": {"new_op": "gold"}}""").jsonObject
+
+        assertEquals(
+            Json.parseToJsonElement("""{"anomaly": {"orion": "gold", "gone": ""}, "annual": {}, "event": {"new_op": "gold"}}"""),
+            customMedalsToJson(listOf(CustomMedalTier(orion, "gold")), keep),
+        )
+    }
+
+    @Test
     fun mergeTakesTheNewTierInMedalOrder() {
         val saved = listOf(CustomMedalTier(echo, ""), CustomMedalTier(orion, "bronze"))
 

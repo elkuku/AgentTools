@@ -14,6 +14,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.IOException
@@ -545,6 +546,28 @@ class KtorStatsApiTest {
     }
 
     @Test
+    fun meKeepsTheCustomMedalsTheAppDoesNotKnow() = runTest {
+        val engine = MockEngine {
+            respond(
+                """{"@id": "/api/me", "role": "ROLE_USER", "agentName": "TestAgent",
+                    "customMedals": {"anomaly": {"orion": "platinum"}, "annual": [], "event": {"new_op": "gold"}}}""",
+                HttpStatusCode.OK,
+                jsonHeaders,
+            )
+        }
+
+        assertEquals(
+            MeResult.Success(
+                UserRole.USER,
+                "TestAgent",
+                listOf(CustomMedalTier(orion, "platinum")),
+                unknownCustomMedals = Json.parseToJsonElement("""{"event": {"new_op": "gold"}}""").jsonObject,
+            ),
+            KtorStatsApi("http://server", engine).me("t"),
+        )
+    }
+
+    @Test
     fun saveCustomMedalsPatchesMeWithAllGroups() = runTest {
         val engine = MockEngine { req ->
             assertEquals(HttpMethod.Patch, req.method)
@@ -564,6 +587,26 @@ class KtorStatsApiTest {
         val medals = listOf(CustomMedalTier(orion, "gold"), CustomMedalTier(voyager, "silver"))
 
         assertEquals(CustomMedalsResult.Success(medals), KtorStatsApi("http://server", engine).saveCustomMedals("t", medals))
+    }
+
+    @Test
+    fun saveCustomMedalsSendsBackTheMedalsTheAppDoesNotKnow() = runTest {
+        val engine = MockEngine { req ->
+            assertEquals(
+                Json.parseToJsonElement("""{"customMedals": {"anomaly": {"orion": "gold"}, "annual": {}, "event": {"new_op": "gold"}}}"""),
+                Json.parseToJsonElement(String(req.body.toByteArray())),
+            )
+            respond(
+                """{"@id": "/api/me", "role": "ROLE_USER", "agentName": null,
+                    "customMedals": {"anomaly": {"orion": "gold"}, "annual": [], "event": {"new_op": "gold"}}}""",
+                HttpStatusCode.OK,
+                jsonHeaders,
+            )
+        }
+        val keep = Json.parseToJsonElement("""{"event": {"new_op": "gold"}}""").jsonObject
+        val medals = listOf(CustomMedalTier(orion, "gold"))
+
+        assertEquals(CustomMedalsResult.Success(medals, keep), KtorStatsApi("http://server", engine).saveCustomMedals("t", medals, keep))
     }
 
     @Test

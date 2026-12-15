@@ -1,6 +1,7 @@
 package com.elkuku.agenttools.data
 
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
@@ -10,10 +11,14 @@ import kotlinx.serialization.json.intOrNull
  * Custom medals as 4e-website stores them (and web's `/api/me/custom-medals`):
  * `{"anomaly": {"orion": "platinum", "echo": ""}, "annual": {"voyager": 5}, "event": {…}}`.
  * Anomaly and event medals have their tier ("" for none), annual medals the level 1 (bronze) to 5 (onyx).
+ * [keep] are stored entries the app does not know ([unknownCustomMedals]): the server replaces each
+ * group sent, so they are sent back unchanged instead of being deleted.
  */
-fun customMedalsToJson(medals: List<CustomMedalTier>): JsonObject = buildJsonObject {
+fun customMedalsToJson(medals: List<CustomMedalTier>, keep: JsonObject = NO_MEDALS): JsonObject = buildJsonObject {
     CUSTOM_MEDAL_GROUPS.forEach { group ->
         put(group, buildJsonObject {
+            // A medal of [keep] that is in [medals] too gets the tier of [medals]
+            (keep[group] as? JsonObject).orEmpty().forEach { (key, value) -> put(key, value) }
             medals.filter { it.medal.group == group }.forEach {
                 put(it.medal.key, if (group == "annual") JsonPrimitive(it.medal.tiers.indexOf(it.tier) + 1) else JsonPrimitive(it.tier))
             }
@@ -39,4 +44,20 @@ fun customMedalsFromJson(json: JsonObject): List<CustomMedalTier> = json.flatMap
 fun mergeCustomMedals(medals: List<CustomMedalTier>, update: List<CustomMedalTier>): List<CustomMedalTier> {
     val updated = update.map { it.medal }.toSet()
     return (medals.filterNot { it.medal in updated } + update).sortedBy { CUSTOM_MEDALS.indexOf(it.medal) }
+}
+
+/** No custom medals: the default of the entries to keep. */
+val NO_MEDALS = JsonObject(emptyMap())
+
+/**
+ * The stored entries [customMedalsFromJson] skips: medals or tiers of a newer medal list, e.g. one
+ * saved on the website before this app knew it. Only the groups of [CUSTOM_MEDAL_GROUPS].
+ */
+fun unknownCustomMedals(json: JsonObject): JsonObject {
+    val known = customMedalsFromJson(json).map { it.medal.group to it.medal.key }.toSet()
+    val groups = CUSTOM_MEDAL_GROUPS.associateWith { group ->
+        (json[group] as? JsonObject).orEmpty().filterKeys { (group to it) !in known }
+    }.filterValues { it.isNotEmpty() }
+
+    return JsonObject(groups.mapValues { (_, medals) -> JsonObject(medals) as JsonElement })
 }
