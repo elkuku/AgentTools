@@ -1,8 +1,8 @@
 # Ingress Mission Days
 
-Mission Days from the quarterly lists on [ingress.com/news](https://ingress.com/news) and archived Ingress event pages, as of 4 November 2026.
+Mission Days from the quarterly lists on [ingress.com/news](https://ingress.com/news) and archived Ingress event pages, as of 14 December 2026.
 
-**560 Mission Days**, from 2015 to December 2026. Dates after 4 November 2026 are still upcoming.
+**561 Mission Days**, from 2015 to December 2026.
 
 See also: [XM Anomalies](./anomalies).
 
@@ -26,7 +26,7 @@ The cities are written as the lists give them, so spelling varies. The flags sho
 
 ## 2026
 
-38 Mission Days.
+39 Mission Days.
 
 ### Q4 2026
 
@@ -34,13 +34,14 @@ Source: [2026 Q4 Mission Days](https://ingress.com/news/2026-q4-md)
 
 | Date | City | Type |
 |---|---|---|
-| 7 Nov | 🇨🇳 Zhuhai, China | Mission Day (upcoming) |
-| 14 Nov | 🇹🇭 Khon Kaen, Thailand | Mission Day (upcoming) |
-| 14 Nov | 🇷🇸 Novi Sad, Serbia | Mission Day (upcoming) |
-| 21 Nov | 🇲🇾 Putrajaya, Malaysia | Mission Day (upcoming) |
-| 29 Nov | 🇨🇳 Shanghai, China | Mission Day (upcoming) |
-| 5 Dec | 🇺🇸 Bellevue, WA, United States | Mission Day (upcoming) |
-| 6 Dec | 🇨🇳 Guangzhou, China | Mission Day (upcoming) |
+| 7 Nov | 🇨🇳 Zhuhai, China | Mission Day |
+| 14 Nov | 🇹🇭 Khon Kaen, Thailand | Mission Day |
+| 14 Nov | 🇷🇸 Novi Sad, Serbia | Mission Day |
+| 21 Nov | 🇲🇾 Putrajaya, Malaysia | Mission Day |
+| 29 Nov | 🇨🇳 Shanghai, China | Mission Day |
+| 5 Dec | 🇺🇸 Bellevue, WA, United States | Mission Day |
+| 5 Dec | 🇺🇸 Little Tokyo, Los Angeles, CA, United States | Mission Day |
+| 6 Dec | 🇨🇳 Guangzhou, China | Mission Day |
 
 ### Q3 2026
 

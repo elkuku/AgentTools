@@ -1,6 +1,6 @@
 # Ingress Operations
 
-Global Ops, Campaigns and Challenges with a medal of their own, newest first, as of 5 November 2026. XM Anomalies are on their own page.
+Global Ops, Campaigns and Challenges with a medal of their own, newest first, as of 14 December 2026. XM Anomalies are on their own page.
 
 See also: [XM Anomalies](./anomalies) and [Ingress years](./ingress-years).
 
@@ -25,8 +25,13 @@ The End column is the last day, as the source gives it, mostly in UTC. A medal y
 
 | Medal | Operation | Start | End | Required actions | Source | Notes |
 |---|---|---|---|---|---|---|
+| ![Leonids: A Feline Adventure](../../app/app/src/main/assets/custom_medals/event_badge_leonids_a_feline_adventure.webp) | Leonids: A Feline Adventure | 16 Nov | 9 Dec 2026 | Buy the Dispatch Campaign for 15,000 CMU and complete Stage 1 | [Official](https://ingress.com/news/2026-leonids) | – |
+| ![Leonids: Brilliant Passage](../../app/app/src/main/assets/custom_medals/event_badge_leonids_brilliant_passage.webp) | Leonids: Brilliant Passage | 16 Nov | 9 Dec 2026 | Buy the Dispatch Campaign for 15,000 CMU and complete Stage 1 | [Official](https://ingress.com/news/2026-leonids) | – |
+| ![Leonids: The Lion Awakens](../../app/app/src/main/assets/custom_medals/event_badge_leonids_the_lion_awakens.webp) | Leonids: The Lion Awakens | 5 Nov | 30 Nov 2026 | Buy the Dispatch Campaign for 20,000 CMU and complete Stage 1 | [Official](https://ingress.com/news/2026-leonids) | – |
+| ![Leonids: Through the Ages](../../app/app/src/main/assets/custom_medals/event_badge_leonids_through_the_ages.webp) | Leonids: Through the Ages | 5 Nov | 30 Nov 2026 | Stage 1 of the free Dispatch Campaign | [Official](https://ingress.com/news/2026-cygnus) | – |
 | ![Cygnus: Global Battles](../../app/app/src/main/assets/custom_medals/event_badge_cygnus_gold.webp) | Cygnus: Global Battles | 1 Oct | 28 Oct 2026 | The 3 Assignments of the free Dispatch Campaign, for 3 tiers | [Official](https://ingress.com/news/2026-cygnus) | – |
 | ![Apollo: Global Op](../../app/app/src/main/assets/custom_medals/event_badge_apollo_gold.webp) | Apollo: Global Op | 26 Aug | 16 Sep 2026 | Bounties in the 3 Assignments of a Dispatch Campaign, for 3 tiers | [Official](https://ingress.com/news/2026-apollo) | – |
+| ![Moonlit Paths](../../app/app/src/main/assets/custom_medals/event_badge_moonlit_paths.webp) | Moonlit Paths | 15 Jul | 14 Aug 2026 | Assignment 5 of Stage 1 of the free Dispatch Campaign, each 4 of 5 Bounties such as Hacks, Kinetic Programs and Daily Bounties | [Official](https://ingress.com/news/2026-moonlitpaths) | The medal is called Moonlit Paths 2026 in the rules |
 | ![Summer Solstice 2026](../../app/app/src/main/assets/custom_medals/event_badge_2026_summer_solstice_silver.webp) | Summer Solstice 2026 | 5 Jun | 29 Jun 2026 | Assignments of the Dispatch Campaign, each 3 of 4 Bounties such as Kinetic Programs, Resonators and Links. Bronze and Silver | [Official](https://ingress.com/news/2026-summer) | Extended from 22 Jun |
 | ![Orion: Global Op](../../app/app/src/main/assets/custom_medals/event_badge_orion_gold.webp) | Orion: Global Op | 24 Apr | 11 May 2026 | Linking and Fielding Bounties in the 3 Assignments of a Dispatch Campaign, for 3 tiers | [Official](https://ingress.com/news/2026-orion) | – |
 | ![+Gamma: Global Op](../../app/app/src/main/assets/custom_medals/event_badge_plus_gamma_gold.webp) | +Gamma: Global Op | 13 Feb | 23 Feb 2026 | Linking Bounties in the 3 Assignments of a Dispatch Campaign, for 3 tiers | [Official](https://ingress.com/news/2026-plusgamma) | – |
