@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -39,6 +40,7 @@ import com.elkuku.agenttools.R
 import com.elkuku.agenttools.asString
 import com.elkuku.agenttools.auth.GoogleSession
 import com.elkuku.agenttools.data.AgentStatEntry
+import com.elkuku.agenttools.data.AppUpdate
 import com.elkuku.agenttools.data.CustomMedalTier
 import com.elkuku.agenttools.data.UserRole
 import com.elkuku.agenttools.ui.theme.AgentToolsTheme
@@ -71,6 +73,8 @@ fun MainScreen(
     onDismissVisibility: () -> Unit,
     onSaveMedalScan: (List<CustomMedalTier>) -> Unit,
     onDismissMedalScan: () -> Unit,
+    update: AppUpdate? = null,
+    onDismissUpdate: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -101,6 +105,8 @@ fun MainScreen(
         },
     ) { padding ->
         RefreshableColumn(state, onRefresh, Modifier.padding(padding)) {
+            update?.let { UpdateCard(it, onDismissUpdate) }
+
             if (state.askVisibility) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
@@ -122,6 +128,24 @@ fun MainScreen(
                 Landing(serverUrl)
             } else {
                 Home(state, serverUrl, onOpenStats = onOpenStats, onOpenTimeline = onOpenTimeline, onOpenBanners = onOpenBanners, onOpenAgents = onOpenAgents, onOpenSettings = onOpenSettings)
+            }
+        }
+    }
+}
+
+/** A newer release of the app: download it from its release page, or not now. */
+@Composable
+private fun UpdateCard(update: AppUpdate, onDismiss: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.update_available, update.version))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { uriHandler.openUri(update.url) }) { Text(stringResource(R.string.download)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.later)) }
             }
         }
     }

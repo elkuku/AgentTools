@@ -12,6 +12,8 @@
     <string name="cancel">Abbrechen</string>
     <string name="delete">Löschen</string>
     <string name="later">Später</string>
+    <string name="update_available">Version %1$s von AgentTools ist verfügbar.</string>
+    <string name="download">Herunterladen</string>
     <string name="loading">Wird geladen…</string>
     <string name="menu">Menü</string>
     <string name="app_icon">AgentTools-Symbol</string>

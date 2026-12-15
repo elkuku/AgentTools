@@ -9,11 +9,16 @@ import androidx.activity.compose.setContent
 import androidx.compose.ui.res.stringResource
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.elkuku.agenttools.data.AppUpdate
 import com.elkuku.agenttools.ui.AgentTimelineScreen
 import com.elkuku.agenttools.ui.AgentsScreen
 import com.elkuku.agenttools.ui.AppBuild
@@ -54,6 +59,8 @@ class MainActivity : ComponentActivity() {
 
     private val serverSettings get() = (application as AgentToolsApplication).serverSettings
 
+    private val appUpdates get() = (application as AgentToolsApplication).appUpdates
+
     // The chosen language before Android 13 (AppLanguage)
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
 
@@ -69,6 +76,8 @@ class MainActivity : ComponentActivity() {
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 val serverUrl by serverSettings.url.collectAsStateWithLifecycle()
                 val activity = this@MainActivity
+                var update by remember { mutableStateOf<AppUpdate?>(null) }
+                LaunchedEffect(Unit) { update = appUpdates?.check() }
 
                 if (state.historyOpen) {
                     BackHandler(onBack = viewModel::closeHistory)
@@ -218,6 +227,11 @@ class MainActivity : ComponentActivity() {
                         onDismissVisibility = viewModel::dismissVisibility,
                         onSaveMedalScan = { viewModel.saveMedalScan(activity, it) },
                         onDismissMedalScan = viewModel::dismissMedalScan,
+                        update = update,
+                        onDismissUpdate = {
+                            update?.let { appUpdates?.dismiss(it) }
+                            update = null
+                        },
                     )
                 }
             }

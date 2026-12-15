@@ -6,6 +6,7 @@ import com.elkuku.agenttools.auth.BannergressAuth
 import com.elkuku.agenttools.auth.BannergressConnector
 import com.elkuku.agenttools.auth.GoogleAuth
 import com.elkuku.agenttools.auth.createGoogleAuth
+import com.elkuku.agenttools.data.AppUpdateChecker
 import com.elkuku.agenttools.data.BannergressApi
 import com.elkuku.agenttools.data.FileHistoryCache
 import com.elkuku.agenttools.data.FileIngressEventCache
@@ -46,6 +47,15 @@ class AgentToolsApplication : Application() {
 
     /** The last history documents loaded, shown right away and offline. */
     val historyCache: HistoryCache by lazy { FileHistoryCache(filesDir) }
+
+    /** Looks for a newer release on GitHub; only the release app is installed from there. */
+    val appUpdates: AppUpdateChecker? by lazy {
+        if (BuildConfig.BUILD_TYPE == "release") {
+            AppUpdateChecker(BuildConfig.VERSION_NAME, SharedPreferencesStore(getSharedPreferences("updates", MODE_PRIVATE)))
+        } else {
+            null
+        }
+    }
 
     /** Decodes the medal images on first use: get it off the main thread. */
     val medalScanner: MedalScanner by lazy { loadMedalScanner(this) }
