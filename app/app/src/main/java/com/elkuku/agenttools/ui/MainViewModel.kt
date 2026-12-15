@@ -51,6 +51,9 @@ import com.elkuku.agenttools.data.VisibilityResult
 import com.elkuku.agenttools.data.importResultFor
 import com.elkuku.agenttools.data.NO_MEDALS
 import com.elkuku.agenttools.data.mergeCustomMedals
+import com.elkuku.agenttools.data.unknownCustomMedals
+import com.elkuku.agenttools.data.customMedalsFromJson
+import com.elkuku.agenttools.data.customMedalsToJson
 import com.elkuku.agenttools.data.parseIngressStats
 import com.elkuku.agenttools.scan.ArgbImage
 import com.elkuku.agenttools.scan.RecognizedMedal
@@ -552,6 +555,16 @@ class MainViewModel(
     }
 
     fun dismissMedalScan() = _state.update { it.copy(medalScan = null, medalScanKnown = 0) }
+
+    /**
+     * The custom medal list changed (CustomMedalSync): the user's stored medals are read again, so
+     * one the app did not know before is shown.
+     */
+    fun customMedalsChanged() = _state.update { state ->
+        val known = state.customMedals ?: return@update state
+        val stored = customMedalsToJson(known, state.unknownCustomMedals)
+        state.copy(customMedals = customMedalsFromJson(stored), unknownCustomMedals = unknownCustomMedals(stored))
+    }
 
     /** Loads the account, then saves stats and custom medals shared before sign-in, or just loads the stats. */
     private suspend fun savePendingOrLoad(context: Context) {

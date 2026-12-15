@@ -24,6 +24,8 @@ import com.elkuku.agenttools.data.AgentStatsResult
 import com.elkuku.agenttools.data.AgentSummary
 import com.elkuku.agenttools.data.AgentsResult
 import com.elkuku.agenttools.data.CUSTOM_MEDALS
+import com.elkuku.agenttools.data.CustomMedal
+import com.elkuku.agenttools.data.CustomMedalCatalog
 import com.elkuku.agenttools.data.CustomMedalsResult
 import com.elkuku.agenttools.data.CustomMedalTier
 import com.elkuku.agenttools.data.Link
@@ -1134,6 +1136,25 @@ class MainViewModelTest {
         assertNull(viewModel.state.value.medalScan)
         assertNull(viewModel.state.value.pendingMedals)
         assertEquals(Status(UiText.Plural(R.plurals.custom_medals_saved, 1), false), viewModel.state.value.status)
+    }
+
+    @Test
+    fun aMedalTheAppLearnsIsShownWithoutAReload() {
+        val unknown = JsonObject(mapOf("event" to JsonObject(mapOf("new_op" to JsonPrimitive("silver")))))
+        api.serverMedals = listOf(CustomMedalTier(echo, ""))
+        api.serverUnknownMedals = unknown
+        val viewModel = signedIn()
+        val newOp = CustomMedal("event", "new_op", "New Op", listOf("bronze", "silver"), "2027-01-31")
+
+        try {
+            CustomMedalCatalog.use(listOf(newOp) + CUSTOM_MEDALS)
+            viewModel.customMedalsChanged()
+
+            assertEquals(listOf(CustomMedalTier(newOp, "silver"), CustomMedalTier(echo, "")), viewModel.state.value.customMedals)
+            assertEquals(NO_MEDALS, viewModel.state.value.unknownCustomMedals)
+        } finally {
+            CustomMedalCatalog.reset()
+        }
     }
 
     @Test

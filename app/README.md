@@ -111,11 +111,15 @@ Clear `debug.fakeSignInEmail` and set `APP_FAKE_GOOGLE_TOKENS=0` to go back to r
 - `ui/AgentStats.kt` — the latest stats with medals, laid out like 4e-website's agent stats page.
   Medal levels in `data/Medals.kt` (from 4e-website's `MedalChecker`); the badge images in
   `res/drawable-nodpi` are 4e-website's, scaled to 150 px WebP. `web` shows them too (and those
-  in `assets/custom_medals`), with the lists ported to `web/src/Medal/MedalChecker.php`: keep both
-  in sync, and don't move or rename the image folders without changing web's `asset_mapper.yaml`.
-- Custom medals (anomaly, annual and event medals; `data/CustomMedals.kt`, from 4e-website's
-  `MedalChecker::$customMedals`; the anomaly seasons are stored under anomaly but shown in their own
-  section, `CustomMedal.section`, as web's): screenshots of the Ingress medal grid shared with the app
+  in `assets/custom_medals`), with the medal levels ported to `web/src/Medal/MedalChecker.php`: keep
+  both in sync, and don't move or rename the image folders or `resources/custom-medals.json`
+  without changing web's `asset_mapper.yaml` and `MedalChecker::CUSTOM_MEDALS_FILE`.
+- Custom medals (anomaly, annual and event medals, from 4e-website's `MedalChecker::$customMedals`;
+  the anomaly seasons, `season` in the list, are stored under anomaly but shown in their own
+  section, `CustomMedal.section`, as web's): the list is `resources/custom-medals.json`, which web
+  reads too. `data/CustomMedalSync.kt` replaces it with the server's (`GET /api/custom-medals`) on
+  every start and downloads the images the app does not bundle (`files/custom_medals`), so a new
+  medal needs only a web deploy. Screenshots of the Ingress medal grid shared with the app screenshots of the Ingress medal grid shared with the app
   (`image/*`, one or several) are scanned on the device by `scan/MedalScanner.kt`.
   `scan/MedalGrid.kt` finds the honeycomb grid and cuts out each medal (its hexagon: the corners
   of a cell hold the neighbours); each one is compared with

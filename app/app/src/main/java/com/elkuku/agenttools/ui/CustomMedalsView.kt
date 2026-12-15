@@ -42,7 +42,7 @@ import com.elkuku.agenttools.R
 import com.elkuku.agenttools.data.CUSTOM_MEDAL_SECTIONS
 import com.elkuku.agenttools.data.CustomMedalTier
 import com.elkuku.agenttools.data.tierLabel
-import com.elkuku.agenttools.scan.CUSTOM_MEDAL_ASSETS
+import com.elkuku.agenttools.scan.openCustomMedalImage
 import com.elkuku.agenttools.scan.RecognizedMedal
 
 /** The agent's custom medals by group, as on 4e-website's agent stats page. */
@@ -172,13 +172,13 @@ fun CustomMedalBadge(medal: CustomMedalTier, modifier: Modifier = Modifier, size
     AssetMedal(medal.imageName, medal.label, modifier, size)
 }
 
-/** An image of the custom medal assets by its file name; [label] without such an image. */
+/** A custom medal image by its file name (bundled or downloaded); [label] without such an image. */
 @Composable
 fun AssetMedal(imageName: String, label: String, modifier: Modifier = Modifier, size: Dp = 50.dp) {
-    val assets = LocalContext.current.assets
+    val context = LocalContext.current
     val image: ImageBitmap? = remember(imageName) {
         runCatching {
-            assets.open("$CUSTOM_MEDAL_ASSETS/$imageName.webp").use { BitmapFactory.decodeStream(it) }
+            openCustomMedalImage(context, imageName).use { BitmapFactory.decodeStream(it) }
                 ?.asImageBitmap()
         }.getOrNull()
     }

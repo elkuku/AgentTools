@@ -41,13 +41,12 @@ import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels {
-        val app = application as AgentToolsApplication
         viewModelFactory {
             initializer {
                 MainViewModel(
                     app.googleAuth,
                     app.statsApi,
-                    scanMedals = { screenshots -> withContext(Dispatchers.Default) { app.medalScanner.scan(screenshots) } },
+                    scanMedals = { screenshots -> withContext(Dispatchers.Default) { app.medalScanner().scan(screenshots) } },
                     bannergress = app.bannergress,
                     linkCache = app.linkCache,
                     eventCache = app.eventCache,
@@ -60,6 +59,8 @@ class MainActivity : ComponentActivity() {
     private val serverSettings get() = (application as AgentToolsApplication).serverSettings
 
     private val appUpdates get() = (application as AgentToolsApplication).appUpdates
+
+    private val app get() = application as AgentToolsApplication
 
     // The chosen language before Android 13 (AppLanguage)
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
@@ -78,6 +79,9 @@ class MainActivity : ComponentActivity() {
                 val activity = this@MainActivity
                 var update by remember { mutableStateOf<AppUpdate?>(null) }
                 LaunchedEffect(Unit) { update = appUpdates?.check() }
+                LaunchedEffect(serverUrl) {
+                    if (withContext(Dispatchers.IO) { app.customMedalSync.sync() }) viewModel.customMedalsChanged()
+                }
 
                 if (state.historyOpen) {
                     BackHandler(onBack = viewModel::closeHistory)

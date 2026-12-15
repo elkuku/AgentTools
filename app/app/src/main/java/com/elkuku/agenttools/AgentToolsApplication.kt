@@ -8,6 +8,9 @@ import com.elkuku.agenttools.auth.GoogleAuth
 import com.elkuku.agenttools.auth.createGoogleAuth
 import com.elkuku.agenttools.data.AppUpdateChecker
 import com.elkuku.agenttools.data.BannergressApi
+import com.elkuku.agenttools.data.CustomMedal
+import com.elkuku.agenttools.data.CustomMedalCatalog
+import com.elkuku.agenttools.data.CustomMedalSync
 import com.elkuku.agenttools.data.FileHistoryCache
 import com.elkuku.agenttools.data.FileIngressEventCache
 import com.elkuku.agenttools.data.FileLinkListCache
@@ -19,6 +22,8 @@ import com.elkuku.agenttools.data.ServerSettings
 import com.elkuku.agenttools.data.SharedPreferencesStore
 import com.elkuku.agenttools.data.StatsApi
 import com.elkuku.agenttools.scan.MedalScanner
+import com.elkuku.agenttools.scan.bundledCustomMedalImages
+import com.elkuku.agenttools.scan.customMedalImageDirectory
 import com.elkuku.agenttools.scan.loadMedalScanner
 import java.io.File
 
@@ -57,6 +62,27 @@ class AgentToolsApplication : Application() {
         }
     }
 
-    /** Decodes the medal images on first use: get it off the main thread. */
-    val medalScanner: MedalScanner by lazy { loadMedalScanner(this) }
+    /** Keeps the custom medal list up to date with the server's. */
+    val customMedalSync: CustomMedalSync by lazy {
+        CustomMedalSync({ serverSettings.url.value }, customMedalImageDirectory(this), bundledCustomMedalImages(this)::contains)
+    }
+
+    private var scanner: Pair<List<CustomMedal>, MedalScanner>? = null
+
+    /**
+     * Decodes the medal images on first use, and again when the custom medals changed: call it off
+     * the main thread.
+     */
+    @Synchronized
+    fun medalScanner(): MedalScanner {
+        val medals = CustomMedalCatalog.medals
+        scanner?.takeIf { it.first === medals }?.let { return it.second }
+        return loadMedalScanner(this).also { scanner = medals to it }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        // The list of the last sync, before anything shows a medal (a small file)
+        customMedalSync.loadCached()
+    }
 }

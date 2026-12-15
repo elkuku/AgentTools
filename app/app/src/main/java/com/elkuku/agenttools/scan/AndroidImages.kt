@@ -5,11 +5,28 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import com.elkuku.agenttools.R
 import com.elkuku.agenttools.data.CUSTOM_MEDALS
+import com.elkuku.agenttools.data.CustomMedalSync
 import com.elkuku.agenttools.data.CustomMedalTier
+import java.io.File
+import java.io.FileNotFoundException
 import java.io.InputStream
 
 /** Where the custom medal images are, in the assets. */
 const val CUSTOM_MEDAL_ASSETS = "custom_medals"
+
+/** Where the custom medal images the app downloaded are (CustomMedalSync), in its files. */
+fun customMedalImageDirectory(context: Context) = File(context.filesDir, "custom_medals")
+
+/** The names of the bundled custom medal images, without ".webp". */
+fun bundledCustomMedalImages(context: Context): Set<String> =
+    context.assets.list(CUSTOM_MEDAL_ASSETS).orEmpty().map { it.removeSuffix(".webp") }.toSet()
+
+/** The image of that name ([CustomMedalTier.imageName]): bundled, else downloaded. */
+fun openCustomMedalImage(context: Context, name: String): InputStream = try {
+    context.assets.open("$CUSTOM_MEDAL_ASSETS/$name.webp")
+} catch (_: FileNotFoundException) {
+    CustomMedalSync.imageFile(customMedalImageDirectory(context), name).inputStream()
+}
 
 /** Other medals in the Ingress medal grid that look like custom medals: compared, never reported. */
 private val OTHER_MEDALS = listOf(
@@ -36,7 +53,7 @@ fun decodeArgbImage(input: InputStream): ArgbImage? = BitmapFactory.decodeStream
 fun loadMedalScanner(context: Context): MedalScanner {
     val customMedals = CUSTOM_MEDALS.flatMap { medal -> medal.tierOrNone.map { CustomMedalTier(medal, it) } }
         .map { tier ->
-            val image = context.assets.open("$CUSTOM_MEDAL_ASSETS/${tier.imageName}.webp").use(::decodeArgbImage)
+            val image = openCustomMedalImage(context, tier.imageName).use(::decodeArgbImage)
             Reference(tier, MedalFeatures.ofReference(checkNotNull(image) { tier.imageName })!!)
         }
     val others = OTHER_MEDALS.mapNotNull { id ->

@@ -101,10 +101,46 @@ class CustomMedalsTest {
         assertEquals("anomaly", echo.section)
         assertEquals("anomaly", customMedal("anomaly", "orion_onsite")!!.section)
         assertEquals("event", customMedal("event", "orion")!!.section)
-        // Every season is a custom anomaly medal
-        ANOMALY_SEASONS.forEach { assertTrue(it, customMedal("anomaly", it) != null) }
+        // Only anomaly medals are seasons
+        assertEquals(setOf("anomaly"), CUSTOM_MEDALS.filter { it.season }.map { it.group }.toSet())
         // Still stored under anomaly
         assertEquals("gold", customMedalsToJson(listOf(CustomMedalTier(orion, "gold")))["anomaly"]!!.jsonObject["orion"].toString().trim('"'))
+    }
+
+    @Test
+    fun theBundledListIsTheFileWebReads() {
+        assertEquals(BUNDLED_CUSTOM_MEDALS.size, BUNDLED_CUSTOM_MEDALS.map { it.group to it.key }.toSet().size)
+        assertEquals(CustomMedal("anomaly", "cygnus", "Cygnus", listOf("bronze", "silver", "gold"), "2026-12-31", season = true), BUNDLED_CUSTOM_MEDALS.first())
+    }
+
+    @Test
+    fun theCatalogUsesTheServersListAndKeepsTheBundledMedalsItLacks() {
+        val newMedal = CustomMedal("event", "new_op", "New Op", listOf("bronze", "silver"), "2027-01-31")
+        val server = listOf(newMedal) + BUNDLED_CUSTOM_MEDALS.drop(1)
+        try {
+            CustomMedalCatalog.use(server)
+
+            assertEquals(newMedal, customMedal("event", "new_op"))
+            assertEquals(server + BUNDLED_CUSTOM_MEDALS.first(), CUSTOM_MEDALS)
+            assertEquals(listOf(CustomMedalTier(newMedal, "silver")), customMedalsFromJson(customMedalsToJson(listOf(CustomMedalTier(newMedal, "silver")))))
+        } finally {
+            CustomMedalCatalog.reset()
+        }
+        assertEquals(BUNDLED_CUSTOM_MEDALS, CUSTOM_MEDALS)
+        assertEquals(null, customMedal("event", "new_op"))
+    }
+
+    @Test
+    fun theServersListIsRead() {
+        val list = parseCustomMedalList(
+            """{"@context": "/api/contexts/CustomMedalList", "version": "abc", "medals": [
+                {"@type": "CustomMedalListEntry", "group": "event", "key": "new_op", "title": "New Op", "tiers": [], "endDate": null,
+                 "season": false, "images": {"": "/assets/custom_medals/event_badge_new_op-x1.webp"}}]}""",
+        )
+
+        assertEquals("abc", list.version)
+        assertEquals(CustomMedal("event", "new_op", "New Op"), list.medals.single().medal)
+        assertEquals(mapOf("" to "/assets/custom_medals/event_badge_new_op-x1.webp"), list.medals.single().images)
     }
 
     @Test
