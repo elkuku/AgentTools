@@ -5,12 +5,18 @@ on:
             - 'web/**'
             - 'docs/links.md'
             - 'docs/events/**'
+            # The custom medal list and images web reads from the app
+            - 'app/app/src/main/resources/custom-medals.json'
+            - 'app/app/src/main/assets/custom_medals/**'
             - '.github/workflows/symfony-tests.yml'
     pull_request:
         paths:
             - 'web/**'
             - 'docs/links.md'
             - 'docs/events/**'
+            # The custom medal list and images web reads from the app
+            - 'app/app/src/main/resources/custom-medals.json'
+            - 'app/app/src/main/assets/custom_medals/**'
             - '.github/workflows/symfony-tests.yml'
 jobs:
     php-unit-and-functional-tests:
