@@ -27,3 +27,6 @@ The other parts are only shown together with **Agent name, faction and level**, 
 
 Screenshots of your medals are read on your phone and never uploaded. The Bannergress sign-in
 stays on your phone and is left out of backups.
+
+The app looks for a new release on GitHub once a day. GitHub sees your IP address, like on any
+visit to its site; nothing about you or your account is sent.

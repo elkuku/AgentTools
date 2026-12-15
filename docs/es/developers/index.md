@@ -206,6 +206,11 @@ Las medallas especiales de eventos tienen un `endDate` en `MedalChecker` y `data
    `gh release create v0.2.0 agenttools-0.2.0.apk --title "AgentTools app 0.2.0"`.
    El README enlaza la última versión.
 
+Las builds release buscan una versión más nueva una vez al día (`data/AppUpdates.kt`,
+`releases/latest` de GitHub) y muestran una tarjeta con un enlace a su página hasta que el usuario
+descarta esa versión. Por eso la etiqueta debe ser `v` más el `versionName`, y la versión no puede
+ser un borrador ni una prerelease.
+
 ## Desplegar la app web {#deploying-the-web-app}
 
 En el servidor, `web/bin/deploy` instala las dependencias de Composer, genera `.env.local.php`,

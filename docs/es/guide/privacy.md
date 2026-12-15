@@ -29,3 +29,6 @@ Las demás partes solo se muestran junto con **Nombre de agente, facción y nive
 
 Las capturas de tus medallas se leen en tu teléfono y nunca se suben. El inicio de sesión en
 Bannergress se queda en tu teléfono y no se incluye en las copias de seguridad.
+
+La app busca una nueva versión en GitHub una vez al día. GitHub ve tu dirección IP, como en cualquier
+visita a su sitio; no se envía nada sobre ti ni tu cuenta.

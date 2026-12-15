@@ -206,6 +206,11 @@ Sondermedaillen von Events haben ein `endDate` in `MedalChecker` und `data/Custo
    `gh release create v0.2.0 agenttools-0.2.0.apk --title "AgentTools app 0.2.0"`.
    Das README verlinkt das neueste Release.
 
+Release-Builds suchen einmal am Tag nach einem neueren Release (`data/AppUpdates.kt`, GitHubs
+`releases/latest`) und zeigen eine Karte mit einem Link zur Release-Seite, bis der Nutzer diese
+Version wegklickt. Der Tag muss deshalb `v` plus `versionName` sein, und das Release darf kein
+Entwurf und keine Vorabversion sein.
+
 ## Die Web-App deployen {#deploying-the-web-app}
 
 Auf dem Server installiert `web/bin/deploy` die Composer-Abhängigkeiten, erzeugt `.env.local.php`,

@@ -28,3 +28,6 @@ Die anderen Teile werden nur zusammen mit **Agentenname, Fraktion und Level** ge
 
 Screenshots deiner Medaillen werden auf deinem Handy gelesen und nie hochgeladen. Die Anmeldung bei
 Bannergress bleibt auf deinem Handy und ist von Backups ausgenommen.
+
+Die App sucht einmal am Tag auf GitHub nach einer neuen Version. GitHub sieht dabei deine IP-Adresse,
+wie bei jedem Besuch seiner Seite; nichts über dich oder dein Konto wird gesendet.

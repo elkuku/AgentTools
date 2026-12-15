@@ -207,6 +207,11 @@ the `.dev` package. Build it locally with the `dev.*` properties (see `local.pro
    `gh release create v0.2.0 agenttools-0.2.0.apk --title "AgentTools app 0.2.0"`.
    The README links to the latest release.
 
+Release builds look for a newer release once a day (`data/AppUpdates.kt`, GitHub's
+`releases/latest`) and show a card with a link to its release page until the user dismisses that
+version. So the tag must be `v` and the `versionName`, and the release must not be a draft or a
+pre-release.
+
 ## Deploying the web app
 
 On the server, `web/bin/deploy` installs the Composer dependencies, dumps `.env.local.php`,
