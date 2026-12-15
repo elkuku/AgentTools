@@ -117,8 +117,13 @@ val CUSTOM_MEDALS = listOf(
     CustomMedal("annual", "vanguard", "Vanguard", listOf("bronze", "silver", "gold", "platinum", "black"), endDate = "2015-11-15"),
     CustomMedal("annual", "innovator", "Innovator", listOf("bronze", "silver", "gold", "platinum", "black"), endDate = "2014-11-15"),
     // event
+    CustomMedal("event", "leonids_a_feline_adventure", "Leonids: A Feline Adventure", endDate = "2026-12-09"),
+    CustomMedal("event", "leonids_brilliant_passage", "Leonids: Brilliant Passage", endDate = "2026-12-09"),
+    CustomMedal("event", "leonids_the_lion_awakens", "Leonids: The Lion Awakens", endDate = "2026-11-30"),
+    CustomMedal("event", "leonids_through_the_ages", "Leonids: Through the Ages", endDate = "2026-11-30"),
     CustomMedal("event", "cygnus", "Cygnus: Global Battles", listOf("bronze", "silver", "gold"), endDate = "2026-10-28"),
     CustomMedal("event", "apollo", "Apollo: Global Op", listOf("bronze", "silver", "gold"), endDate = "2026-09-16"),
+    CustomMedal("event", "moonlit_paths", "Moonlit Paths", endDate = "2026-08-14"),
     CustomMedal("event", "2026_summer_solstice", "Summer Solstice 2026", listOf("bronze", "silver"), endDate = "2026-06-29"),
     CustomMedal("event", "orion", "Orion: Global Op", listOf("bronze", "silver", "gold"), endDate = "2026-05-11"),
     CustomMedal("event", "plus_gamma", "+Gamma: Global Op", listOf("bronze", "silver", "gold"), endDate = "2026-02-23"),
