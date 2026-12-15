@@ -1,6 +1,6 @@
 # Ingress XM Anomalies
 
-XM Anomalies by year, from 2013 to 2026, as of 4 November 2026. No XM Anomalies are scheduled after 19 September 2026.
+XM Anomalies by year, from 2013 to 2026, as of 14 December 2026. No XM Anomalies are scheduled after 19 September 2026.
 
 See also: [Mission Days](./mission-days).
 
@@ -12,6 +12,7 @@ See also: [Mission Days](./mission-days).
 | 2018–2019 | [GameGnome list of announced events](https://gamegnome.com/news/ingress-real-world-global-event-locations-and-dates-for-2018-and-2019/) | Announced dates, not checked against what happened. Series names matched by date |
 | 2015–2022 | [Global Resonator](https://globalresonator.com/tag/anomaly/), the Fevgames reports on a new site | Community reports. Used for Persepolis, the 2016 series, Darsana Prime, the 2019 Nemesis series and Kureze Effect. Countries mostly filled in from the city names |
 | 2013–2017 | [Ingress Wiki](https://ingress.wiki.gg/wiki/Anomaly) for sites, [Fevgames](https://fevgames.net/ingress/ingress-guide/concepts/anomaly/) for dates and scores | Community records |
+| 2013–2022 | [MD Atlas](https://md-atlas.reiinoki.dpdns.org/), a community map of Mission Days and XM Anomalies | Gives no sources. Used for the sites of 13MAGNUS, Darsana and the first day of Via Lux, the dates of Persepolis and of the second day and final of Aegis Nova, the Impact Zones of Superposition, four more sites and 68 roles of 2016–2019 |
 
 The flags show the country. The Role shows a primary or satellite site. A dash means the source does not say. When signed in, you can mark a site you attended, and it is added to your timeline.
 
@@ -28,7 +29,7 @@ The note under each series gives its rule, from the official rules or season pag
 ## Gaps
 
 - **Initio:** there is a medal, but no source gives its dates, so it is not listed here and not added to the timeline.
-- **Incomplete site lists:** no list was found for Darsana, nor for the first day of Via Lux. Persepolis and the second day of Aegis Nova have no dates per site.
+- **Dates that differ:** MD Atlas has the Interitus sites Madison on 10 May and Cheyenne on 17 May, the other way round, and the Abaddon Shard Games in London and Zurich on 24 October. The dates here are from Fevgames.
 - **2020–2021:** the Requiem Anomaly of 9 May 2020 was cancelled because of COVID-19. No in-person Anomaly from then until 2022 was found.
 - **Results after 2020:** scores and winners are not included, so those columns show a dash. Kureze Effect is the exception, with its winner.
 - **Skirmishes and Shard events:** the 2024–2026 seasons also had Skirmishes and Shard Storms at many more sites. They are not listed here.
@@ -338,7 +339,7 @@ These series ran in phases. Some phases were global or used Impact Zones instead
 **Medal:** Ten scored Battle Beacons across both phases. [Rules](https://ingress.com/news/2022-superposition-p2/).
 
 - **30–31 Jul:** Munich, Germany (P)
-- **27–28 Aug:** 10 Impact Zones, names not found
+- **27–28 Aug:** 10 Impact Zones, names from [MD Atlas](https://md-atlas.reiinoki.dpdns.org/): Beppu and Otaru, Japan; Dallas and Rochester, USA; Mérida and Puebla, Mexico; Salvador, Brazil; Santa Cruz de la Sierra, Bolivia; Seville, Spain; Warsaw, Poland
 
 ### ![Kythera](../../app/app/src/main/assets/custom_medals/anomaly_kythera.webp) Kythera
 
@@ -463,21 +464,22 @@ Results: [day 1](https://globalresonator.com/darsana-prime-1/), [day 2](https://
 
 | Date | Site | Role |
 |---|---|---|
-| 23 Feb | 🇵🇾 Asuncion, Paraguay | – |
-| 23 Feb | 🇵🇭 Quezon City, Philippines | – |
-| 23 Feb | 🇵🇹 Lisbon, Portugal | – |
-| 23 Feb | 🇺🇸 New Orleans, LA, USA | – |
-| 23 Feb | 🇺🇸 Albuquerque, NM, USA | – |
-| 23 Feb | 🇳🇿 Auckland, New Zealand | – |
-| 23 Feb | 🇬🇷 Athens, Greece | – |
-| 23 Feb | 🇮🇳 Pune, India | – |
-| 23 Feb | 🇮🇹 Genoa, Italy | – |
+| 23 Feb | 🇵🇾 Asuncion, Paraguay | Satellite |
+| 23 Feb | 🇵🇭 Quezon City, Philippines | Satellite |
+| 23 Feb | 🇵🇹 Lisbon, Portugal | Satellite |
+| 23 Feb | 🇺🇸 New Orleans, LA, USA | Satellite |
+| 23 Feb | 🇺🇸 Albuquerque, NM, USA | Satellite |
+| 23 Feb | 🇳🇿 Auckland, New Zealand | Satellite |
+| 23 Feb | 🇬🇷 Athens, Greece | Satellite |
+| 23 Feb | 🇮🇳 Pune, India | Satellite |
+| 23 Feb | 🇮🇹 Genoa, Italy | Satellite |
 | 23 Mar | 🇺🇸 Atlanta, GA, USA | Primary |
 | 23 Mar | 🇩🇪 Nuremberg, Germany | Primary |
 | 23 Mar | 🇯🇵 Tokyo, Japan | Primary |
-| 23 Mar | 🇻🇳 Ho Chi Minh City, Vietnam | – |
-| 23 Mar | 🇺🇸 Las Vegas, NV, USA | – |
-| 23 Mar | 🇬🇧 Bristol, UK | – |
+| 23 Mar | 🇯🇵 Nagoya, Japan | Primary |
+| 23 Mar | 🇻🇳 Ho Chi Minh City, Vietnam | Satellite |
+| 23 Mar | 🇺🇸 Las Vegas, NV, USA | Satellite |
+| 23 Mar | 🇬🇧 Bristol, UK | Satellite |
 
 ## 2018
 
@@ -487,21 +489,21 @@ Results: [day 1](https://globalresonator.com/darsana-prime-1/), [day 2](https://
 
 | Date | Site | Role |
 |---|---|---|
-| 20 Oct | 🇺🇸 Phoenix, AZ, USA | – |
-| 20 Oct | 🇹🇼 Taichung, Taiwan | – |
-| 20 Oct | 🇨🇿 Brno, Czechia | – |
-| 20 Oct | 🇲🇽 Mexico City, Mexico | – |
-| 20 Oct | 🇺🇸 Minneapolis, MN, USA | – |
-| 20 Oct | 🇦🇺 Canberra, Australia | – |
-| 20 Oct | 🇪🇸 Palma de Mallorca, Spain | – |
-| 20 Oct | 🇹🇭 Bangkok, Thailand | – |
-| 20 Oct | 🇩🇪 Frankfurt, Germany | – |
+| 20 Oct | 🇺🇸 Phoenix, AZ, USA | Satellite |
+| 20 Oct | 🇹🇼 Taichung, Taiwan | Satellite |
+| 20 Oct | 🇨🇿 Brno, Czechia | Satellite |
+| 20 Oct | 🇲🇽 Mexico City, Mexico | Satellite |
+| 20 Oct | 🇺🇸 Minneapolis, MN, USA | Satellite |
+| 20 Oct | 🇦🇺 Canberra, Australia | Satellite |
+| 20 Oct | 🇪🇸 Palma de Mallorca, Spain | Satellite |
+| 20 Oct | 🇹🇭 Bangkok, Thailand | Satellite |
+| 20 Oct | 🇩🇪 Frankfurt, Germany | Satellite |
 | 17 Nov | 🇺🇸 Austin, TX, USA | Primary |
 | 17 Nov | 🇭🇰 Hong Kong | Primary |
 | 17 Nov | 🇪🇸 Barcelona, Spain | Primary |
-| 17 Nov | 🇺🇸 Salt Lake City, UT, USA | – |
-| 17 Nov | 🇮🇩 Yogyakarta, Indonesia | – |
-| 17 Nov | 🇷🇴 Bucharest, Romania | – |
+| 17 Nov | 🇺🇸 Salt Lake City, UT, USA | Satellite |
+| 17 Nov | 🇮🇩 Yogyakarta, Indonesia | Satellite |
+| 17 Nov | 🇷🇴 Bucharest, Romania | Satellite |
 
 ### ![Cassandra Prime](../../app/app/src/main/assets/custom_medals/anomaly_cassandra_prime.webp) Cassandra Prime
 
@@ -512,15 +514,15 @@ Results: [day 1](https://globalresonator.com/darsana-prime-1/), [day 2](https://
 | 28 Jul | 🇺🇸 San Diego, CA, USA | Primary |
 | 28 Jul | 🇯🇵 Sapporo, Japan | Primary |
 | 28 Jul | 🇵🇱 Warsaw, Poland | Primary |
-| 28 Jul | 🇺🇸 Boston, MA, USA | – |
-| 28 Jul | 🇲🇻 Malé, Maldives | – |
-| 28 Jul | 🇫🇷 Marseille, France | – |
+| 28 Jul | 🇺🇸 Boston, MA, USA | Satellite |
+| 28 Jul | 🇲🇻 Malé, Maldives | Satellite |
+| 28 Jul | 🇫🇷 Marseille, France | Satellite |
 | 25 Aug | 🇺🇸 Philadelphia, PA, USA | Primary |
 | 25 Aug | 🇸🇬 Singapore | Primary |
 | 25 Aug | 🇦🇹 Linz, Austria | Primary |
-| 25 Aug | 🇨🇦 Vancouver, Canada | – |
-| 25 Aug | 🇰🇷 Incheon, South Korea | – |
-| 25 Aug | 🇱🇻 Riga, Latvia | – |
+| 25 Aug | 🇨🇦 Vancouver, Canada | Satellite |
+| 25 Aug | 🇰🇷 Incheon, South Korea | Satellite |
+| 25 Aug | 🇱🇻 Riga, Latvia | Satellite |
 
 ## 2017
 
@@ -547,6 +549,7 @@ Results: [day 1](https://globalresonator.com/darsana-prime-1/), [day 2](https://
 | 2 Dec | 🇦🇺 Perth, Australia | Satellite |
 | 2 Dec | 🇺🇸 Honolulu, HI, USA | Satellite |
 | 2 Dec | 🇧🇳 a site in Brunei | Satellite |
+| 2 Dec | 🇧🇳 Bandar Seri Begawan, Brunei | Satellite |
 
 ### ![13MAGNUS Reawakens](../../app/app/src/main/assets/custom_medals/anomaly_13_magnusreawakens.webp) 13MAGNUS Reawakens
 
@@ -572,6 +575,7 @@ Results: [day 1](https://globalresonator.com/darsana-prime-1/), [day 2](https://
 | 23 Sep | 🇺🇸 Washington, DC, USA | Satellite |
 | 23 Sep | 🇧🇷 Belo Horizonte, Brazil | Satellite |
 | 23 Sep | 🇺🇸 Kansas City, MO, USA | Satellite |
+| 23 Sep | 🇱🇰 Galle, Sri Lanka | Satellite |
 
 ## 2016
 
@@ -583,55 +587,69 @@ Results: [day 1](https://globalresonator.com/darsana-prime-1/), [day 2](https://
 
 | Date | Site | Role |
 |---|---|---|
-| 12 Nov | 🇰🇷 Seoul, South Korea | – |
-| 12 Nov | 🇦🇺 Melbourne, Australia | – |
-| 12 Nov | 🇮🇩 Surabaya, Indonesia | – |
+| 12 Nov | 🇰🇷 Seoul, South Korea | Primary |
+| 12 Nov | 🇦🇺 Melbourne, Australia | Satellite |
+| 12 Nov | 🇮🇩 Surabaya, Indonesia | Satellite |
 | 12 Nov | 🇮🇹 Rome, Italy | Primary |
-| 12 Nov | 🇱🇹 Vilnius, Lithuania | – |
-| 12 Nov | 🇧🇬 Sofia, Bulgaria | – |
-| 12 Nov | 🇺🇸 New Orleans, LA, USA | – |
-| 12 Nov | 🇺🇸 Chicago, IL, USA | – |
-| 12 Nov | 🇺🇸 Miami, FL, USA | – |
+| 12 Nov | 🇱🇹 Vilnius, Lithuania | Satellite |
+| 12 Nov | 🇧🇬 Sofia, Bulgaria | Satellite |
+| 12 Nov | 🇺🇸 New Orleans, LA, USA | Primary |
+| 12 Nov | 🇺🇸 Chicago, IL, USA | Satellite |
+| 12 Nov | 🇺🇸 Miami, FL, USA | Satellite |
 
 ### ![Via Lux](../../app/app/src/main/assets/custom_medals/anomaly_via_lux.webp) Via Lux
 
-27 August to 24 September. [Day 2](https://globalresonator.com/via-lux-live/). The sites of the first day were not found.
+27 August to 24 September. [Day 2](https://globalresonator.com/via-lux-live/). The sites of the first day are from [MD Atlas](https://md-atlas.reiinoki.dpdns.org/).
 
 **Medal:** For taking part. The exact rule was not found, see How medals were earned.
 
 | Date | Site | Role |
 |---|---|---|
-| 24 Sep | 🇯🇵 Setouchi, Japan | – |
-| 24 Sep | 🇸🇬 Singapore | – |
-| 24 Sep | 🇮🇳 Mumbai, India | – |
-| 24 Sep | 🇲🇴 Macau | – |
-| 24 Sep | 🇩🇪 Cologne, Germany | – |
-| 24 Sep | 🇭🇺 Budapest, Hungary | – |
-| 24 Sep | 🇪🇸 Granada, Spain | – |
-| 24 Sep | 🇨🇦 Toronto, Canada | – |
-| 24 Sep | 🇨🇱 Santiago, Chile | – |
-| 24 Sep | 🇺🇸 St. Louis, MO, USA | – |
+| 27 Aug | 🇵🇱 Wrocław, Poland | Primary |
+| 27 Aug | 🇺🇸 Denver, CO, USA | Primary |
+| 27 Aug | 🇨🇷 San José, Costa Rica | Satellite |
+| 27 Aug | 🇫🇮 Turku, Finland | Satellite |
+| 27 Aug | 🇬🇧 Birmingham, UK | Satellite |
+| 27 Aug | 🇺🇸 Portland, OR, USA | Satellite |
+| 24 Sep | 🇯🇵 Setouchi, Japan | Satellite |
+| 24 Sep | 🇸🇬 Singapore | Primary |
+| 24 Sep | 🇮🇳 Mumbai, India | Satellite |
+| 24 Sep | 🇲🇴 Macau | Satellite |
+| 24 Sep | 🇩🇪 Cologne, Germany | Primary |
+| 24 Sep | 🇭🇺 Budapest, Hungary | Satellite |
+| 24 Sep | 🇪🇸 Granada, Spain | Satellite |
+| 24 Sep | 🇨🇦 Toronto, Canada | Primary |
+| 24 Sep | 🇨🇱 Santiago, Chile | Satellite |
+| 24 Sep | 🇺🇸 St. Louis, MO, USA | Satellite |
 
 ### ![Aegis Nova](../../app/app/src/main/assets/custom_medals/anomaly_aegis_nova.webp) Aegis Nova
 
-28 May to 16 July. [Report](https://globalresonator.com/aegis-nova-report/). The report gives no date for its second day.
+28 May to 16 July. [Report](https://globalresonator.com/aegis-nova-report/). The dates of the second day and the final are from [MD Atlas](https://md-atlas.reiinoki.dpdns.org/).
 
 **Medal:** For taking part. The exact rule was not found, see How medals were earned.
 
 | Date | Site | Role |
 |---|---|---|
-| 28 May | 🇹🇼 Tainan, Taiwan | – |
-| 28 May | 🇹🇭 Chiang Mai, Thailand | – |
-| 28 May | 🇵🇭 Manila, Philippines | – |
+| 28 May | 🇹🇼 Tainan, Taiwan | Primary |
+| 28 May | 🇹🇭 Chiang Mai, Thailand | Satellite |
+| 28 May | 🇵🇭 Manila, Philippines | Satellite |
 | 28 May | 🇳🇱 Rotterdam, Netherlands | Primary |
-| 28 May | 🇮🇹 Padova, Italy | – |
-| 28 May | 🇿🇦 Cape Town, South Africa | – |
-| 28 May | 🇺🇸 Brooklyn, NY, USA | – |
-| 28 May | 🇺🇸 Savannah, GA, USA | – |
-| 28 May | 🇺🇸 Minneapolis / Saint Paul, MN, USA | – |
+| 28 May | 🇮🇹 Padova, Italy | Satellite |
+| 28 May | 🇿🇦 Cape Town, South Africa | Satellite |
+| 28 May | 🇺🇸 Brooklyn, NY, USA | Primary |
+| 28 May | 🇺🇸 Savannah, GA, USA | Satellite |
+| 28 May | 🇺🇸 Minneapolis / Saint Paul, MN, USA | Satellite |
+| 25 Jun | 🇦🇺 Sydney, Australia | Primary |
+| 25 Jun | 🇷🇺 Moscow, Russia | Primary |
+| 25 Jun | 🇺🇸 San Diego, CA, USA | Primary |
+| 25 Jun | 🇨🇦 Calgary, Canada | Satellite |
+| 25 Jun | 🇫🇷 Nice, France | Satellite |
+| 25 Jun | 🇮🇪 Dublin, Ireland | Satellite |
+| 25 Jun | 🇮🇳 Hyderabad, India | Satellite |
+| 25 Jun | 🇲🇾 Kuala Lumpur, Malaysia | Satellite |
+| 25 Jun | 🇺🇸 Salt Lake City, UT, USA | Satellite |
+| 16 Jul | 🇯🇵 Tokyo, Japan | Primary |
 
-- **Second day, date not found:** Sydney, Australia (P), Hyderabad, Kuala Lumpur, Moscow, Dublin, Nice, San Diego, Calgary, Salt Lake City
-- **Final, date not found:** Tokyo, Japan
 
 ### ![Obsidian](../../app/app/src/main/assets/custom_medals/anomaly_obsidian.webp) Obsidian
 
@@ -641,19 +659,19 @@ Results: [day 1](https://globalresonator.com/darsana-prime-1/), [day 2](https://
 
 | Date | Site | Role |
 |---|---|---|
-| 27 Feb | 🇯🇵 Hamamatsu, Japan | – |
-| 27 Feb | 🇪🇸 Madrid, Spain | – |
-| 27 Feb | 🇧🇷 Rio de Janeiro, Brazil | – |
-| 27 Feb | 🇺🇸 Milwaukee, WI, USA | – |
-| 27 Feb | 🇺🇸 Seattle, WA, USA | – |
-| 2 Apr | 🇭🇰 Hong Kong | – |
-| 2 Apr | 🇱🇰 Colombo, Sri Lanka | – |
-| 2 Apr | 🇦🇹 Vienna, Austria | – |
+| 27 Feb | 🇯🇵 Hamamatsu, Japan | Satellite |
+| 27 Feb | 🇪🇸 Madrid, Spain | Satellite |
+| 27 Feb | 🇧🇷 Rio de Janeiro, Brazil | Satellite |
+| 27 Feb | 🇺🇸 Milwaukee, WI, USA | Satellite |
+| 27 Feb | 🇺🇸 Seattle, WA, USA | Primary |
+| 2 Apr | 🇭🇰 Hong Kong | Primary |
+| 2 Apr | 🇱🇰 Colombo, Sri Lanka | Satellite |
+| 2 Apr | 🇦🇹 Vienna, Austria | Primary |
 | 2 Apr | 🇩🇰 Copenhagen, Denmark | – |
-| 2 Apr | 🇺🇸 Orlando, FL, USA | – |
-| 2 Apr | 🇲🇽 Mexico City, Mexico | – |
-| 2 Apr | 🇺🇸 San Antonio, TX, USA | – |
-| 2 Apr | 🇺🇸 Tucson, AZ, USA | – |
+| 2 Apr | 🇺🇸 Orlando, FL, USA | Primary |
+| 2 Apr | 🇲🇽 Mexico City, Mexico | Satellite |
+| 2 Apr | 🇺🇸 San Antonio, TX, USA | Satellite |
+| 2 Apr | 🇺🇸 Tucson, AZ, USA | Satellite |
 
 ## 2015
 
@@ -694,15 +712,31 @@ Results: [day 1](https://globalresonator.com/darsana-prime-1/), [day 2](https://
 
 ### ![Persepolis](../../app/app/src/main/assets/custom_medals/anomaly_persepolis.webp) Persepolis
 
-Reports: [rounds 1 and 2](https://globalresonator.com/persepolis-1-2-anomaly-report/), [rounds 3 to 5](https://globalresonator.com/persepolis-anomaly-finale/). They give no date per round.
+Reports: [rounds 1 and 2](https://globalresonator.com/persepolis-1-2-anomaly-report/), [rounds 3 to 5](https://globalresonator.com/persepolis-anomaly-finale/). They give no date per round. The dates are from [MD Atlas](https://md-atlas.reiinoki.dpdns.org/), which puts rounds 1 and 2 on 30 May and rounds 3 to 5 on 20 June.
 
 **Medal:** For taking part. The exact rule was not found, see How medals were earned.
 
-- **Round 1:** Bratislava, Slovakia (P), Bari, Covilhã, Thessaloniki
-- **Round 2:** Washington, DC, Buenos Aires, Phoenix, Toronto
-- **Round 3:** Sendai, Jakarta, Perth
-- **Round 4:** Utrecht, Helsinki, Liverpool, Poznań
-- **Round 5:** Portland, Fort Collins, Milwaukee, Nashville
+| Date | Site | Role |
+|---|---|---|
+| 30 May | 🇸🇰 Bratislava, Slovakia | Primary |
+| 30 May | 🇺🇸 Washington, DC, USA | Primary |
+| 30 May | 🇦🇷 Buenos Aires, Argentina | Satellite |
+| 30 May | 🇨🇦 Toronto, Canada | Satellite |
+| 30 May | 🇬🇷 Thessaloniki, Greece | Satellite |
+| 30 May | 🇮🇹 Bari, Italy | Satellite |
+| 30 May | 🇵🇹 Covilhã, Portugal | Satellite |
+| 30 May | 🇺🇸 Phoenix, AZ, USA | Satellite |
+| 20 Jun | 🇯🇵 Sendai, Japan | Primary |
+| 20 Jun | 🇳🇱 Utrecht, Netherlands | Primary |
+| 20 Jun | 🇺🇸 Portland, OR, USA | Primary |
+| 20 Jun | 🇦🇺 Perth, Australia | Satellite |
+| 20 Jun | 🇫🇮 Helsinki, Finland | Satellite |
+| 20 Jun | 🇬🇧 Liverpool, UK | Satellite |
+| 20 Jun | 🇮🇩 Jakarta, Indonesia | Satellite |
+| 20 Jun | 🇵🇱 Poznań, Poland | Satellite |
+| 20 Jun | 🇺🇸 Fort Collins, CO, USA | Satellite |
+| 20 Jun | 🇺🇸 Milwaukee, WI, USA | Satellite |
+| 20 Jun | 🇺🇸 Nashville, TN, USA | Satellite |
 
 ### ![Shōnin](../../app/app/src/main/assets/custom_medals/anomaly_shonin.webp) Shōnin
 
@@ -735,9 +769,36 @@ Reports: [rounds 1 and 2](https://globalresonator.com/persepolis-1-2-anomaly-rep
 
 ### ![Darsana](../../app/app/src/main/assets/custom_medals/anomaly_darsana.webp) Darsana
 
-Sites not found.
+Sites from [MD Atlas](https://md-atlas.reiinoki.dpdns.org/).
 
 **Medal:** For taking part. The exact rule was not found, see How medals were earned.
+
+| Date | Site | Role |
+|---|---|---|
+| 18 Oct | 🇧🇪 Brussels, Belgium | Primary |
+| 18 Oct | 🇺🇸 Salt Lake City, UT, USA | Primary |
+| 18 Oct | 🇨🇭 Bern, Switzerland | Satellite |
+| 18 Oct | 🇩🇰 Aarhus, Denmark | Satellite |
+| 18 Oct | 🇮🇳 Pune, India | Satellite |
+| 18 Oct | 🇱🇹 Vilnius, Lithuania | Satellite |
+| 18 Oct | 🇺🇸 Anchorage, AK, USA | Satellite |
+| 18 Oct | 🇺🇸 Honolulu, HI, USA | Satellite |
+| 15 Nov | 🇺🇸 New Orleans, LA, USA | Primary |
+| 15 Nov | 🇩🇴 Santo Domingo, Dominican Republic | Satellite |
+| 15 Nov | 🇺🇸 Oklahoma City, OK, USA | Satellite |
+| 15 Nov | 🇺🇸 Virginia Beach, VA, USA | Satellite |
+| 13 Dec | 🇪🇸 Barcelona, Spain | Primary |
+| 13 Dec | 🇯🇵 Tokyo, Japan | Primary |
+| 13 Dec | 🇺🇸 Charleston, SC, USA | Primary |
+| 13 Dec | 🇧🇷 Rio de Janeiro, Brazil | Satellite |
+| 13 Dec | 🇩🇪 Stuttgart, Germany | Satellite |
+| 13 Dec | 🇫🇷 Toulouse, France | Satellite |
+| 13 Dec | 🇰🇷 Seoul, South Korea | Satellite |
+| 13 Dec | 🇳🇿 Auckland, New Zealand | Satellite |
+| 13 Dec | 🇵🇭 Manila, Philippines | Satellite |
+| 13 Dec | 🇺🇸 Hartford, CT, USA | Satellite |
+| 13 Dec | 🇺🇸 Santa Cruz, CA, USA | Satellite |
+| 13 Dec | 🇿🇦 Pretoria, South Africa | Satellite |
 
 ### ![Helios](../../app/app/src/main/assets/custom_medals/anomaly_helios.webp) Helios
 
@@ -793,6 +854,7 @@ Sites not found.
 | 26 Apr | 🇩🇪 Frankfurt, Germany | Satellite |
 | 10 May | 🇺🇸 Santa Fe, NM, USA | Primary |
 | 10 May | 🇯🇵 Tohoku, Japan | Primary |
+| 10 May | 🇯🇵 Ishinomaki, Japan | Primary |
 | 10 May | 🇺🇸 Cheyenne, WY, USA | Satellite |
 | 10 May | 🇺🇸 Helena, MT, USA | Satellite |
 | 10 May | 🇰🇷 Seoul, South Korea | Satellite |
@@ -853,7 +915,49 @@ Sites not found.
 
 **Cassandra** (11–24 August): Sydney, Milan, Tokyo, Dusseldorf, Boston, Washington DC, Manila, Paris, São Paulo, Hong Kong, Cologne, Chicago, New York. The source does not label primary or satellite sites.
 
-**13MAGNUS** started on 12 October in New York City and ended on 14 December. Fevgames lists only the start date.
+**13MAGNUS** started on 12 October in New York City and ended on 14 December. Fevgames lists only the start date. The sites and their dates are from [MD Atlas](https://md-atlas.reiinoki.dpdns.org/):
+
+| Date | Site | Role |
+|---|---|---|
+| 12 Oct | 🇹🇭 Bangkok, Thailand | Primary |
+| 12 Oct | 🇺🇸 Los Angeles, CA, USA | Primary |
+| 12 Oct | 🇺🇸 San Jose, CA, USA | Primary |
+| 12 Oct | 🇨🇦 Montreal, Canada | Satellite |
+| 12 Oct | 🇨🇦 Vancouver, Canada | Satellite |
+| 12 Oct | 🇺🇸 Santa Fe, NM, USA | Satellite |
+| 26 Oct | 🇺🇦 Kyiv, Ukraine | Primary |
+| 26 Oct | 🇺🇸 Seattle, WA, USA | Primary |
+| 26 Oct | 🇨🇿 Prague, Czechia | Satellite |
+| 26 Oct | 🇭🇺 Budapest, Hungary | Satellite |
+| 26 Oct | 🇵🇱 Warsaw, Poland | Satellite |
+| 26 Oct | 🇷🇴 Bucharest, Romania | Satellite |
+| 2 Nov | 🇪🇸 Madrid, Spain | Primary |
+| 2 Nov | 🇮🇳 Mumbai, India | Primary |
+| 2 Nov | 🇺🇸 Atlanta, GA, USA | Primary |
+| 2 Nov | 🇪🇸 Barcelona, Spain | Satellite |
+| 2 Nov | 🇵🇹 Lisbon, Portugal | Satellite |
+| 2 Nov | 🇺🇸 Charlotte, NC, USA | Satellite |
+| 2 Nov | 🇺🇸 Raleigh, NC, USA | Satellite |
+| 16 Nov | 🇦🇹 Vienna, Austria | Primary |
+| 16 Nov | 🇺🇸 Dallas, TX, USA | Primary |
+| 16 Nov | 🇦🇹 Graz, Austria | Satellite |
+| 16 Nov | 🇨🇭 Zurich, Switzerland | Satellite |
+| 16 Nov | 🇸🇰 Bratislava, Slovakia | Satellite |
+| 16 Nov | 🇺🇸 Austin, TX, USA | Satellite |
+| 16 Nov | 🇺🇸 Houston, TX, USA | Satellite |
+| 16 Nov | 🇺🇸 San Antonio, TX, USA | Satellite |
+| 7 Dec | 🇮🇹 Rome, Italy | Primary |
+| 7 Dec | 🇺🇸 Phoenix, AZ, USA | Primary |
+| 7 Dec | 🇬🇷 Athens, Greece | Satellite |
+| 7 Dec | 🇹🇷 Istanbul, Turkey | Satellite |
+| 7 Dec | 🇺🇸 Nashville, TN, USA | Satellite |
+| 7 Dec | 🇺🇸 Tucson, AZ, USA | Satellite |
+| 14 Dec | 🇦🇷 Buenos Aires, Argentina | Primary |
+| 14 Dec | 🇺🇸 San Francisco, CA, USA | Primary |
+| 14 Dec | 🇧🇷 Rio de Janeiro, Brazil | Satellite |
+| 14 Dec | 🇧🇷 São Paulo, Brazil | Satellite |
+| 14 Dec | 🇨🇱 Santiago, Chile | Satellite |
+| 14 Dec | 🇺🇸 San Diego, CA, USA | Satellite |
 
 **Medal:** None. Anomaly medals started with Recursion in 2014.
 
@@ -866,3 +970,4 @@ Sites not found.
 - [Ingress Wiki: Anomaly](https://ingress.wiki.gg/wiki/Anomaly)
 - [GameGnome: events for 2018 and 2019](https://gamegnome.com/news/ingress-real-world-global-event-locations-and-dates-for-2018-and-2019/)
 - [Ingress community archive](https://community-archive.ingress.plus/en/categories/mission-days.html)
+- [MD Atlas](https://md-atlas.reiinoki.dpdns.org/)
