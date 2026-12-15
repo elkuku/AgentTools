@@ -22,7 +22,7 @@ Kotlin and Jetpack Compose, minSdk 26.
 | Sign-in | `auth/GoogleAuth.kt` | Credential Manager "Sign in with Google" with the **Web** client ID as `serverClientId`; silent token refresh, retried once on `401`. |
 | Sharing | `ShareIntent.kt`, `data/IngressStats.kt` | Text shared from Ingress (a tab-separated table) becomes an `agent_stat` row. |
 | API client | `data/StatsApi.kt` | Ktor client for the JSON-LD API; maps HTTP answers to results with the server's messages. |
-| Medals | `data/Medals.kt`, `data/CustomMedals.kt` | Medal tiers (from 4e-website) and custom medals; images in `res/drawable-nodpi` and `assets/custom_medals`. |
+| Medals | `data/Medals.kt`, `data/CustomMedals.kt`, `data/CustomMedalSync.kt` | Medal tiers (from 4e-website) and custom medals (the list in `resources/custom-medals.json`, updated from `GET /api/custom-medals`); images in `res/drawable-nodpi` and `assets/custom_medals`. |
 | Medal scan | `scan/` | Finds the honeycomb grid in screenshots and matches each medal against the images by shape and color, on the device. |
 | Timeline | `data/Timeline.kt`, `data/TimelineChart.kt`, `ui/Timeline*.kt` | Uploads + events + dated banners, the chart geometry and the filters. |
 | Banners | `auth/BannergressAuth.kt`, `data/Bannergress.kt`, `ui/BannerMap.kt` | Keycloak PKCE sign-in in a WebView, the sync, the osmdroid map. |
@@ -43,7 +43,7 @@ Symfony 8 with API Platform, Doctrine ORM on PostgreSQL, Twig with Bootstrap and
 | Security | `src/Security/` | `GoogleIdentityAuthenticator` (web button, with Google's CSRF cookie), `GoogleApiTokenAuthenticator` (API bearer token), both through `GoogleUserResolver`; voters for owned records. |
 | API | `src/ApiResource/`, `src/State/` | The resources under `/api`, see [API](./api). |
 | Pages | `src/Controller/` | One class per action: agent stats, timeline, import, banners, agents, profile, admin. |
-| Medals | `src/Medal/MedalChecker.php` | The app's medal lists, ported; uses the app's images through `asset_mapper.yaml`. |
+| Medals | `src/Medal/MedalChecker.php` | The app's medal levels, ported, and its custom medal list file; uses the app's images through `asset_mapper.yaml`. |
 | Timeline | `src/Timeline/` | `TimelineBuilder` and `TimelineChart` (server-side SVG geometry). |
 | Import | `src/Import/` | CSV stats and JSON custom medals from 4e-website. |
 | Languages | `translations/` | English, German, Spanish; picked by a cookie or `Accept-Language`. |

@@ -141,7 +141,7 @@ list past events. They are not published on this site. The website shows them at
 Medals are images from the app's `custom_medals` assets, and country flags are emoji.
 `HistoryFileTest` fails on anything else, and on a medal without an image.
 
-Custom medals of events have an `endDate` in `MedalChecker` and `data/CustomMedals.kt`: the last day of the event (null without a known one). `TimelineBuilder` and the app's `timeline()` add a saved medal on that day, once it has passed. `HistoryFileTest` compares the event and annual dates with `operations.md` and `ingress-years.md`, so change both.
+Custom medals of events have an `endDate` in the custom medal list (`app/app/src/main/resources/custom-medals.json`): the last day of the event (null without a known one). `TimelineBuilder` and the app's `timeline()` add a saved medal on that day, once it has passed. `HistoryFileTest` compares the event and annual dates with `operations.md` and `ingress-years.md`, so change both.
 
 Signed-in users mark a site or Mission Day as attended, which adds a timeline event with its
 `historyKey` (`anomalies:2026-05-16:Prague, Czechia`). Only rows with one exact date that has
@@ -176,9 +176,14 @@ Its second job, history, runs `symfony console app:history:check` against the pu
 To add a new medal:
 
 1. Convert its images to 150 px lossless WebP in `app/app/src/main/assets/custom_medals`.
-2. Add it to `MedalChecker` and `data/CustomMedals.kt`, with its `endDate`.
+2. Add it to `app/app/src/main/resources/custom-medals.json`, with its `endDate`. Web and the app both read this file.
 3. Add it to the matching document in `docs/events/`.
 4. Run `.github/scripts/new-badges.sh --update` and commit the list.
+
+After the next web deploy the app has the medal too, without a new release: it loads
+`GET /api/custom-medals` on every start, downloads the images it does not bundle and uses a medal
+once it has all its images (`data/CustomMedalSync.kt`). The list and those images are kept in the
+app's files, for offline use.
 
 For a badge you don't want, step 4 is enough. A line in the watch list is a URL, a tab and a note on what to do once that page exists.
 

@@ -167,9 +167,14 @@ Su segundo job, history, ejecuta `symfony console app:history:check` con los eve
 Para añadir una medalla nueva:
 
 1. Convierte sus imágenes a WebP sin pérdida de 150 px en `app/app/src/main/assets/custom_medals`.
-2. Añádela con su `endDate` a `MedalChecker` y `data/CustomMedals.kt`.
+2. Añádela con su `endDate` a `app/app/src/main/resources/custom-medals.json`. La web y la app leen este archivo.
 3. Añádela al documento correspondiente de `docs/events/`.
 4. Ejecuta `.github/scripts/new-badges.sh --update` y haz commit de la lista.
+
+Tras el siguiente deploy de la web, la app también tiene la medalla, sin una nueva versión: carga
+`GET /api/custom-medals` en cada inicio, descarga las imágenes que no trae y usa una medalla en
+cuanto tiene todas sus imágenes (`data/CustomMedalSync.kt`). La lista y esas imágenes se guardan en
+los archivos de la app, para usarlas sin conexión.
 
 Para una insignia que no quieras, basta con el paso 4. Una línea de la lista de vigilancia es una URL, un tabulador y una nota sobre qué hacer cuando exista esa página.
 
@@ -192,7 +197,7 @@ OAuth de Android para el paquete `.dev`. Para compilarla en local usa las propie
 
 [`anomalies.md`](https://github.com/elkuku/AgentTools/blob/master/docs/events/anomalies.md), [`mission-days.md`](https://github.com/elkuku/AgentTools/blob/master/docs/events/mission-days.md), [`operations.md`](https://github.com/elkuku/AgentTools/blob/master/docs/events/operations.md) e [`ingress-years.md`](https://github.com/elkuku/AgentTools/blob/master/docs/events/ingress-years.md) en `docs/events/` listan eventos pasados. No se publican en este sitio. La web los muestra en `/history` y la app (☰ → **Historia**) mediante `GET /api/history/{slug}`.
 
-Las medallas especiales de eventos tienen un `endDate` en `MedalChecker` y `data/CustomMedals.kt`: el último día del evento (null si no se conoce). `TimelineBuilder` y `timeline()` de la app añaden una medalla guardada ese día, una vez pasado. `HistoryFileTest` compara las fechas de eventos y anuales con los documentos, así que cambia ambos.
+Las medallas especiales de eventos tienen un `endDate` en la lista de medallas especiales (`app/app/src/main/resources/custom-medals.json`): el último día del evento (null si no se conoce). `TimelineBuilder` y `timeline()` de la app añaden una medalla guardada ese día, una vez pasado. `HistoryFileTest` compara las fechas de eventos y anuales con los documentos, así que cambia ambos.
 
 ## Publicar la app {#releasing-the-app}
 

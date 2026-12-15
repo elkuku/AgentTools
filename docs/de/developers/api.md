@@ -6,7 +6,7 @@ Admins finden einen Token für deren Schaltfläche **Authorize** auf ihrer Profi
 
 ## Authentifizierung {#authentication}
 
-Jede Anfrage außer `GET /api/links`, `GET /api/events` und `GET /api/history/{slug}` braucht einen Google-ID-Token, der für den Web-OAuth-Client ausgestellt ist:
+Jede Anfrage außer `GET /api/links`, `GET /api/custom-medals`, `GET /api/events` und `GET /api/history/{slug}` braucht einen Google-ID-Token, der für den Web-OAuth-Client ausgestellt ist:
 
 ```http
 Authorization: Bearer <Google ID token>
@@ -33,6 +33,7 @@ Unbekannte Google-Konten werden bei ihrer ersten Anfrage als Benutzer registrier
 | `GET` | `/api/agents/{agentName}` | Ein Agent mit den Teilen, die er zeigt (`404`, wenn privat). |
 | `GET` | `/api/users` | Admins: alle Benutzer und was sie zeigen. |
 | `GET` | `/api/events` | Die [Ingress-Events](./#the-event-calendar): `events` (type, title, start, end, startsAt, endsAt, location, url, source, confirmed, paid, medal, medalImage, details: Zeilen mit `text` und ihren `items`) und `generatedAt`. Felder ohne Wert fehlen. Ohne Token; eine Stunde gecacht. |
+| `GET` | `/api/custom-medals` | Die Sondermedaillen in Anzeigereihenfolge (group, key, title, tiers, endDate, season) mit dem Bildpfad jeder Stufe (`""` für eine Medaille ohne Stufen) und einer `version`, die sich mit der Liste ändert. Ohne Token; eine Stunde gecacht. |
 | `GET` | `/api/links` | Die [Linkliste](./#the-link-list): Abschnitte mit ihren Links (title, url, description). Ohne Token; eine Stunde gecacht. |
 
 ## Statistiken speichern {#saving-stats}
