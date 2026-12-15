@@ -24,7 +24,9 @@ const MAX_TIME_BUTTONS = 4;
  *
  * The list: the uploads with a milestone always, those with medals (data-medals) or a new level
  * (data-new-level) with their toggle, the events by kind, and everything by the days (both
- * included), a travel on every day of it. A year's label shows with the entries of its year only.
+ * included), a travel on every day of it. A year's label shows with the entries of its year only;
+ * on a timeline over several years it is a button that collapses them (aria-expanded). The topmost
+ * year shown is open, the others are collapsed, until the user opens or collapses them.
  */
 export default class extends Controller {
     static targets = [
@@ -45,6 +47,9 @@ export default class extends Controller {
     toId = null;
 
     comparing = false;
+
+    /** The years the user opened (true) or collapsed (false). */
+    chosenYears = new Map();
 
     /** The days the chart shows, as its query string: the page's own chart at first. */
     zoomed = '';
@@ -110,6 +115,9 @@ export default class extends Controller {
 
         if (from || this.comparing) {
             this.apply();
+        } else {
+            // Collapses all years but the topmost
+            this.filterList();
         }
     }
 
@@ -227,6 +235,12 @@ export default class extends Controller {
         this.remember();
     }
 
+    /** Collapses or opens a year's entries. */
+    toggleYear({ currentTarget }) {
+        this.chosenYears.set(currentTarget.closest('[data-year]').dataset.year, 'true' !== currentTarget.getAttribute('aria-expanded'));
+        this.filterList();
+    }
+
     filterList() {
         const kinds = this.kindTargets.filter((kind) => kind.checked).map((kind) => kind.value);
         const medals = !this.hasMedalsTarget || this.medalsTarget.checked;
@@ -235,6 +249,7 @@ export default class extends Controller {
         const { from, to } = this;
         let shown = 0;
         const years = new Set();
+        const shownEntries = [];
 
         for (const entry of this.entryTargets) {
             const data = entry.dataset;
@@ -242,11 +257,13 @@ export default class extends Controller {
                 ? 'milestone' in data || (medals && 'medals' in data) || (newLevels && 'newLevel' in data)
                 : kinds.includes(data.kind);
             const show = listed && ('' === from || data.to >= from) && ('' === to || data.from <= to);
+            // An entry is one day: its year
+            const year = data.from.slice(0, 4);
             entry.hidden = !show;
             if (show) {
                 shown++;
-                // An entry is one day: its year
-                years.add(data.from.slice(0, 4));
+                years.add(year);
+                shownEntries.push([entry, year]);
             }
         }
 
@@ -254,12 +271,28 @@ export default class extends Controller {
             year.hidden = !years.has(year.dataset.year);
         }
 
+        this.collapseYears(shownEntries);
+
         if (this.hasEmptyTarget) {
             this.emptyTarget.hidden = shown > 0;
         }
 
         // The travel line goes with the travels
         this.element.querySelector('.timeline')?.classList.toggle('timeline-no-travels', !kinds.includes('travel'));
+    }
+
+    /** Hides the entries ([element, year], newest first) of the collapsed years. */
+    collapseYears(entries) {
+        const open = new Map();
+        for (const label of this.yearTargets) {
+            const { year } = label.dataset;
+            const button = label.querySelector('button');
+            open.set(year, !button || (this.chosenYears.get(year) ?? year === entries[0]?.[1]));
+            button?.setAttribute('aria-expanded', String(open.get(year)));
+        }
+        for (const [entry, year] of entries) {
+            entry.hidden = !open.get(year);
+        }
     }
 
     /** Times chosen the other way round on one day (or in the URL): swapped, as the comparison shows them. */

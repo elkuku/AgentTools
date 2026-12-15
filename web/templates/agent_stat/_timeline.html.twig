@@ -10,6 +10,8 @@
     the uploads to compare, with their times on a day with several.
 #}
 {% set listed = timeline|filter(e => e.listed) %}
+{# Newest first: the years can be collapsed when there are several; only the topmost is open at first #}
+{% set several_years = listed is not empty and (listed|first).date|date('Y') != (listed|last).date|date('Y') %}
 <div data-controller="timeline-filter"
      data-timeline-filter-days-value="{{ uploadDays|json_encode }}"
      data-timeline-filter-locale-value="{{ app.request.locale }}"
@@ -81,7 +83,15 @@
         {% if entry.date|date('Y') != year %}
             {% set year = entry.date|date('Y') %}
             <li class="timeline-year{{ entry.inTravel or entry.travelEdge == 'start' ? ' timeline-in-travel' }}"
-                data-timeline-filter-target="year" data-year="{{ year }}"><span class="timeline-year-label">{{ year }}</span></li>
+                data-timeline-filter-target="year" data-year="{{ year }}">
+                {%- if several_years -%}
+                    <button type="button" class="timeline-year-toggle" aria-expanded="{{ loop.first ? 'true' : 'false' }}" data-action="timeline-filter#toggleYear">
+                        <span class="timeline-year-label">{{ year }}<i class="bi-chevron-down" aria-hidden="true"></i></span>
+                    </button>
+                {%- else -%}
+                    <span class="timeline-year-label">{{ year }}</span>
+                {%- endif -%}
+            </li>
         {% endif %}
         {% if entry.medal %}
             <li class="timeline-entry timeline-medal{{ entry.inTravel ? ' timeline-in-travel' }}" id="timeline-medal-{{ entry.medal.medal.group }}-{{ entry.medal.medal.key }}"

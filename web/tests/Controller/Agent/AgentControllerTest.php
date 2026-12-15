@@ -305,6 +305,24 @@ class AgentControllerTest extends WebTestCase
         // In the travel over the new year: the travel's line goes on beside the label
         self::assertSelectorExists('#timeline-entries .timeline-year[data-year="2025"].timeline-in-travel');
         self::assertSelectorNotExists('#timeline-entries .timeline-year[data-year="2026"].timeline-in-travel');
+        // Several years: each can be collapsed, only the topmost is open at first
+        self::assertSelectorCount(2, '#timeline-entries .timeline-year button[data-action="timeline-filter#toggleYear"]');
+        self::assertSelectorExists('#timeline-entries .timeline-year[data-year="2026"] button[aria-expanded="true"]');
+        self::assertSelectorExists('#timeline-entries .timeline-year[data-year="2025"] button[aria-expanded="false"]');
+    }
+
+    public function testTheOnlyYearOfATimelineCannotBeCollapsed(): void
+    {
+        $agent = $this->user('agent');
+        $this->show('agent', [ProfilePart::AGENT, ProfilePart::STATS_HISTORY]);
+        $this->createAgentStat($agent, '2026-01-02 15:35:56', 15);
+        $this->createAgentStat($agent, '2026-03-02 15:35:56', 16);
+
+        $this->client->loginUser($this->user('admin'));
+        $this->client->request(Request::METHOD_GET, '/agents/TestAgent/timeline');
+
+        self::assertSelectorTextSame('#timeline-entries .timeline-year', '2026');
+        self::assertSelectorNotExists('#timeline-entries .timeline-year button');
     }
 
     public function testTheAgentSeesTheOwnPageAsOthersDo(): void

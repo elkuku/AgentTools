@@ -720,8 +720,27 @@ a.event-day:hover {
     font-weight: 700;
 }
 
-/* Without the travels, no line */
-.timeline-no-travels .timeline-in-travel::after {
+/* On a timeline over several years the label collapses its year, with a chevron beside it */
+.timeline-year-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.timeline-year-toggle .bi-chevron-down {
+    position: absolute;
+    left: calc(100% + .5rem);
+    color: var(--bs-secondary-color);
+    transition: transform .15s;
+}
+
+.timeline-year-toggle[aria-expanded="false"] .bi-chevron-down {
+    transform: rotate(-90deg);
+}
+
+/* Without the travels, or the entries of a collapsed year, no line */
+.timeline-no-travels .timeline-in-travel::after,
+.timeline-year:has([aria-expanded="false"])::after {
     display: none;
 }
 
