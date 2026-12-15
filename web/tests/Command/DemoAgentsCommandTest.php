@@ -38,17 +38,17 @@ class DemoAgentsCommandTest extends KernelTestCase
         self::assertStringContainsString('Added 8 demo agents', $this->tester->getDisplay());
         self::assertStringContainsString('8 replaced', $this->tester->getDisplay());
 
-        $frog = $this->users()->findOneByAgentName('DemoFrog');
-        self::assertNotNull($frog);
-        self::assertTrue($frog->isVisible(ProfilePart::CUSTOM_MEDALS));
-        self::assertTrue($frog->isVisible(ProfilePart::BANNERGRESS));
-        self::assertSame(412, $frog->getBannergress()['done'] ?? null);
+        $demoAgent = $this->users()->findOneByAgentName('DemoAgent');
+        self::assertNotNull($demoAgent);
+        self::assertTrue($demoAgent->isVisible(ProfilePart::CUSTOM_MEDALS));
+        self::assertTrue($demoAgent->isVisible(ProfilePart::BANNERGRESS));
+        self::assertSame(412, $demoAgent->getBannergress()['done'] ?? null);
         $doneBanners = static::getContainer()->get(DoneBannerRepository::class);
         self::assertInstanceOf(DoneBannerRepository::class, $doneBanners);
-        self::assertCount(7, $doneBanners->findByOwner($frog));
-        self::assertCount(5, $doneBanners->findDatedByOwner($frog));
-        self::assertStringStartsWith('data:image/jpeg;base64,', (string) $frog->getVisibleAvatar());
-        $stats = $this->stats()->findByOwner($frog);
+        self::assertCount(7, $doneBanners->findByOwner($demoAgent));
+        self::assertCount(5, $doneBanners->findDatedByOwner($demoAgent));
+        self::assertStringStartsWith('data:image/jpeg;base64,', (string) $demoAgent->getVisibleAvatar());
+        $stats = $this->stats()->findByOwner($demoAgent);
         self::assertCount(40, $stats);
         // Newest first, growing; a veteran of several years who started at level 1
         self::assertGreaterThan($stats[1]->ap, $stats[0]->ap);
@@ -57,7 +57,7 @@ class DemoAgentsCommandTest extends KernelTestCase
         self::assertSame(1, $first->level);
         self::assertSame(16, $stats[0]->level);
         // Timeline events, some over several days
-        $events = $this->events()->findByOwner($frog);
+        $events = $this->events()->findByOwner($demoAgent);
         self::assertCount(16, $events);
         // Weekends, Saturday and Sunday, and travels over several months
         $weekends = \array_filter($events, static fn (TimelineEvent $event): bool => \str_starts_with($event->text, 'Weekend in'));
@@ -92,7 +92,7 @@ class DemoAgentsCommandTest extends KernelTestCase
         self::assertSame(Command::SUCCESS, $this->tester->execute(['--remove' => true]));
 
         self::assertStringContainsString('Removed 8 demo agents.', $this->tester->getDisplay());
-        self::assertNull($this->users()->findOneByAgentName('DemoFrog'));
+        self::assertNull($this->users()->findOneByAgentName('DemoAgent'));
         self::assertSame(0, $this->events()->count([]));
         // The others stay
         self::assertNotNull($this->users()->findOneBy(['identifier' => 'admin']));

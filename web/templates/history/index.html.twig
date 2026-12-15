@@ -3,7 +3,7 @@
 {#
     The documents of docs/events/, a tab each.
     document: App\History\HistoryDocument, slug: the document shown, slugs: all documents,
-    attended: the rows the user attended by key, null when signed out, today: Y-m-d
+    attended: the rows the user attended by key, null when signed out
 #}
 
 {% block title %}{{ 'history.title'|trans }}{% endblock %}
@@ -12,7 +12,7 @@
     <h1>{{ 'history.title'|trans }}</h1>
     <p class="text-body-secondary">
         {{ 'history.intro'|trans }}
-        {{ (attended is null ? 'history.attend_sign_in' : 'history.attend_hint')|trans }}
+        {% if attended is not null %}{{ 'history.attend_hint'|trans }}{% endif %}
     </p>
 
     <ul class="nav nav-tabs mb-3">
@@ -67,16 +67,8 @@
                                     {% endfor %}
                                     {% if block.attendance and attended is not null %}
                                         <td class="text-end">
-                                            {% if attendance and attendance.date <= today %}
-                                                {% set marked = attended[attendance.key] is defined %}
-                                                <form method="post" action="{{ path('app_history_attend', {slug: slug}) }}">
-                                                    <input type="hidden" name="_token" value="{{ csrf_token('history-attend') }}">
-                                                    <input type="hidden" name="key" value="{{ attendance.key }}">
-                                                    <button class="btn btn-sm {{ marked ? 'btn-success' : 'btn-outline-secondary' }}" aria-pressed="{{ marked ? 'true' : 'false' }}"
-                                                            aria-label="{{ 'history.attended'|trans }}: {{ attendance.text }}" title="{{ (marked ? 'history.attended' : 'history.attend')|trans }}">
-                                                        <i class="{{ marked ? 'bi-check-lg' : 'bi-plus-lg' }}" aria-hidden="true"></i>
-                                                    </button>
-                                                </form>
+                                            {% if attendance and attended[attendance.key] is defined %}
+                                                <i class="bi-check-circle-fill text-success" role="img" title="{{ 'history.attended'|trans }}" aria-label="{{ 'history.attended'|trans }}: {{ attendance.text }}"></i>
                                             {% endif %}
                                         </td>
                                     {% endif %}

@@ -12,7 +12,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 
 class BannersControllerTest extends WebTestCase
 {
@@ -70,20 +69,21 @@ class BannersControllerTest extends WebTestCase
         self::assertSelectorTextContains('#bannergress-published-list', '12 missions');
         self::assertSelectorExists('#bannergress-todo-list img[src="https://api.bannergress.com/bnrs/pictures/t1"]');
         self::assertSelectorExists('#done-banner-'.$banner->id.' img[src="https://api.bannergress.com/bnrs/pictures/q1"]');
-        self::assertSelectorExists('#done-banner-'.$banner->id.' input[type="date"][name="doneAt"][value=""]');
+        self::assertSelectorExists('#done-banner-'.$banner->id);
+        self::assertSelectorTextNotContains('#done-banner-'.$banner->id, 'Done on');
+        // The day is set in the app
+        self::assertSelectorNotExists('#banners form');
 
-        $this->client->submitForm('Save', ['doneAt' => '2026-10-18']);
-
-        self::assertResponseRedirects('/banners#done-banner-'.$banner->id, Response::HTTP_SEE_OTHER);
-        $this->client->followRedirect();
-        self::assertSelectorExists('#done-banner-'.$banner->id.' input[name="doneAt"][value="2026-10-18"]');
+        $this->setDoneAt($banner, '2026-10-18');
+        $this->client->request(Request::METHOD_GET, '/banners');
+        self::assertSelectorTextContains('#done-banner-'.$banner->id, 'Done on 2026-10-18');
 
         // Counted on the stats page, which links to the Bannergress page
         $this->client->request(Request::METHOD_GET, '/agent-stats');
         self::assertSelectorTextContains('#timeline-count-banner', '1');
         self::assertSelectorExists('#bannergress h2 a[href="/banners"]');
 
-        // On the timeline, with a button to change the day
+        // On the timeline, read-only
         $this->client->request(Request::METHOD_GET, '/agent-stats/timeline');
         self::assertSelectorTextContains('#timeline-entries .timeline-banner', 'Quito old town');
         self::assertSelectorTextContains('#timeline-entries .timeline-banner', 'Oct 18, 2026');
@@ -92,36 +92,20 @@ class BannersControllerTest extends WebTestCase
         self::assertSelectorExists('#timeline-entries .timeline-banner details .banner-picture-frame > img.banner-picture[src="https://api.bannergress.com/bnrs/pictures/q1"]');
         // A loading animation until the picture is there
         self::assertSelectorExists('#timeline-entries .timeline-banner .banner-picture-frame[data-controller="banner-picture"] .banner-picture-spinner');
-        self::assertSelectorExists('#timeline-entries .timeline-banner a.btn[href="/banners#done-banner-'.$banner->id.'"]');
-        // The title without a link to Bannergress
-        self::assertSelectorNotExists('#timeline-entries .timeline-banner a[href^="https://bannergress.com"]');
+        self::assertSelectorNotExists('#timeline-entries .timeline-banner a');
 
-        // An empty day takes it off the timeline
-        $this->client->request(Request::METHOD_GET, '/banners');
-        $this->client->submitForm('Save', ['doneAt' => '']);
+        // Without a day it is not on the timeline
+        $this->setDoneAt($banner, null);
         $this->client->request(Request::METHOD_GET, '/agent-stats/timeline');
         self::assertSelectorNotExists('#timeline-entries .timeline-banner');
     }
 
-    public function testRejectsNoDatesAndOthersBanners(): void
+    private function setDoneAt(DoneBanner $banner, ?string $day): void
     {
-        $agent = $this->user('agent');
-        $agent->setBannergress(new Bannergress(done: 1)->toArray());
-
-        $banner = $this->doneBanner($agent, 'quito-1a2b', 'Quito old town');
-
-        $this->client->loginUser($this->user('agent'));
-        $this->client->request(Request::METHOD_GET, '/banners');
-        $this->client->submitForm('Save', ['doneAt' => '2026-02-30']);
-        $this->client->followRedirect();
-        self::assertAnySelectorTextContains('.alert-danger', 'That is no date.');
-
-        $this->client->loginUser($this->user('admin'));
-        $this->client->request(Request::METHOD_POST, '/banners/done/'.$banner->id, ['doneAt' => '2026-10-18']);
-        self::assertResponseStatusCodeSame(Response::HTTP_FORBIDDEN);
-
-        $this->entityManager()->clear();
-        self::assertNull($this->entityManager()->find(DoneBanner::class, $banner->id)?->doneAt);
+        $stored = $this->entityManager()->find(DoneBanner::class, $banner->id);
+        self::assertNotNull($stored);
+        $stored->doneAt = null === $day ? null : new \DateTimeImmutable($day);
+        $this->entityManager()->flush();
     }
 
     private function doneBanner(User $owner, string $bannerId, string $title): DoneBanner

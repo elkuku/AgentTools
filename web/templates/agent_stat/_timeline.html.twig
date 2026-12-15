@@ -2,8 +2,8 @@
     Stats uploads and custom events, newest first (App\Timeline\TimelineBuilder), as the app's timeline, with a label per year:
     uploads only for what changed besides the AP (TimelineEntry::isListed(); the AP is in the chart). Each with its day in the
     page's language (medium: Oct 22, 2026 / 22.10.2026), without the time.
-    The entries have no links (only the edit and delete buttons of the own timeline).
-    timeline: list<TimelineEntry>, editable: bool (the own timeline: edit and delete events, change a banner's day),
+    The entries have no links; events and the banners' days are changed in the app.
+    timeline: list<TimelineEntry>,
     compare: bool (the own timeline: what changed between two uploads instead of the list), chart: TimelineChart|null,
     uploadDays: array<string, list<array{id: int, time: string}>> (ComparisonChoice::uploadDays())
     Below the chart the date range (a calendar with the days with an upload) zooms the chart and filters the list or picks
@@ -114,10 +114,6 @@
                     {% else %}
                         <div class="flex-grow-1">{{ line }}</div>
                     {% endif %}
-                    {% if editable %}
-                        <a class="btn btn-sm btn-link py-0" href="{{ path('app_banners') }}#done-banner-{{ banner.id }}"
-                           title="{{ 'action.edit'|trans }}" aria-label="{{ 'action.edit'|trans }}"><i class="bi-pencil"></i></a>
-                    {% endif %}
                 </div>
             </li>
         {% elseif entry.event %}
@@ -134,16 +130,6 @@
                 <div class="d-flex align-items-start gap-2">
                     <i class="{{ edge ? 'bi-airplane-fill timeline-travel-icon' : 'bi-flag-fill timeline-event-icon' }}"></i>
                     <div class="flex-grow-1 timeline-text">{{ event.text }}</div>
-                    {% if editable %}
-                        <a class="btn btn-sm btn-link py-0" href="{{ path('app_timeline_event_edit', {id: event.id}) }}"
-                           title="{{ 'action.edit'|trans }}" aria-label="{{ 'action.edit'|trans }}"><i class="bi-pencil"></i></a>
-                        <form method="post" action="{{ path('app_timeline_event_delete', {id: event.id}) }}"
-                              onsubmit="return confirm('{{ 'timeline.event.confirm_delete'|trans|e('js') }}');">
-                            <input type="hidden" name="_token" value="{{ csrf_token('delete-event' ~ event.id) }}">
-                            <button class="btn btn-sm btn-link link-danger py-0" title="{{ 'action.delete'|trans }}"
-                                    aria-label="{{ 'action.delete'|trans }}"><i class="bi-trash"></i></button>
-                        </form>
-                    {% endif %}
                 </div>
             </li>
         {% else %}

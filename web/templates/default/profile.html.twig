@@ -20,46 +20,25 @@
     </p>
 
     <h2 class="mt-5">{{ 'profile.visibility.title'|trans }}</h2>
-    {% if not app.user.visibilityChosenAt %}
-        <div class="alert alert-info" id="visibility-not-chosen">
-            {{ 'profile.visibility.choose'|trans }}
-        </div>
+    <p>{{ (app.user.visibilityChosenAt ? 'profile.visibility.change' : 'profile.visibility.choose')|trans }}</p>
+    <ul class="list-unstyled" id="visibility">
+        {% for part in parts %}
+            {% set visible = part in app.user.visibleParts %}
+            <li class="d-flex gap-2 mb-2" data-part="{{ part.value }}" data-visible="{{ visible ? 'true' : 'false' }}">
+                <i class="{{ visible ? 'bi-eye text-success' : 'bi-lock text-body-secondary' }}"></i>
+                <div>
+                    {{ part.label|trans }}
+                    <span class="badge {{ visible ? 'text-bg-success' : 'text-bg-secondary' }}">{{ (visible ? 'profile.visibility.visible' : 'profile.visibility.private')|trans }}</span>
+                    <div class="form-text mt-0">{{ part.help|trans }}</div>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    {% if agentPageVisible %}
+        <a class="btn btn-outline-secondary" href="{{ path('app_agent_show', {'agentName': app.user.agentName}) }}">
+            {{ 'profile.see_agent_page'|trans }}
+        </a>
     {% endif %}
-    {{ form_start(visibilityForm) }}
-        <fieldset class="mb-3" data-controller="profile-visibility">
-            <legend class="col-form-label">{{ visibilityForm.visibleParts.vars.label|trans }}</legend>
-            {% set agentPart = visibilityForm.visibleParts|filter(part => part.vars.value == 'agent')|first %}
-            <div class="mb-2">
-                {{ form_widget(agentPart, {attr: {'data-profile-visibility-target': 'agent', 'data-action': 'profile-visibility#update'}}) }}
-                <div class="form-text ms-4 mt-0">{{ partHelp[agentPart.vars.value]|trans }}</div>
-            </div>
-            {# Disabled parts are not sent; ProfilePart: the others are only shown with the agent part #}
-            <fieldset class="visibility-parts mb-2" data-profile-visibility-target="group">
-                <legend class="form-text fw-semibold mt-0 mb-2">
-                    <span data-profile-visibility-target="on" {{ agentPart.vars.checked ? '' : 'hidden' }}>
-                        <i class="bi-diagram-2"></i> {{ 'profile.visibility.depends'|trans }}
-                    </span>
-                    <span data-profile-visibility-target="off" {{ agentPart.vars.checked ? 'hidden' : '' }}>
-                        <i class="bi-lock"></i> {{ 'profile.visibility.depends_off'|trans({'%part%': agentPart.vars.label|trans}) }}
-                    </span>
-                </legend>
-                {% for part in visibilityForm.visibleParts|filter(part => part.vars.value != 'agent') %}
-                    <div class="mb-2">
-                        {{ form_widget(part, {attr: {'data-profile-visibility-target': 'part'}}) }}
-                        <div class="form-text ms-4 mt-0">{{ partHelp[part.vars.value]|trans }}</div>
-                    </div>
-                {% endfor %}
-            </fieldset>
-            <div class="form-text">{{ visibilityForm.visibleParts.vars.help|trans }}</div>
-            {{ form_errors(visibilityForm.visibleParts) }}
-        </fieldset>
-        <button type="submit" class="btn btn-primary">{{ 'action.save'|trans }}</button>
-        {% if agentPageVisible %}
-            <a class="btn btn-outline-secondary" href="{{ path('app_agent_show', {'agentName': app.user.agentName}) }}">
-                {{ 'profile.see_agent_page'|trans }}
-            </a>
-        {% endif %}
-    {{ form_end(visibilityForm) }}
 
     {% if is_granted('ROLE_ADMIN') %}
         <h2 class="mt-5">{{ 'profile.api_token.title'|trans }}</h2>

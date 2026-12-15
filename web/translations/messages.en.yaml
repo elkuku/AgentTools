@@ -16,9 +16,9 @@ action:
 
 agents:
     title: Agents
-    intro: Agents who show their profile to other users. Choose what you show on your <a href="%url%">profile</a>.
+    intro: Agents who show their profile to other users. What you show is on your <a href="%url%">profile</a>; you choose it in the app.
     none: No agent shows a profile yet.
-    own_page: This is how other users see your profile. Change it on your <a href="%url%">profile</a>.
+    own_page: This is how other users see your profile. What you show is on your <a href="%url%">profile</a>; you change it in the app.
 
 footer:
     made_with: Made with ❤️ and
@@ -94,7 +94,6 @@ medals:
 
 nav:
     banners: My banners
-    import_stats: Import stats
     about: About
     admin: Admin
     agent_stats: Agent stats
@@ -120,12 +119,10 @@ profile:
     see_agent_page: See your agent page
     visibility:
         title: Visibility
-        choose: Choose what other users may see of your profile. Until you save, everything is private.
-        label: Visible to other users
-        help: Unchecked parts stay private. Only signed-in users see your agent page.
-        saved: Your profile visibility has been saved.
-        depends: 'Shown only together with your agent name:'
-        depends_off: 'Turn on “%part%” to choose these parts.'
+        choose: 'Choose in the app what other users may see of your profile (account menu → Settings). Until you do, everything is private.'
+        change: 'What other signed-in users see of your profile. You change it in the app: account menu → Settings.'
+        visible: Visible
+        private: Private
     api_token:
         title: API token
         paste: Paste it in the <a href="%url%">API docs</a> under <strong>Authorize</strong>.
@@ -204,19 +201,6 @@ stats_compare:
         largest_field: Largest field
         current_challenge: Current challenge
 
-stats_import:
-    title: 'Import stats from a file'
-    intro: 'Import what you saved on 4e-website: there, open the account menu, <strong>Migrate</strong>, then <strong>Export CSV</strong> for your stats and <strong>Export custom medals</strong> for your anomaly, annual and event medals, and upload each file here. Stats you already have are skipped, and only stats of your agent are imported; a custom medal you already have keeps the higher tier.'
-    file: File
-    file_help: 'The stats as CSV (a header row with the column names: datetime, nickname, faction, ap, …) or the custom medals as JSON.'
-    submit: 'Import'
-    uploading: 'Uploading the file…'
-    progress: 'Importing the stats…'
-    failed: 'The import stopped (%error%). The stats imported until then are saved; import the file again for the rest.'
-    done: 'Imported %imported% stats, skipped %skipped% you already had.'
-    errors: '{1} One row was not imported:|]1,Inf[ %count% rows were not imported:'
-    medals_done: 'Custom medals: %added% added, %upgraded% at a higher tier, %kept% you already had.'
-
 system:
     info: System Info
 
@@ -251,18 +235,7 @@ timeline:
     first_upload: First upload
     new_level: New level %level%
     recursion: 'Recursion: %recursions%'
-    event:
-        add: Add event
-        date: Date
-        end_date: End date
-        end_date_help: 'Optional: the last day of an event over several days, e.g. a travel.'
-        text: Event
-        text_help: 'What happened, e.g. an anomaly or a mission day. Shown with your stats history.'
-        added: The event has been added.
-        updated: The event has been saved.
-        deleted: The event has been deleted.
-        edit: Edit event
-        confirm_delete: Delete this event?
+    edit_in_app: You add, change and delete events in the app.
 
 user:
     agent_name: Agent name
@@ -292,12 +265,8 @@ bannergress:
     published_none: No banners published.
     todo_none: No banners on the to-do list.
     done_none: No banners on the done list.
-    done_at: The day you did it
     done_on: 'Done on %date%'
-    date_help: Add the day you did a banner and it shows on your timeline.
-    date_saved: The day is saved; the banner is on your timeline.
-    date_removed: The day is removed.
-    date_invalid: That is no date.
+    date_help: Banners with a day are on your timeline. You set the day in the app.
     map: Where your banners start
     map_partial: 'Banners synced before the map have no start point yet: sync again in the app.'
     none: 'Not synced yet: in the app, open Banners in your stats, sign in to Bannergress and sync.'
@@ -332,9 +301,7 @@ events:
         global: Global event
 
 history:
-    attend: Mark as attended
-    attend_hint: 'Mark the events you attended: they are added to your timeline.'
-    attend_sign_in: Sign in to mark the events you attended.
+    attend_hint: You mark the events you attended in the app.
     attended: Attended
     title: History
     intro: 'XM Anomalies, Mission Days, operations and Ingress years, with their medals and countries. The documents are in English.'

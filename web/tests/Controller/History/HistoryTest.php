@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Controller\History;
 
 use App\Entity\TimelineEvent;
-use App\Repository\TimelineEventRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
@@ -84,77 +82,31 @@ class HistoryTest extends WebTestCase
         self::assertSelectorNotExists('form[action="/history/anomalies/attend"]');
     }
 
-    public function testAttendingAddsTheEventToTheTimelineAndUnmarkingRemovesIt(): void
+    public function testTheAttendedEventsAreMarkedReadOnly(): void
     {
         $client = static::createClient();
-        $this->signIn($client);
+        $client->loginUser($this->user());
+        $client->request('GET', '/history');
+        self::assertSelectorNotExists('.history-table [aria-label^="Attended: "]');
 
-        $crawler = $client->request('GET', '/history');
-        $form = $this->form($crawler, 'Orion Anomaly: Prague, Czechia');
-        self::assertSelectorExists('form[action="/history/anomalies/attend"] button[aria-pressed="false"]');
-
-        $client->submit($form);
-
-        self::assertResponseRedirects();
-        $event = $this->event();
-        self::assertNotNull($event);
-        self::assertSame('Orion Anomaly: Prague, Czechia', $event->text);
-        self::assertSame('2026-05-16', $event->date?->format('Y-m-d'));
-
-        // Back at the row, marked
-        $client->followRedirect();
-        self::assertSelectorExists('button[aria-pressed="true"][aria-label*="Prague, Czechia"]');
-
-        $client->request('GET', '/agent-stats/timeline');
-        self::assertAnySelectorTextContains('.timeline', 'Orion Anomaly: Prague, Czechia');
-
-        $client->submit($this->form($client->request('GET', '/history'), 'Orion Anomaly: Prague, Czechia'));
-
-        self::assertNull($this->event());
-    }
-
-    public function testDeletingTheTimelineEventRemovesTheMark(): void
-    {
-        $client = static::createClient();
-        $this->signIn($client);
-        $client->submit($this->form($client->request('GET', '/history'), 'Orion Anomaly: Prague, Czechia'));
-
-        $event = $this->event();
-        self::assertNotNull($event);
         /** @var EntityManagerInterface $manager */
         $manager = self::getContainer()->get(EntityManagerInterface::class);
-        $manager->remove($event);
+        $event = new TimelineEvent();
+        $event->owner = $this->user();
+        $event->date = new \DateTimeImmutable('2026-05-16');
+        $event->text = 'Orion Anomaly: Prague, Czechia';
+        $event->historyKey = 'anomalies:2026-05-16:Prague, Czechia';
+
+        $manager->persist($event);
         $manager->flush();
 
         $client->request('GET', '/history');
 
-        self::assertSelectorNotExists('button[aria-pressed="true"][aria-label*="Prague, Czechia"]');
-    }
-
-    public function testFutureAndCancelledEventsCannotBeMarked(): void
-    {
-        $client = static::createClient();
-        $this->signIn($client);
-        $client->request('GET', '/history');
-
-        self::assertSelectorNotExists('button[aria-label*="Valencia"][aria-label*="Erased Memories"]');
-
-        // A key that is not in the document changes nothing
-        $token = $client->getCrawler()->filter('form[action="/history/anomalies/attend"] input[name="_token"]')->first()->attr('value');
-        $client->request('POST', '/history/anomalies/attend', ['key' => 'anomalies:2024-11-02:Valencia', '_token' => $token]);
-
-        self::assertResponseRedirects('/history');
-        self::assertSame([], $this->events()->findHistoryKeys($this->user()));
-    }
-
-    public function testAnInvalidTokenChangesNothing(): void
-    {
-        $client = static::createClient();
-        $this->signIn($client);
-        $client->request('POST', '/history/anomalies/attend', ['key' => 'anomalies:2026-05-16:Prague, Czechia', '_token' => 'nonsense']);
-
-        self::assertResponseRedirects('/history');
-        self::assertNull($this->event());
+        self::assertSelectorCount(1, '.history-table [aria-label^="Attended: "]');
+        self::assertSelectorExists('.history-table [aria-label="Attended: Orion Anomaly: Prague, Czechia"]');
+        // Marked in the app
+        self::assertSelectorNotExists('.history form');
+        self::assertAnySelectorTextContains('p', 'You mark the events you attended in the app.');
     }
 
     public function testTheApiHasTheRowsToAttend(): void
@@ -173,11 +125,6 @@ class HistoryTest extends WebTestCase
         self::assertSelectorExists('.navbar-nav a.nav-link[href="/history"]');
     }
 
-    private function signIn(KernelBrowser $client): void
-    {
-        $client->loginUser($this->user());
-    }
-
     private function user(): \App\Entity\User
     {
         /** @var UserRepository $users */
@@ -186,23 +133,5 @@ class HistoryTest extends WebTestCase
         self::assertNotNull($user);
 
         return $user;
-    }
-
-    private function event(): ?TimelineEvent
-    {
-        return $this->events()->findByHistoryKey($this->user(), 'anomalies:2026-05-16:Prague, Czechia');
-    }
-
-    private function events(): TimelineEventRepository
-    {
-        /** @var TimelineEventRepository $events */
-        $events = self::getContainer()->get(TimelineEventRepository::class);
-
-        return $events;
-    }
-
-    private function form(\Symfony\Component\DomCrawler\Crawler $crawler, string $text): \Symfony\Component\DomCrawler\Form
-    {
-        return $crawler->filter(\sprintf('button[aria-label$="%s"]', $text))->form();
     }
 }

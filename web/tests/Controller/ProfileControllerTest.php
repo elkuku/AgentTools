@@ -49,7 +49,7 @@ class ProfileControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertPageTitleContains('User Profile');
-        self::assertSelectorExists('form[name="profile_visibility"]');
+        self::assertSelectorExists('#visibility');
     }
 
     public function testProfileShowsTheApiTokenOfAGoogleSignIn(): void

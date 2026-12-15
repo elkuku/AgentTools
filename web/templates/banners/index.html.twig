@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {#
-    The banners page: the user's own (agent null, the days can be set) or an agent's (read-only).
+    The banners page: the user's own (agent null) or an agent's.
     Sections in an accordion: done (open), to-do and published.
     bannergress: App\ApiResource\Bannergress|null, doneBanners: list<App\Entity\DoneBanner>, agent: User|null,
     mapPoints: the world map's dots (App\Bannergress\BannerMap)
@@ -66,14 +66,7 @@
                             {% for banner in doneBanners %}
                                 <li class="mb-3" id="done-banner-{{ banner.id }}">
                                     {{ include('banners/_banner.html.twig', {url: banner.url, pictureUrl: banner.pictureUrl, title: banner.title, missions: banner.missions}) }}
-                                    {% if own %}
-                                        <form class="d-flex gap-2 mt-1" method="post" action="{{ path('app_banners_done_at', {id: banner.id}) }}">
-                                            <input type="hidden" name="_token" value="{{ csrf_token(constant('App\\Controller\\Banners\\DoneAt::CSRF_TOKEN')) }}">
-                                            <input type="date" class="form-control form-control-sm w-auto" name="doneAt"
-                                                   value="{{ banner.doneAt ? banner.doneAt|date('Y-m-d') }}" aria-label="{{ 'bannergress.done_at'|trans }}">
-                                            <button class="btn btn-sm btn-outline-primary">{{ 'action.save'|trans }}</button>
-                                        </form>
-                                    {% elseif banner.doneAt %}
+                                    {% if banner.doneAt %}
                                         <div class="small text-body-secondary">{{ 'bannergress.done_on'|trans({'%date%': banner.doneAt|date('Y-m-d')}) }}</div>
                                     {% endif %}
                                 </li>

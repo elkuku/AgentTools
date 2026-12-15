@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 /**
  * Looks for another travel of the owner on the event's days; a new event has no owner yet (the
- * form's controller and TimelineEventProcessor set it after validating): it is the current user's.
+ * TimelineEventProcessor sets it after validating): it is the current user's.
  */
 final class NoOverlappingTravelValidator extends ConstraintValidator
 {

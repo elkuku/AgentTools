@@ -22,8 +22,8 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  * rows and stats of another agent are reported. Columns AgentTools does not know are ignored;
  * rows without nickname or faction (4e-website's before May 2020) get them from the file.
  *
- * A part of the rows ($offset, $limit) for CsvImportJob, which imports a big file in several
- * requests. The saved stats are detached: else every row's flush checks all the rows before it.
+ * A part of the rows ($offset, $limit) for StatsImportProcessor: the app imports a big file in
+ * several requests. The saved stats are detached: else every row's flush checks all the rows before it.
  */
 final readonly class AgentStatCsvImporter
 {

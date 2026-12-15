@@ -12,8 +12,8 @@ use App\Tests\Fake\GoogleSignIn;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\DomCrawler\Field\ChoiceFormField;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class ProfileVisibilityTest extends WebTestCase
 {
@@ -33,91 +33,37 @@ class ProfileVisibilityTest extends WebTestCase
         parent::tearDown();
     }
 
-    public function testEverythingIsPrivateUntilTheUserChooses(): void
+    public function testEverythingIsPrivateUntilTheUserChoosesInTheApp(): void
     {
         $this->client->loginUser($this->user());
         $this->client->request(Request::METHOD_GET, '/profile');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('#visibility-not-chosen', 'everything is private');
-        self::assertCheckboxNotChecked('profile_visibility[visibleParts][]', 'agent');
+        self::assertAnySelectorTextContains('p', 'Choose in the app what other users may see');
+        self::assertSelectorCount(\count(ProfilePart::cases()), '#visibility li[data-visible="false"]');
     }
 
-    public function testSavesTheVisibleParts(): void
+    public function testShowsTheVisiblePartsReadOnly(): void
     {
+        $this->user()->chooseVisibleParts([ProfilePart::AGENT, ProfilePart::CUSTOM_MEDALS], new \DateTimeImmutable());
+        $this->entityManager()->flush();
+
         $this->client->loginUser($this->user());
-        $this->submit([ProfilePart::AGENT, ProfilePart::CUSTOM_MEDALS]);
-
-        self::assertResponseRedirects('/profile');
-        $this->client->followRedirect();
-        self::assertSelectorTextContains('.alert-success', 'Your profile visibility has been saved.');
-        self::assertSelectorNotExists('#visibility-not-chosen');
-
-        $this->entityManager()->clear();
-        $user = $this->user();
-        self::assertSame([ProfilePart::AGENT, ProfilePart::CUSTOM_MEDALS], $user->getVisibleParts());
-        self::assertNotNull($user->getVisibilityChosenAt());
-    }
-
-    public function testNothingIsShownWithoutTheAgentPart(): void
-    {
-        $this->client->loginUser($this->user());
-        $this->submit([ProfilePart::LATEST_STATS, ProfilePart::CUSTOM_MEDALS]);
-
-        $this->entityManager()->clear();
-        $user = $this->user();
-        self::assertSame([], $user->getVisibleParts());
-        // Chosen nevertheless: all private
-        self::assertNotNull($user->getVisibilityChosenAt());
-    }
-
-    public function testTheOtherPartsHangFromTheAgentPart(): void
-    {
-        $this->client->loginUser($this->user());
-        $this->client->request(Request::METHOD_GET, '/profile');
-
-        self::assertSelectorExists('[data-controller="profile-visibility"] input[value="agent"][data-profile-visibility-target="agent"]');
-        self::assertSelectorNotExists('.visibility-parts input[value="agent"]');
-        self::assertSelectorCount(5, '.visibility-parts input[data-profile-visibility-target="part"]');
-        self::assertSelectorTextContains('[data-profile-visibility-target="off"]:not([hidden])', 'Agent name, faction and level');
-
-        $this->submit([ProfilePart::AGENT]);
-        $this->client->request(Request::METHOD_GET, '/profile');
-
-        self::assertSelectorExists('[data-profile-visibility-target="on"]:not([hidden])');
-        self::assertSelectorExists('[data-profile-visibility-target="off"][hidden]');
-    }
-
-    public function testTheFirstGoogleSignInLeadsToTheProfileUntilTheUserChooses(): void
-    {
-        $idToken = FakeGoogleIdTokenVerifier::token('gid-visibility', 'user');
-
-        GoogleSignIn::post($this->client, $idToken);
-        self::assertResponseRedirects('/profile');
-
-        $this->submit([]);
-        $this->client->request(Request::METHOD_GET, '/logout');
-
-        GoogleSignIn::post($this->client, $idToken);
-        self::assertResponseRedirects('/');
-    }
-
-    /**
-     * @param list<ProfilePart> $parts
-     */
-    private function submit(array $parts): void
-    {
         $crawler = $this->client->request(Request::METHOD_GET, '/profile');
-        $form = $crawler->selectButton('Save')->form();
 
-        /** @var list<ChoiceFormField> $checkboxes */
-        $checkboxes = $form['profile_visibility[visibleParts]'];
-        foreach ($checkboxes as $checkbox) {
-            $value = $checkbox->availableOptionValues()[0];
-            \in_array(ProfilePart::from($value), $parts, true) ? $checkbox->tick() : $checkbox->untick();
-        }
+        self::assertSame(['agent', 'custom_medals'], $crawler->filter('#visibility li[data-visible="true"]')->each(static fn ($part): string => (string) $part->attr('data-part')));
+        self::assertAnySelectorTextContains('p', 'You change it in the app');
+        self::assertSelectorNotExists('main form');
 
-        $this->client->submit($form);
+        $this->client->request(Request::METHOD_POST, '/profile');
+        self::assertResponseStatusCodeSame(Response::HTTP_METHOD_NOT_ALLOWED);
+    }
+
+    public function testASignInDoesNotLeadToTheProfile(): void
+    {
+        GoogleSignIn::post($this->client, FakeGoogleIdTokenVerifier::token('gid-visibility', 'user'));
+
+        self::assertResponseRedirects('/');
     }
 
     private function user(): User

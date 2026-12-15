@@ -60,7 +60,7 @@ final readonly class DemoAgentsCommand
      */
     private const array AGENTS = [
         // Plays for five years, an import every 45 days
-        'DemoFrog' => ['Enlightened', 16, 1.2, [40, 45], self::ALL_PARTS, true,
+        'DemoAgent' => ['Enlightened', 16, 1.2, [40, 45], self::ALL_PARTS, true,
             ['anomaly' => ['orion' => 'platinum', 'echo' => '', 'plus_gamma' => 'gold'], 'annual' => ['voyager' => 5, 'sage' => 3], 'event' => ['csans' => 'gold']],
             [
                 [1780, null, 'Installed Ingress'],
@@ -107,7 +107,7 @@ final readonly class DemoAgentsCommand
      * done list were done (null: no day set). The banners are made up from BANNERS.
      */
     private const array BANNERGRESS = [
-        'DemoFrog' => [4, 9, 412, [12, 95, null, 410, 760, null, 1150]],
+        'DemoAgent' => [4, 9, 412, [12, 95, null, 410, 760, null, 1150]],
         'DemoKey' => [0, 3, 57, [40, null, 300]],
     ];
 

@@ -15,9 +15,9 @@ action:
 
 agents:
     title: Agentes
-    intro: Agentes que muestran su perfil a otros usuarios. Elige lo que muestras en tu <a href="%url%">perfil</a>.
+    intro: Agentes que muestran su perfil a otros usuarios. Lo que muestras está en tu <a href="%url%">perfil</a>; lo eliges en la app.
     none: Ningún agente muestra su perfil todavía.
-    own_page: Así ven tu perfil otros usuarios. Cámbialo en tu <a href="%url%">perfil</a>.
+    own_page: Así ven tu perfil otros usuarios. Lo que muestras está en tu <a href="%url%">perfil</a>; lo cambias en la app.
 
 footer:
     made_with: Hecho con ❤️ y
@@ -93,7 +93,6 @@ medals:
 
 nav:
     banners: Mis banners
-    import_stats: Importar estadísticas
     about: Acerca de
     admin: Admin
     agent_stats: Estadísticas de agente
@@ -119,12 +118,10 @@ profile:
     see_agent_page: Ver tu página de agente
     visibility:
         title: Visibilidad
-        choose: Elige qué pueden ver otros usuarios de tu perfil. Hasta que guardes, todo es privado.
-        label: Visible para otros usuarios
-        help: Las partes sin marcar siguen privadas. Solo los usuarios con sesión iniciada ven tu página de agente.
-        saved: Se guardó la visibilidad de tu perfil.
-        depends: 'Solo se muestran junto con tu nombre de agente:'
-        depends_off: 'Activa «%part%» para elegir estas partes.'
+        choose: 'Elige en la app qué pueden ver otros usuarios de tu perfil (menú de la cuenta → Ajustes). Hasta entonces, todo es privado.'
+        change: 'Lo que otros usuarios con sesión iniciada ven de tu perfil. Lo cambias en la app: menú de la cuenta → Ajustes.'
+        visible: Visible
+        private: Privado
     api_token:
         title: Token de la API
         paste: Pégalo en la <a href="%url%">documentación de la API</a> en <strong>Authorize</strong>.
@@ -203,19 +200,6 @@ stats_compare:
         largest_field: Campo más grande
         current_challenge: Desafío actual
 
-stats_import:
-    title: 'Importar estadísticas desde un archivo'
-    intro: 'Importa lo que guardaste en 4e-website: allí abre el menú de la cuenta, <strong>Migrate</strong>, luego <strong>Export CSV</strong> para tus estadísticas y <strong>Export custom medals</strong> para tus medallas de anomalías, anuales y de eventos, y sube cada archivo aquí. Las estadísticas que ya tienes se omiten y solo se importan las de tu agente; una medalla especial que ya tienes conserva el nivel más alto.'
-    file: Archivo
-    file_help: 'Las estadísticas en CSV (una fila de encabezado con los nombres de columna: datetime, nickname, faction, ap, …) o las medallas especiales en JSON.'
-    submit: 'Importar'
-    uploading: 'Subiendo el archivo…'
-    progress: 'Importando las estadísticas…'
-    failed: 'La importación se detuvo (%error%). Las estadísticas importadas hasta entonces están guardadas; importa el archivo de nuevo para el resto.'
-    done: 'Se importaron %imported% estadísticas, se omitieron %skipped% que ya tenías.'
-    errors: '{1} Una fila no se importó:|]1,Inf[ %count% filas no se importaron:'
-    medals_done: 'Medallas especiales: %added% añadidas, %upgraded% con un nivel más alto, %kept% que ya tenías.'
-
 system:
     info: Información del sistema
 
@@ -250,18 +234,7 @@ timeline:
     first_upload: Primera subida
     new_level: Nuevo nivel %level%
     recursion: 'Recursión: %recursions%'
-    event:
-        add: Añadir evento
-        date: Fecha
-        end_date: Fecha de fin
-        end_date_help: 'Opcional: el último día de un evento de varios días, p. ej. un viaje.'
-        text: Evento
-        text_help: 'Lo que pasó, p. ej. una anomalía o un Mission Day. Se muestra con tu historial de estadísticas.'
-        added: Se añadió el evento.
-        updated: Se guardó el evento.
-        deleted: Se eliminó el evento.
-        edit: Editar evento
-        confirm_delete: ¿Eliminar este evento?
+    edit_in_app: Los eventos se añaden, cambian y eliminan en la app.
 
 user:
     agent_name: Nombre de agente
@@ -291,12 +264,8 @@ bannergress:
     published_none: No hay banners publicados.
     todo_none: No hay banners en la lista de pendientes.
     done_none: No hay banners en la lista de completados.
-    done_at: El día en que lo hiciste
     done_on: 'Completado el %date%'
-    date_help: Añade el día en que hiciste un banner y aparecerá en tu línea de tiempo.
-    date_saved: El día está guardado; el banner está en tu línea de tiempo.
-    date_removed: El día se ha quitado.
-    date_invalid: Eso no es una fecha.
+    date_help: Los banners con un día están en tu línea de tiempo. El día se indica en la app.
     map: Dónde empiezan tus banners
     map_partial: 'Los banners sincronizados antes del mapa aún no tienen punto de inicio: sincroniza de nuevo en la app.'
     none: 'Aún no sincronizado: en la app, abre Banners en tus estadísticas, inicia sesión en Bannergress y sincroniza.'
@@ -331,9 +300,7 @@ events:
         global: Evento global
 
 history:
-    attend: Marcar como asistido
-    attend_hint: 'Marca los eventos a los que asististe: se añaden a tu cronología.'
-    attend_sign_in: Inicia sesión para marcar los eventos a los que asististe.
+    attend_hint: Los eventos a los que asististe se marcan en la app.
     attended: Asistí
     title: Historia
     intro: 'Anomalías XM, Mission Days, operaciones y años de Ingress, con sus medallas y países. Los documentos están en inglés.'

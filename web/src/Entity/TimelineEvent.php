@@ -67,7 +67,7 @@ class TimelineEvent
     #[Groups([self::READ])]
     public ?int $id = null;
 
-    /** Set on creation: by the form's controller, or TimelineEventProcessor for the API. */
+    /** Set on creation: by TimelineEventProcessor. */
     #[ManyToOne, JoinColumn(nullable: false, onDelete: 'CASCADE'), Ignore]
     public ?User $owner = null;
 

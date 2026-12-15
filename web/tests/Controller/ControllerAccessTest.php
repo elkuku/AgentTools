@@ -40,9 +40,6 @@ class ControllerAccessTest extends ControllerBaseTest
                 'params' => ['{slug}' => 'anomalies'],
                 'statusCodes' => ['GET' => 200],
             ],
-            'app_history_attend' => [
-                'params' => ['{slug}' => 'anomalies'],
-            ],
             'app_links' => [
                 'statusCodes' => ['GET' => 200],
             ],
@@ -54,20 +51,6 @@ class ControllerAccessTest extends ControllerBaseTest
             ],
             'app_agent_timeline' => [
                 'params' => ['{agentName}' => 'TestAgent'],
-            ],
-            // No event in the test database: the event is looked up before the login
-            'app_timeline_event_edit' => [
-                'statusCodes' => ['GET' => 404, 'POST' => 404],
-            ],
-            'app_timeline_event_delete' => [
-                'statusCodes' => ['POST' => 404],
-            ],
-            'app_banners_done_at' => [
-                'statusCodes' => ['POST' => 404],
-            ],
-            // An import's id is 32 hex digits
-            'app_agent_stat_import_next' => [
-                'params' => ['{import}' => '0123456789abcdef0123456789abcdef'],
             ],
             'app_locale' => [
                 'params' => ['{locale}' => 'de'],

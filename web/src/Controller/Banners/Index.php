@@ -15,7 +15,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
  * What the app synced from Bannergress for the user: the counts, the newest to-do banners and
- * the done list, where the user sets the day each banner was done (DoneAt).
+ * the done list with the day each banner was done (set in the app).
  */
 #[Route('/banners', name: 'app_banners', methods: ['GET'])]
 #[IsGranted(UserRole::USER->value)]

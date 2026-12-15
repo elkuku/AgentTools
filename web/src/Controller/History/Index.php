@@ -23,7 +23,6 @@ final class Index extends BaseController
             'slug' => $slug,
             'slugs' => HistoryLoader::SLUGS,
             'attended' => $this->isGranted('ROLE_USER') ? \array_flip($events->findHistoryKeys($this->getUser())) : null,
-            'today' => new \DateTimeImmutable()->format('Y-m-d'),
         ]);
     }
 }
