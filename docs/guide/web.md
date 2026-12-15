@@ -1,18 +1,17 @@
 # The website
 
 [agent-tools.elkuku.dev](https://agent-tools.elkuku.dev) shows the same account as the app: your
-stats with medals, your timeline, your banners and the other agents. Uploads come from the app;
-the website can also import stats you saved elsewhere.
+stats with medals, your timeline, your banners and the other agents. The website shows
+everything but changes nothing: you upload, import and edit in the [app](/guide/app).
 
 ## Sign in
 
 ![The sign-in page](/screenshots/web/login.webp){.shot-web}
 
-Click **Sign in with Google** and pick the same Google account as in the app. The first time, the
-website takes you to your profile to choose what other users see.
+Click **Sign in with Google** and pick the same Google account as in the app.
 
 The navigation bar has **Agents**, **Events**, **History**, **Links** (also signed out) and **Admin** for admins. On the right: your profile
-picture with the user menu (**My stats**, **My timeline**, **My banners**, profile, **Import stats**, sign out), the language (English, German,
+picture with the user menu (**My stats**, **My timeline**, **My banners**, profile, sign out), the language (English, German,
 Spanish) and the light or dark theme.
 
 ## Home
@@ -46,28 +45,7 @@ between two uploads, as the [app's](/guide/app#compare-stats), with the time to 
 several uploads. The range and the view are in the page's address, so you can share or bookmark
 them. Hover over the chart or a medal for its details.
 
-**Add event** opens a form for a new event: its day, an optional end day for a travel, and what
-happened. The pencil and bin buttons change or delete an event; on a banner, the pencil changes the
-day you did it.
-
-![Adding an event](/screenshots/web/timeline-add-event.webp){.shot-web}
-
-## Import stats
-
-![Importing stats](/screenshots/web/import.webp){.shot-web}
-
-User menu → **Import stats** imports stats you saved before AgentTools, e.g. on 4e-website
-(there: account menu → **Migrate**):
-
-- **Stats as CSV** (**Export CSV**): a header row with the column names (`datetime`, `nickname`,
-  `faction`, `ap`, …) and one row per upload. Stats you already have are skipped, and only stats
-  of your agent are imported.
-- **Custom medals as JSON** (**Export custom medals**): merged with yours; a medal you already have
-  keeps the higher tier.
-
-A stats file is imported a part at a time with a progress bar, so even a file with years of uploads
-doesn't time out. The page then reports what it imported, what it skipped and anything it didn't
-recognize.
+You add, change and delete events in the [app](/guide/app#timeline).
 
 ## My banners
 
@@ -75,8 +53,8 @@ recognize.
 
 **My banners** shows the banners the app synced from Bannergress (only the app can sync them): a
 map with a dot where each banner starts and the lists of done, to-do and published banners. The
-buttons below the map show or hide each list. In the done list, set the day you did a banner to put
-it on your timeline.
+buttons below the map show or hide each list. The done list shows the day you did a banner, which you
+set in the [app](/guide/app#banners).
 
 ## Agents
 
@@ -112,7 +90,7 @@ news on [ingress.com](https://ingress.com/news).
 
 ## History {#history}
 
-**History** has the same four tabs as the [app](/guide/app#history): XM Anomalies, Mission Days, Operations and Ingress years. It works without signing in. When signed in, mark a site as attended to add it to your timeline.
+**History** has the same four tabs as the [app](/guide/app#history): XM Anomalies, Mission Days, Operations and Ingress years. It works without signing in. When signed in, a check marks the events you attended; you mark them in the app.
 
 ## Links
 
@@ -128,8 +106,8 @@ request. Every link is checked once a day.
 ![The profile page](/screenshots/web/profile.webp){.shot-web}
 
 The profile (user menu → **Profile**) shows your identifier and agent name and the visibility of
-each part of your profile; see [Privacy](/guide/privacy). Changes here and in the app's settings
-are the same setting.
+each part of your profile; see [Privacy](/guide/privacy). You change it in the app's
+settings.
 
 ## For admins
 

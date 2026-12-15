@@ -1,7 +1,7 @@
 // Takes the website's screenshots for the documentation as prod shows them, in English
 // (public/screenshots/web/), German (web/de/) and Spanish (web/es/): headless Chromium over the
 // DevTools protocol, 1280x860, dark theme, the language picked with the site's language switcher,
-// signed in as the demo agent DemoFrog with the dev sign-in. The dev-only parts (the dev sign-in
+// signed in as the demo agent DemoAgent with the dev sign-in. The dev-only parts (the dev sign-in
 // card, the debug toolbar) are removed, and the agents list shows only the demo agents, never
 // real users of the local database.
 //
@@ -22,14 +22,12 @@ const port = 9334
 // The browser's language for each of the site's: the date and file fields follow it
 const locales = { en: 'en_US', de: 'de_DE', es: 'es_ES' }
 
-// [file, path, what to do on the page before the screenshot]; taken signed in as DemoFrog
+// [file, path, what to do on the page before the screenshot]; taken signed in as DemoAgent
 const shots = [
   ['home', '/'],
   ['my-stats', '/agent-stats'],
-  ['medal-details', '/agent-stats', `document.querySelector('.medal-button[title^="Trekker"]').click()`],
+  ['medal-details', '/agent-stats', `document.querySelector('.medal-button[aria-label^="Trekker"]').click()`],
   ['timeline', '/agent-stats/timeline'],
-  ['timeline-add-event', '/agent-stats/timeline', `document.querySelector('#timeline-add-open').click()`],
-  ['import', '/agent-stats/import'],
   ['banners', '/banners'],
   ['agents', '/agents', `document.querySelectorAll('tbody tr').forEach((tr) => { if (!tr.querySelector('a[href^="/agents/Demo"]')) tr.remove() })`],
   ['agent-profile', '/agents/DemoKey'],
@@ -104,10 +102,10 @@ async function screenshots(language) {
 
     // The dev sign-in card is gone from the page after the screenshot: sign in from a fresh one
     await go('/login')
-    await js(`document.querySelector('#identifier').value = 'demofrog@demo.example.com'; document.querySelector('.login-dev form').submit()`)
+    await js(`document.querySelector('#identifier').value = 'demoagent@demo.example.com'; document.querySelector('.login-dev form').submit()`)
     await sleep(3000)
     if (await js(`location.pathname`) === '/login') {
-      throw new Error('The dev sign-in as DemoFrog failed: is the web app running in dev with the demo agents?')
+      throw new Error('The dev sign-in as DemoAgent failed: is the web app running in dev with the demo agents?')
     }
 
     for (const [file, path, action] of shots) {

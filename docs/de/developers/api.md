@@ -24,6 +24,8 @@ Unbekannte Google-Konten werden bei ihrer ersten Anfrage als Benutzer registrier
 | `GET` | `/api/agent-stats` | Die eigenen Statistiken des Benutzers, alle, die neuesten zuerst. |
 | `GET` | `/api/agent-stats/{id}` | Eine der Statistiken des Benutzers. |
 | `POST` | `/api/agent-stats` | Statistiken speichern (`201`; `409` für dasselbe Datum mit derselben Uhrzeit; `422` für Statistiken eines anderen Agenten). |
+| `POST` | `/api/stats-imports` | Die nächsten 100 Zeilen einer CSV-Datei mit Statistiken importieren: `csv` (die ganze Datei), `offset` (das `done` der letzten Antwort) und `imported` (bisher). Antwortet mit `rows`, `done`, `finished`, `imported`, `skipped` und `errors`. |
+| `POST` | `/api/custom-medals-imports` | Eine JSON-Datei mit Sondermedaillen (`json`, die ganze Datei) mit denen des Benutzers zusammenführen. Antwortet mit `added`, `upgraded`, `kept` und `errors`. |
 | `GET`, `POST` | `/api/timeline-events` | Die eigenen Zeitleisten-Ereignisse des Benutzers; eines hinzufügen. |
 | `PATCH`, `DELETE` | `/api/timeline-events/{id}` | Ein eigenes Ereignis ändern oder löschen (`422` für sich überschneidende Reisen). |
 | `GET` | `/api/history/{slug}` | Ein [Historien-Dokument](./#the-history), `anomalies`, `mission-days`, `operations` oder `ingress-years`: `title` und `blocks`. Ohne Token; eine Stunde gecacht. |

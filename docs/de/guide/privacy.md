@@ -3,8 +3,8 @@
 ## Was andere Benutzer sehen {#what-other-users-see}
 
 Dein Profil ist **privat, bis du wählst**, was andere angemeldete Benutzer sehen. Wähle es in der
-App (Kontomenü → **Einstellungen → Für andere Benutzer sichtbar**) oder auf der Website
-(**Profil**); beide ändern dieselbe Einstellung.
+App (Kontomenü → **Einstellungen → Für andere Benutzer sichtbar**). Die Seite **Profil** der Website
+zeigt deine Auswahl.
 
 | Teil | Was andere sehen |
 |---|---|

@@ -3,8 +3,8 @@
 ## What other users see
 
 Your profile is **private until you choose** what other signed-in users see. Choose in the app
-(account menu → **Settings → Visible to other users**) or on the website (**Profile**); both
-change the same setting.
+(account menu → **Settings → Visible to other users**). The website's **Profile** page shows your
+choice.
 
 | Part | What others see |
 |---|---|

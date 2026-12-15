@@ -1,19 +1,18 @@
 # Die Website
 
 [agent-tools.elkuku.dev](https://agent-tools.elkuku.dev) zeigt dasselbe Konto wie die App: deine
-Statistiken mit Medaillen, deine Zeitleiste, deine Banner und die anderen Agenten. Die Uploads
-kommen aus der App; die Website kann außerdem Statistiken importieren, die du anderswo gespeichert
-hast.
+Statistiken mit Medaillen, deine Zeitleiste, deine Banner und die anderen Agenten. Die Website
+zeigt alles, ändert aber nichts: Hochladen, importieren und bearbeiten kannst du in der
+[App](/de/guide/app).
 
 ## Anmelden {#sign-in}
 
 ![Die Anmeldeseite](/screenshots/web/de/login.webp){.shot-web}
 
-Klicke auf **Über Google anmelden** und wähle dasselbe Google-Konto wie in der App. Beim ersten Mal
-bringt dich die Website zu deinem Profil, damit du wählst, was andere Benutzer sehen.
+Klicke auf **Über Google anmelden** und wähle dasselbe Google-Konto wie in der App.
 
 Die Navigationsleiste enthält **Agenten**, **Events**, **Geschichte**, **Links** (auch abgemeldet) und **Admin** für Admins. Rechts: dein
-Profilbild mit dem Benutzermenü (**Meine Statistiken**, **Meine Zeitleiste**, **Meine Banner**, Profil, **Statistiken importieren**, Abmelden), die Sprache
+Profilbild mit dem Benutzermenü (**Meine Statistiken**, **Meine Zeitleiste**, **Meine Banner**, Profil, Abmelden), die Sprache
 (Englisch, Deutsch, Spanisch) und das helle oder dunkle Design.
 
 ## Startseite {#home}
@@ -50,28 +49,7 @@ hast, wie in der [App](/de/guide/app#compare-stats), mit der Uhrzeit zur Wahl an
 mehreren Uploads. Bereich und Ansicht stehen in der Adresse der Seite, du kannst sie also teilen
 oder als Lesezeichen speichern. Fahre über das Diagramm oder eine Medaille für ihre Details.
 
-**Ereignis hinzufügen** öffnet ein Formular für ein neues Ereignis: seinen Tag, einen optionalen
-Endtag für eine Reise und was passiert ist. Die Stift- und Papierkorb-Schaltflächen ändern oder
-löschen ein Ereignis; bei einem Banner ändert der Stift den Tag, an dem du es gemacht hast.
-
-![Ein Ereignis hinzufügen](/screenshots/web/de/timeline-add-event.webp){.shot-web}
-
-## Statistiken importieren {#import-stats}
-
-![Statistiken importieren](/screenshots/web/de/import.webp){.shot-web}
-
-Benutzermenü → **Statistiken importieren** importiert Statistiken, die du vor AgentTools
-gespeichert hast, z. B. auf der 4e-website (dort: Kontomenü → **Migrate**):
-
-- **Statistiken als CSV** (**Export CSV**): eine Kopfzeile mit den Spaltennamen (`datetime`,
-  `nickname`, `faction`, `ap`, …) und eine Zeile pro Upload. Statistiken, die du schon hast, werden
-  übersprungen, und nur Statistiken deines Agenten werden importiert.
-- **Sondermedaillen als JSON** (**Export custom medals**): mit deinen zusammengeführt; eine
-  Medaille, die du schon hast, behält die höhere Stufe.
-
-Eine Statistikdatei wird Stück für Stück mit einem Fortschrittsbalken importiert, damit auch eine
-Datei mit Uploads aus Jahren nicht in eine Zeitüberschreitung läuft. Danach meldet die Seite, was sie
-importiert und übersprungen hat und was sie nicht erkannt hat.
+Ereignisse fügst du in der [App](/de/guide/app#timeline) hinzu, dort änderst und löschst du sie auch.
 
 ## Meine Banner {#my-banners}
 
@@ -80,8 +58,8 @@ importiert und übersprungen hat und was sie nicht erkannt hat.
 **Meine Banner** zeigt die Banner, die die App von Bannergress synchronisiert hat (nur die App kann
 sie synchronisieren): eine Karte mit einem Punkt, wo jedes Banner beginnt, und die Listen der
 erledigten, zu erledigenden und veröffentlichten Banner. Die Schaltflächen unter der Karte blenden
-jede Liste ein oder aus. Trage in der Erledigt-Liste den Tag ein, an dem du ein Banner gemacht
-hast, um es auf deine Zeitleiste zu setzen.
+jede Liste ein oder aus. Die Erledigt-Liste zeigt den Tag, an dem du ein Banner gemacht
+hast; du trägst ihn in der [App](/de/guide/app#banners) ein.
 
 ## Agenten {#agents}
 
@@ -120,7 +98,7 @@ Neuigkeiten auf [ingress.com](https://ingress.com/news) gesammelt.
 
 ## Geschichte {#history}
 
-**Geschichte** hat dieselben vier Tabs wie die [App](/de/guide/app#history): XM-Anomalien, Mission Days, Operationen und Ingress-Jahre. Das funktioniert ohne Anmeldung. Wenn du angemeldet bist, markiere einen Ort als besucht, um ihn deiner Zeitleiste hinzuzufügen.
+**Geschichte** hat dieselben vier Tabs wie die [App](/de/guide/app#history): XM-Anomalien, Mission Days, Operationen und Ingress-Jahre. Das funktioniert ohne Anmeldung. Wenn du angemeldet bist, zeigt ein Haken die Events, an denen du teilgenommen hast; du markierst sie in der App.
 
 ## Links {#links}
 
@@ -137,8 +115,8 @@ Repository: **Link vorschlagen** öffnet sie auf GitHub, wo jeder mit einem Pull
 ![Die Profilseite](/screenshots/web/de/profile.webp){.shot-web}
 
 Das Profil (Benutzermenü → **Profil**) zeigt deine Kennung und deinen Agentennamen und die
-Sichtbarkeit jedes Teils deines Profils; siehe [Datenschutz](/de/guide/privacy). Änderungen hier
-und in den Einstellungen der App betreffen dieselbe Einstellung.
+Sichtbarkeit jedes Teils deines Profils; siehe [Datenschutz](/de/guide/privacy). Du änderst sie
+in den Einstellungen der App.
 
 ## Für Admins {#for-admins}
 

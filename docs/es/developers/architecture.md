@@ -43,7 +43,7 @@ Symfony 8 con API Platform, Doctrine ORM sobre PostgreSQL, Twig con Bootstrap y 
 | Entidades | `src/Entity/` | `User` (nombre de agente, partes visibles, medallas especiales, sincronización con Bannergress), `AgentStat` (las columnas de 4e-website), `TimelineEvent`, `DoneBanner`. |
 | Seguridad | `src/Security/` | `GoogleIdentityAuthenticator` (botón web, con la cookie CSRF de Google), `GoogleApiTokenAuthenticator` (token bearer de la API), ambos a través de `GoogleUserResolver`; voters para los registros propios. |
 | API | `src/ApiResource/`, `src/State/` | Los recursos bajo `/api`, consulta [API](./api). |
-| Páginas | `src/Controller/` | Una clase por acción: estadísticas de agente, línea de tiempo, importación, banners, agentes, perfil, administración. |
+| Páginas | `src/Controller/` | Una clase por acción: estadísticas de agente, línea de tiempo, banners, agentes, perfil, administración. |
 | Medallas | `src/Medal/MedalChecker.php` | Los niveles de medallas de la app, portados, y su lista de medallas especiales; usa las imágenes de la app a través de `asset_mapper.yaml`. |
 | Línea de tiempo | `src/Timeline/` | `TimelineBuilder` y `TimelineChart` (geometría SVG en el servidor). |
 | Importación | `src/Import/` | Estadísticas en CSV y medallas especiales en JSON de 4e-website. |

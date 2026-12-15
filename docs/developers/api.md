@@ -24,6 +24,8 @@ Unknown Google accounts are registered as users on their first request. Errors a
 | `GET` | `/api/agent-stats` | The user's own stats, all of them, newest first. |
 | `GET` | `/api/agent-stats/{id}` | One of the user's stats. |
 | `POST` | `/api/agent-stats` | Save stats (`201`; `409` for the same date and time; `422` for another agent's stats). |
+| `POST` | `/api/stats-imports` | Import the next 100 rows of a stats CSV file: `csv` (the whole file), `offset` (the `done` of the last answer) and `imported` (so far). Answers `rows`, `done`, `finished`, `imported`, `skipped` and `errors`. |
+| `POST` | `/api/custom-medals-imports` | Merge a JSON file of custom medals (`json`, the whole file) with the user's. Answers `added`, `upgraded`, `kept` and `errors`. |
 | `GET`, `POST` | `/api/timeline-events` | The user's own timeline events; add one. |
 | `PATCH`, `DELETE` | `/api/timeline-events/{id}` | Change or delete an own event (`422` for overlapping travels). |
 | `GET` | `/api/done-banners` | The user's done banners. |

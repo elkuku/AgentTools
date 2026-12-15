@@ -28,7 +28,7 @@ Release-App installiert wird: siehe [Downloads](/de/downloads).
    Statistiken dieses Agenten in deinem Konto gespeichert werden, und ein Agentenname, den schon
    ein anderes Konto hat, wird abgelehnt.
 4. Wähle, was andere Benutzer von deinem Profil sehen. Bis du wählst, ist alles privat: Die App
-   fragt dich nach der Anmeldung, und die Website bringt dich zu deinem Profil. Siehe
+   fragt dich nach der Anmeldung. Siehe
    [Datenschutz](/de/guide/privacy).
 
 Die Startseite und die Einstellungen haben eine Sprachauswahl: Englisch, Deutsch und Spanisch.
@@ -43,6 +43,6 @@ Medaillen-, Statistik- und Fraktionsnamen bleiben wie in Ingress auf Englisch.
 Dann lies weiter:
 
 - [Die Android-App](/de/guide/app): alles, was die App kann, Bildschirm für Bildschirm.
-- [Die Website](/de/guide/web): dasselbe im Web, dazu der Import älterer Statistiken.
+- [Die Website](/de/guide/web): dasselbe im Web, zum Ansehen.
 
 <div style="clear: both"></div>

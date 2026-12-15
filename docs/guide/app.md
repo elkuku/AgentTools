@@ -18,7 +18,7 @@ After signing in, the home screen sums up your account:
 - **Share from Ingress**: a reminder of how to upload.
 
 At the top, your profile picture opens the account menu (your email and role, **My stats**, **My timeline**,
-**My banners**, **Settings**, **Sign out**), and ☰ opens the feature menu with **Agents** and
+**My banners**, **Import stats**, **Settings**, **Sign out**), and ☰ opens the feature menu with **Agents** and
 **Links** (signed out, ☰ has **Links** next to **Sign in**). Pull
 down on a screen to reload it.
 
@@ -80,6 +80,21 @@ screenshots of your medal grid:
 4. Save. The medals are added to the ones you already have, keeping the higher tier.
 
 The screenshots are read on your phone; only the medals you save are uploaded. It works with Ingress's section headers on or off, on phones and tablets. Share the original screenshots: messaging apps compress them, and medals can get lost.
+
+## Import older stats {#import-stats}
+
+Account menu → **Import stats** imports what you saved before AgentTools, e.g. on 4e-website (there:
+account menu → **Migrate**). Choose a file on your phone:
+
+- **Stats as CSV** (**Export CSV**): a header row with the column names (`datetime`, `nickname`,
+  `faction`, `ap`, …) and one row per upload. Stats you already have are skipped, and only stats
+  of your agent are imported.
+- **Custom medals as JSON** (**Export custom medals**): merged with yours; a medal you already have
+  keeps the higher tier.
+
+A stats file is imported a part at a time, so even a file with years of uploads doesn't time out.
+The app then shows what it imported, what it skipped and what it could not import. A file can be up
+to 5 MB.
 
 ## Timeline
 

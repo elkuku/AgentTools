@@ -1,18 +1,17 @@
 # El sitio web
 
 [agent-tools.elkuku.dev](https://agent-tools.elkuku.dev) muestra la misma cuenta que la app: tus
-estadísticas con medallas, tu línea de tiempo, tus banners y los demás agentes. Las subidas vienen
-de la app; el sitio web también puede importar estadísticas que guardaste en otro lugar.
+estadísticas con medallas, tu línea de tiempo, tus banners y los demás agentes. El sitio web lo
+muestra todo pero no cambia nada: subes, importas y editas en la [app](/es/guide/app).
 
 ## Iniciar sesión {#sign-in}
 
 ![La página de inicio de sesión](/screenshots/web/es/login.webp){.shot-web}
 
-Haz clic en **Iniciar sesión con Google** y elige la misma cuenta de Google que en la app. La
-primera vez, el sitio web te lleva a tu perfil para que elijas lo que ven otros usuarios.
+Haz clic en **Iniciar sesión con Google** y elige la misma cuenta de Google que en la app.
 
 La barra de navegación tiene **Agentes**, **Eventos**, **Historia**, **Enlaces** (también sin sesión) y **Admin** para los administradores. A la derecha: tu foto
-de perfil con el menú de usuario (**Mis estadísticas**, **Mi línea de tiempo**, **Mis banners**, perfil, **Importar estadísticas**, cerrar sesión), el idioma
+de perfil con el menú de usuario (**Mis estadísticas**, **Mi línea de tiempo**, **Mis banners**, perfil, cerrar sesión), el idioma
 (inglés, alemán, español) y el tema claro u oscuro.
 
 ## Inicio {#home}
@@ -49,28 +48,7 @@ estadísticas**, a su lado, muestra en lugar de la lista lo que ganaste entre do
 vista están en la dirección de la página, así que puedes compartirlos o guardarlos como marcador.
 Pasa el ratón sobre el gráfico o una medalla para ver sus detalles.
 
-**Añadir evento** abre un formulario para un evento nuevo: su día, un día de fin opcional para un
-viaje y qué pasó. Los botones del lápiz y de la papelera cambian o eliminan un evento; en un
-banner, el lápiz cambia el día en que lo hiciste.
-
-![Añadir un evento](/screenshots/web/es/timeline-add-event.webp){.shot-web}
-
-## Importar estadísticas {#import-stats}
-
-![Importar estadísticas](/screenshots/web/es/import.webp){.shot-web}
-
-Menú de usuario → **Importar estadísticas** importa estadísticas que guardaste antes de AgentTools,
-p. ej. en 4e-website (allí: menú de la cuenta → **Migrate**):
-
-- **Estadísticas en CSV** (**Export CSV**): una fila de encabezado con los nombres de columna
-  (`datetime`, `nickname`, `faction`, `ap`, …) y una fila por subida. Se omiten las estadísticas que
-  ya tienes y solo se importan las de tu agente.
-- **Medallas especiales en JSON** (**Export custom medals**): se combinan con las tuyas; una medalla
-  que ya tienes conserva el nivel más alto.
-
-Un archivo de estadísticas se importa por partes con una barra de progreso, para que ni un archivo
-con años de subidas agote el tiempo de espera. Luego la página informa de lo que importó, lo que
-omitió y lo que no reconoció.
+Los eventos se añaden, cambian y eliminan en la [app](/es/guide/app#timeline).
 
 ## Mis banners {#my-banners}
 
@@ -78,8 +56,8 @@ omitió y lo que no reconoció.
 
 **Mis banners** muestra los banners que la app sincronizó desde Bannergress (solo la app puede
 sincronizarlos): un mapa con un punto donde empieza cada banner y las listas de banners completados,
-pendientes y publicados. Los botones debajo del mapa muestran u ocultan cada lista. En la lista de
-completados, indica el día en que hiciste un banner para ponerlo en tu línea de tiempo.
+pendientes y publicados. Los botones debajo del mapa muestran u ocultan cada lista. La lista de
+completados muestra el día en que hiciste un banner, que indicas en la [app](/es/guide/app#banners).
 
 ## Agentes {#agents}
 
@@ -116,7 +94,7 @@ recopilados cada día de las noticias de [ingress.com](https://ingress.com/news)
 
 ## Historia {#history}
 
-**Historia** tiene las mismas cuatro pestañas que la [app](/es/guide/app#history): Anomalías XM, Mission Days, Operaciones y Años de Ingress. Funciona sin iniciar sesión. Con sesión iniciada, marca un lugar como asistido para añadirlo a tu línea de tiempo.
+**Historia** tiene las mismas cuatro pestañas que la [app](/es/guide/app#history): Anomalías XM, Mission Days, Operaciones y Años de Ingress. Funciona sin iniciar sesión. Con sesión iniciada, una marca muestra los eventos a los que asististe; los marcas en la app.
 
 ## Enlaces {#links}
 
@@ -133,8 +111,8 @@ con un pull request. Cada enlace se comprueba una vez al día.
 ![La página de perfil](/screenshots/web/es/profile.webp){.shot-web}
 
 El perfil (menú de usuario → **Perfil**) muestra tu identificador y tu nombre de agente y la
-visibilidad de cada parte de tu perfil; consulta [Privacidad](/es/guide/privacy). Los cambios aquí
-y en los ajustes de la app son el mismo ajuste.
+visibilidad de cada parte de tu perfil; consulta [Privacidad](/es/guide/privacy). La cambias en
+los ajustes de la app.
 
 ## Para administradores {#for-admins}
 

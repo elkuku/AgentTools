@@ -3,8 +3,8 @@
 ## Lo que ven otros usuarios {#what-other-users-see}
 
 Tu perfil es **privado hasta que elijas** lo que ven otros usuarios con sesión iniciada. Elígelo en
-la app (menú de la cuenta → **Ajustes → Visible para otros usuarios**) o en el sitio web
-(**Perfil**); ambos cambian el mismo ajuste.
+la app (menú de la cuenta → **Ajustes → Visible para otros usuarios**). La página **Perfil** del sitio
+web muestra tu elección.
 
 | Parte | Lo que ven otros |
 |---|---|

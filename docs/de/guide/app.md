@@ -20,7 +20,7 @@ Nach der Anmeldung fasst der Startbildschirm dein Konto zusammen:
 - **Aus Ingress teilen**: eine Erinnerung, wie du hochlädst.
 
 Oben öffnet dein Profilbild das Kontomenü (deine E-Mail und Rolle, **Meine Statistiken**, **Meine Zeitleiste**,
-**Meine Banner**, **Einstellungen**, **Abmelden**), und ☰ öffnet das Funktionsmenü mit
+**Meine Banner**, **Statistiken importieren**, **Einstellungen**, **Abmelden**), und ☰ öffnet das Funktionsmenü mit
 **Agenten** und **Links** (abgemeldet hat ☰ **Links** neben **Anmelden**). Zieh einen Bildschirm nach unten, um ihn neu zu laden.
 
 <div style="clear: both"></div>
@@ -84,6 +84,21 @@ liest die App sie aus Screenshots deines Medaillenrasters:
 
 Die Screenshots werden auf deinem Handy gelesen; nur die Medaillen, die du speicherst, werden
 hochgeladen. Das funktioniert mit und ohne die Abschnittsüberschriften von Ingress, auf Handys und Tablets. Teile die Original-Screenshots: Messenger komprimieren sie, dabei können Medaillen verloren gehen.
+
+## Ältere Statistiken importieren {#import-stats}
+
+Kontomenü → **Statistiken importieren** importiert, was du vor AgentTools gespeichert hast, z. B. auf
+der 4e-website (dort: Kontomenü → **Migrate**). Wähle eine Datei auf deinem Handy:
+
+- **Statistiken als CSV** (**Export CSV**): eine Kopfzeile mit den Spaltennamen (`datetime`,
+  `nickname`, `faction`, `ap`, …) und eine Zeile pro Upload. Statistiken, die du schon hast, werden
+  übersprungen, und nur Statistiken deines Agenten werden importiert.
+- **Sondermedaillen als JSON** (**Export custom medals**): mit deinen zusammengeführt; eine
+  Medaille, die du schon hast, behält die höhere Stufe.
+
+Eine Statistikdatei wird Stück für Stück importiert, damit auch eine Datei mit Uploads aus Jahren
+nicht in eine Zeitüberschreitung läuft. Danach zeigt die App, was sie importiert und übersprungen hat
+und was sie nicht importieren konnte. Eine Datei darf bis zu 5 MB groß sein.
 
 ## Zeitleiste {#timeline}
 

@@ -14,7 +14,7 @@ See also: [Mission Days](./mission-days).
 | 2013–2017 | [Ingress Wiki](https://ingress.wiki.gg/wiki/Anomaly) for sites, [Fevgames](https://fevgames.net/ingress/ingress-guide/concepts/anomaly/) for dates and scores | Community records |
 | 2013–2022 | [MD Atlas](https://md-atlas.reiinoki.dpdns.org/), a community map of Mission Days and XM Anomalies | Gives no sources. Used for the sites of 13MAGNUS, Darsana and the first day of Via Lux, the dates of Persepolis and of the second day and final of Aegis Nova, the Impact Zones of Superposition, four more sites and 68 roles of 2016–2019 |
 
-The flags show the country. The Role shows a primary or satellite site. A dash means the source does not say. When signed in, you can mark a site you attended, and it is added to your timeline.
+The flags show the country. The Role shows a primary or satellite site. A dash means the source does not say. In the app, you can mark a site you attended when signed in, and it is added to your timeline.
 
 A medal you saved in your custom medals is added to your timeline: on the last Anomaly of its series, or on the last day of the season for a tiered season medal.
 

@@ -24,6 +24,8 @@ son `application/problem+json` con un `detail`, incluido el `401` de un token au
 | `GET` | `/api/agent-stats` | Las estadísticas propias del usuario, todas, las más recientes primero. |
 | `GET` | `/api/agent-stats/{id}` | Una de las estadísticas del usuario. |
 | `POST` | `/api/agent-stats` | Guardar estadísticas (`201`; `409` para la misma fecha y hora; `422` para estadísticas de otro agente). |
+| `POST` | `/api/stats-imports` | Importar las siguientes 100 filas de un archivo CSV de estadísticas: `csv` (el archivo entero), `offset` (el `done` de la última respuesta) e `imported` (hasta ahora). Responde `rows`, `done`, `finished`, `imported`, `skipped` y `errors`. |
+| `POST` | `/api/custom-medals-imports` | Combinar un archivo JSON de medallas especiales (`json`, el archivo entero) con las del usuario. Responde `added`, `upgraded`, `kept` y `errors`. |
 | `GET`, `POST` | `/api/timeline-events` | Los eventos propios de la línea de tiempo del usuario; añadir uno. |
 | `PATCH`, `DELETE` | `/api/timeline-events/{id}` | Cambiar o eliminar un evento propio (`422` para viajes que se superponen). |
 | `GET` | `/api/history/{slug}` | Un [documento de historia](./#the-history), `anomalies`, `mission-days`, `operations` o `ingress-years`: `title` y `blocks`. Sin token; en caché una hora. |

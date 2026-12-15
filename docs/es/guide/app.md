@@ -18,7 +18,7 @@ Después de iniciar sesión, la pantalla de inicio resume tu cuenta:
 - **Compartir desde Ingress**: un recordatorio de cómo subir.
 
 Arriba, tu foto de perfil abre el menú de la cuenta (tu correo y rol, **Mis estadísticas**, **Mi línea de tiempo**,
-**Mis banners**, **Ajustes**, **Cerrar sesión**), y ☰ abre el menú de funciones con **Agentes** y
+**Mis banners**, **Importar estadísticas**, **Ajustes**, **Cerrar sesión**), y ☰ abre el menú de funciones con **Agentes** y
 **Enlaces** (sin sesión, ☰ tiene **Enlaces** junto a **Iniciar sesión**).
 Desliza hacia abajo en una pantalla para recargarla.
 
@@ -81,6 +81,21 @@ así que la app las lee de capturas de pantalla de tu cuadrícula de medallas:
 4. Guarda. Las medallas se añaden a las que ya tienes, conservando el nivel más alto.
 
 Las capturas se leen en tu teléfono; solo se suben las medallas que guardas. Funciona con los encabezados de sección de Ingress activados o no, en teléfonos y tabletas. Comparte las capturas originales: las apps de mensajería las comprimen y se pueden perder medallas.
+
+## Importar estadísticas antiguas {#import-stats}
+
+Menú de la cuenta → **Importar estadísticas** importa lo que guardaste antes de AgentTools, p. ej. en
+4e-website (allí: menú de la cuenta → **Migrate**). Elige un archivo en tu teléfono:
+
+- **Estadísticas en CSV** (**Export CSV**): una fila de encabezado con los nombres de columna
+  (`datetime`, `nickname`, `faction`, `ap`, …) y una fila por subida. Se omiten las estadísticas que
+  ya tienes y solo se importan las de tu agente.
+- **Medallas especiales en JSON** (**Export custom medals**): se combinan con las tuyas; una medalla
+  que ya tienes conserva el nivel más alto.
+
+Un archivo de estadísticas se importa por partes, para que ni un archivo con años de subidas agote el
+tiempo de espera. Luego la app muestra lo que importó, lo que omitió y lo que no pudo importar. Un
+archivo puede tener hasta 5 MB.
 
 ## Línea de tiempo {#timeline}
 

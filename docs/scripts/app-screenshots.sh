@@ -2,14 +2,14 @@
 #
 # Takes the app's screenshots for the documentation on a phone or an emulator, in English
 # (public/screenshots/app/), German (app/de/) and Spanish (app/es/): signed in as the demo agent
-# DemoFrog, cropped below the status bar and at half size, as WebP.
+# DemoAgent, in the dark theme, cropped below the status bar and at half size, as WebP.
 #
 # Needs, before it runs:
 #   - the demo agents in the local database (symfony console app:demo-agents);
 #   - the web app on loopback with fake tokens, e.g. in web/:
 #       APP_FAKE_GOOGLE_TOKENS=1 php -d variables_order=EGPCS -S 127.0.0.1:8001 -t public
 #     (DATABASE_URL from `symfony var:export DATABASE_URL`), and `adb reverse tcp:8001 tcp:8001`;
-#   - the debug app built with debug.fakeSignInEmail=demofrog@demo.example.com in
+#   - the debug app built with debug.fakeSignInEmail=demoagent@demo.example.com in
 #     app/local.properties and its default server (not the live one) in its settings;
 #   - adb (ADB, else on the PATH or in ~/Android/Sdk), python3 with Pillow, the Symfony CLI.
 #
@@ -22,7 +22,7 @@
 #
 # Real users stay out of the agents list: the script makes them private while it runs and
 # restores their settings when it ends. It also restores the app's language and the device's
-# stay-awake setting. The upload result is DemoFrog's newest upload, removed and shared again.
+# dark theme and stay-awake settings. The upload result is DemoAgent's newest upload, removed and shared again.
 #
 #   npm run screenshots:app [-- en de es]
 #
@@ -111,6 +111,8 @@ STATUS_BAR=${STATUS_BAR:-$("$ADB" shell dumpsys window | grep -oE 'type=statusBa
 [ -n "$STATUS_BAR" ] || { echo "The status bar's height is unknown: set STATUS_BAR" >&2; exit 1; }
 # The app's own language, restored at the end
 APP_LOCALES=$("$ADB" shell cmd locale get-app-locales $APP | grep -oE '\[.*\]' | tr -d '[] ')
+# The device's dark theme setting (yes, no, auto), restored at the end
+NIGHT=$("$ADB" shell cmd uimode night | grep -oE '(yes|no|auto)' | tail -1)
 curl -sf -o /dev/null http://127.0.0.1:8001/api/docs || { echo "No web app on 127.0.0.1:8001 (see the top of this script)" >&2; exit 1; }
 "$ADB" reverse --list | grep -q 'tcp:8001' || "$ADB" reverse tcp:8001 tcp:8001 >/dev/null
 if "$ADB" shell run-as $APP cat shared_prefs/settings.xml 2>/dev/null | grep -q server_url; then
@@ -118,10 +120,10 @@ if "$ADB" shell run-as $APP cat shared_prefs/settings.xml 2>/dev/null | grep -q 
     exit 1
 fi
 
-# --- DemoFrog's newest upload as Ingress share text ---
+# --- DemoAgent's newest upload as Ingress share text ---
 
-sql "select row_to_json(s)::text from agent_stat s join system_user u on u.id = s.owner_id
-     where u.agent_name = 'DemoFrog' order by s.datetime desc limit 1" | grep -o '{.*}' > "$TMP/upload.json"
+sql "select row_to_json(s)::text from agent_stat s join \"system_user\" u on u.id = s.owner_id
+     where u.agent_name = 'DemoAgent' order by s.datetime desc limit 1" | grep -o '{.*}' > "$TMP/upload.json"
 python3 - "$TMP/upload.json" "$DOCS/../app/app/src/main/java/com/elkuku/agenttools/data/IngressStats.kt" > "$TMP/upload.tsv" <<'EOF'
 import json, re, sys
 row = json.load(open(sys.argv[1]))
@@ -143,15 +145,16 @@ UPLOAD_DATETIME=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])
 
 # --- Real users private while the script runs, everything restored when it ends ---
 
-sql "select id || ' ' || visible_parts::text from system_user
+sql "select id || ' ' || visible_parts::text from \"system_user\"
      where agent_name not like 'Demo%' and visible_parts::text <> '[]'" \
     | grep -oE '^ *[0-9]+ \[.*\]' | sed 's/^ *//' > "$TMP/visible_parts" || true
 
 restore() {
     while read -r id parts; do
-        sql "update system_user set visible_parts = '$parts' where id = $id" >/dev/null
+        sql "update \"system_user\" set visible_parts = '$parts' where id = $id" >/dev/null
     done < "$TMP/visible_parts"
     "$ADB" shell cmd locale set-app-locales $APP --locales "$APP_LOCALES" || true
+    "$ADB" shell cmd uimode night "${NIGHT:-auto}" >/dev/null || true
     "$ADB" shell svc power stayon false || true
     "$ADB" shell rm -f /data/local/tmp/agenttools-upload.tsv /sdcard/ui.xml || true
     rm -rf "$TMP"
@@ -159,9 +162,10 @@ restore() {
 trap restore EXIT
 
 while read -r id _; do
-    sql "update system_user set visible_parts = '[]' where id = $id" >/dev/null
+    sql "update \"system_user\" set visible_parts = '[]' where id = $id" >/dev/null
 done < "$TMP/visible_parts"
 "$ADB" shell svc power stayon usb
+"$ADB" shell cmd uimode night yes >/dev/null
 
 # --- The screenshots ---
 
@@ -180,12 +184,12 @@ for LANG_TAG in "${LANGUAGES[@]}"; do
     restart
     shot landing
     tap "$SIGN_IN"; sleep 6
-    texts | grep -q "$WELCOME" || { echo "The fake sign-in as DemoFrog failed" >&2; exit 1; }
+    texts | grep -q "$WELCOME" || { echo "The fake sign-in as DemoAgent failed" >&2; exit 1; }
     shot home
 
     # The upload result: the newest upload removed and shared again from "Ingress"
     sql "delete from agent_stat where datetime = '$UPLOAD_DATETIME'
-         and owner_id = (select id from system_user where agent_name = 'DemoFrog')" >/dev/null
+         and owner_id = (select id from \"system_user\" where agent_name = 'DemoAgent')" >/dev/null
     "$ADB" shell 'am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "$(cat /data/local/tmp/agenttools-upload.tsv)" -n '$APP'/.MainActivity' >/dev/null
     sleep 6
     shot import-result

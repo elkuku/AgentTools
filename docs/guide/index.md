@@ -26,7 +26,7 @@ release app: see [Downloads](/downloads).
 3. The first stats you share set your **agent name**. From then on only stats of this agent can
    be saved to your account, and an agent name another account already has is refused.
 4. Choose what other users see of your profile. Everything is private until you choose: the app
-   asks you after signing in, and the website takes you to your profile. See
+   asks you after signing in. See
    [Privacy](/guide/privacy).
 
 The landing page and the settings have a language switch: English, German and Spanish. Medal,
@@ -41,6 +41,6 @@ stat and faction names stay in English, as in Ingress.
 Then read on:
 
 - [The Android app](/guide/app): everything the app does, screen by screen.
-- [The website](/guide/web): the same on the web, plus importing older stats.
+- [The website](/guide/web): the same on the web, to look at.
 
 <div style="clear: both"></div>

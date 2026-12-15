@@ -27,7 +27,7 @@ junto a la app normal: consulta [Descargas](/es/downloads).
    se pueden guardar en tu cuenta estadísticas de ese agente, y se rechaza un nombre de agente que
    ya tiene otra cuenta.
 4. Elige lo que otros usuarios ven de tu perfil. Todo es privado hasta que elijas: la app te lo
-   pregunta después de iniciar sesión y el sitio web te lleva a tu perfil. Consulta
+   pregunta después de iniciar sesión. Consulta
    [Privacidad](/es/guide/privacy).
 
 La página de inicio y los ajustes tienen un selector de idioma: inglés, alemán y español. Los
@@ -42,6 +42,6 @@ nombres de medallas, estadísticas y facciones siguen en inglés, como en Ingres
 Luego sigue leyendo:
 
 - [La app para Android](/es/guide/app): todo lo que hace la app, pantalla por pantalla.
-- [El sitio web](/es/guide/web): lo mismo en la web, además de importar estadísticas antiguas.
+- [El sitio web](/es/guide/web): lo mismo en la web, para consultarlo.
 
 <div style="clear: both"></div>
