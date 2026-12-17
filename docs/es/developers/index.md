@@ -187,8 +187,8 @@ app normal), usa el servidor en vivo y, como las compilaciones de depuración, t
 servidor en sus ajustes (solo HTTPS). Su nombre de versión es
 `<versionName>-dev+<run number>.<commit>`.
 
-Está firmada con la clave de desarrollo (`~/agenttools-dev.jks`, alias `agenttools-dev`), guardada
-en los secretos del repositorio `DEV_KEYSTORE_BASE64` (`base64 -w0 ~/agenttools-dev.jks`) y
+Está firmada con la clave de desarrollo (`~/megasync/android-keys/agenttools-dev.jks`, alias `agenttools-dev`), guardada
+en los secretos del repositorio `DEV_KEYSTORE_BASE64` (`base64 -w0 ~/megasync/android-keys/agenttools-dev.jks`) y
 `DEV_KEYSTORE_PASSWORD` (contraseña del almacén y de la clave). Su SHA-1 tiene su propio cliente
 OAuth de Android para el paquete `.dev`. Para compilarla en local usa las propiedades `dev.*`
 (consulta `local.properties.example`): `cd app && ./gradlew assembleDev`.

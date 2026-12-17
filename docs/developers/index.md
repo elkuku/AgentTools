@@ -195,8 +195,8 @@ The GitHub Pages workflow also builds the `dev` build type of the latest master 
 live server and, like debug builds, has the server switch in its settings (HTTPS only). Its version
 name is `<versionName>-dev+<run number>.<commit>`.
 
-It is signed with the dev key (`~/agenttools-dev.jks`, alias `agenttools-dev`), stored in the
-repository secrets `DEV_KEYSTORE_BASE64` (`base64 -w0 ~/agenttools-dev.jks`) and
+It is signed with the dev key (`~/megasync/android-keys/agenttools-dev.jks`, alias `agenttools-dev`), stored in the
+repository secrets `DEV_KEYSTORE_BASE64` (`base64 -w0 ~/megasync/android-keys/agenttools-dev.jks`) and
 `DEV_KEYSTORE_PASSWORD` (store and key password). Its SHA-1 has its own Android OAuth client for
 the `.dev` package. Build it locally with the `dev.*` properties (see `local.properties.example`):
 `cd app && ./gradlew assembleDev`.

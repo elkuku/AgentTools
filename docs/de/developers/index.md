@@ -188,8 +188,8 @@ eigenem Paket (`com.elkuku.agenttools.dev`, „AgentTools Dev“, wird neben der
 installiert), spricht mit dem Live-Server und hat wie die Debug-Builds den Serverwechsel in den
 Einstellungen (nur HTTPS). Sein Versionsname ist `<versionName>-dev+<run number>.<commit>`.
 
-Er ist mit dem Dev-Schlüssel signiert (`~/agenttools-dev.jks`, Alias `agenttools-dev`), der in den
-Repository-Secrets `DEV_KEYSTORE_BASE64` (`base64 -w0 ~/agenttools-dev.jks`) und
+Er ist mit dem Dev-Schlüssel signiert (`~/megasync/android-keys/agenttools-dev.jks`, Alias `agenttools-dev`), der in den
+Repository-Secrets `DEV_KEYSTORE_BASE64` (`base64 -w0 ~/megasync/android-keys/agenttools-dev.jks`) und
 `DEV_KEYSTORE_PASSWORD` (Keystore- und Schlüsselpasswort) liegt. Sein SHA-1 hat einen eigenen
 Android-OAuth-Client für das Paket `.dev`. Lokal baust du ihn mit den Properties `dev.*` (siehe
 `local.properties.example`): `cd app && ./gradlew assembleDev`.
