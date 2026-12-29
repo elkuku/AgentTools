@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Import;
 
+use App\Entity\AgentStat;
 use App\Entity\User;
 use App\Import\AgentStatCsvImporter;
 use App\Repository\AgentStatRepository;
@@ -28,8 +29,8 @@ class AgentStatCsvImporterTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        $this->entityManager()->createQuery('DELETE FROM App\Entity\AgentStat')->execute();
-        $this->entityManager()->createQuery('UPDATE App\Entity\User u SET u.agentName = NULL')->execute();
+        $this->entityManager()->createQuery('DELETE FROM '.AgentStat::class)->execute();
+        $this->entityManager()->createQuery('UPDATE '.User::class.' u SET u.agentName = NULL')->execute();
 
         parent::tearDown();
     }

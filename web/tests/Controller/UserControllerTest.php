@@ -57,7 +57,7 @@ final class UserControllerTest extends WebTestCase
     {
         /** @var EntityManagerInterface $entityManager */
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
-        $entityManager->createQuery('DELETE FROM App\Entity\User u WHERE u.identifier IN (:identifiers)')
+        $entityManager->createQuery('DELETE FROM '.User::class.' u WHERE u.identifier IN (:identifiers)')
             ->setParameter('identifiers', self::CREATED_IDENTIFIERS)
             ->execute();
 

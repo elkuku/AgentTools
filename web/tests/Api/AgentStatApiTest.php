@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Entity\AgentStat;
 use App\Entity\User;
 use App\Notifier\ChatSender;
 use App\Repository\AgentStatRepository;
@@ -70,9 +71,9 @@ class AgentStatApiTest extends WebTestCase
     protected function tearDown(): void
     {
         $em = $this->entityManager();
-        $em->createQuery('DELETE FROM App\Entity\AgentStat')->execute();
-        $em->createQuery('UPDATE App\Entity\User u SET u.googleId = NULL, u.agentName = NULL')->execute();
-        $em->createQuery('DELETE FROM App\Entity\User u WHERE u.identifier = :email')
+        $em->createQuery('DELETE FROM '.AgentStat::class)->execute();
+        $em->createQuery('UPDATE '.User::class.' u SET u.googleId = NULL, u.agentName = NULL')->execute();
+        $em->createQuery('DELETE FROM '.User::class.' u WHERE u.identifier = :email')
             ->setParameter('email', self::NEW_GOOGLE_ID.'@example.com')
             ->execute();
 

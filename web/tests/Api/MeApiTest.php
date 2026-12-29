@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Entity\DoneBanner;
 use App\Entity\User;
 use App\Enum\ProfilePart;
 use App\Repository\UserRepository;
@@ -44,9 +45,9 @@ class MeApiTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        $this->entityManager()->createQuery('DELETE FROM App\Entity\DoneBanner')->execute();
+        $this->entityManager()->createQuery('DELETE FROM '.DoneBanner::class)->execute();
         $this->entityManager()
-            ->createQuery("UPDATE App\\Entity\\User u SET u.googleId = NULL, u.agentName = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL, u.bannergress = NULL")
+            ->createQuery('UPDATE '.User::class." u SET u.googleId = NULL, u.agentName = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL, u.bannergress = NULL")
             ->execute();
 
         parent::tearDown();

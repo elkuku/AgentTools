@@ -35,10 +35,10 @@ class AgentControllerTest extends WebTestCase
     protected function tearDown(): void
     {
         $em = $this->entityManager();
-        $em->createQuery('DELETE FROM App\Entity\AgentStat')->execute();
-        $em->createQuery('DELETE FROM App\Entity\TimelineEvent')->execute();
-        $em->createQuery('DELETE FROM App\Entity\DoneBanner')->execute();
-        $em->createQuery("UPDATE App\\Entity\\User u SET u.agentName = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL, u.customMedals = '{}', u.bannergress = NULL")
+        $em->createQuery('DELETE FROM '.AgentStat::class)->execute();
+        $em->createQuery('DELETE FROM '.TimelineEvent::class)->execute();
+        $em->createQuery('DELETE FROM '.DoneBanner::class)->execute();
+        $em->createQuery('UPDATE '.User::class." u SET u.agentName = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL, u.customMedals = '{}', u.bannergress = NULL")
             ->execute();
 
         parent::tearDown();

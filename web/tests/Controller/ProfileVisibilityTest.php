@@ -27,7 +27,7 @@ class ProfileVisibilityTest extends WebTestCase
     protected function tearDown(): void
     {
         $this->entityManager()
-            ->createQuery("UPDATE App\\Entity\\User u SET u.googleId = NULL, u.agentName = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL")
+            ->createQuery('UPDATE '.User::class." u SET u.googleId = NULL, u.agentName = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL")
             ->execute();
 
         parent::tearDown();

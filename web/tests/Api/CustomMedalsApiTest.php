@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Security\FakeGoogleIdTokenVerifier;
 use Doctrine\ORM\EntityManagerInterface;
@@ -51,7 +52,7 @@ class CustomMedalsApiTest extends WebTestCase
     protected function tearDown(): void
     {
         $this->entityManager()
-            ->createQuery("UPDATE App\\Entity\\User u SET u.googleId = NULL, u.agentName = NULL, u.customMedals = '{}'")
+            ->createQuery('UPDATE '.User::class." u SET u.googleId = NULL, u.agentName = NULL, u.customMedals = '{}'")
             ->execute();
 
         parent::tearDown();

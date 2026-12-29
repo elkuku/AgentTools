@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Entity\AgentStat;
 use App\Entity\User;
 use App\Notifier\ChatSender;
 use App\Repository\AgentStatRepository;
@@ -37,7 +38,7 @@ class ImportApiTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        $this->entityManager()->createQuery('DELETE FROM App\Entity\AgentStat')->execute();
+        $this->entityManager()->createQuery('DELETE FROM '.AgentStat::class)->execute();
         $this->user()->setGoogleId(null);
         $this->user()->setAgentName(null);
         $this->user()->setCustomMedals([]);

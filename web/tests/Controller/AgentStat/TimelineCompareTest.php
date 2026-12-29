@@ -28,7 +28,7 @@ class TimelineCompareTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        $this->entityManager()->createQuery('DELETE FROM App\Entity\AgentStat')->execute();
+        $this->entityManager()->createQuery('DELETE FROM '.AgentStat::class)->execute();
 
         parent::tearDown();
     }

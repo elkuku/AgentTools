@@ -40,8 +40,8 @@ class TimelineEventApiTest extends WebTestCase
     protected function tearDown(): void
     {
         $em = $this->entityManager();
-        $em->createQuery('DELETE FROM App\Entity\TimelineEvent')->execute();
-        $em->createQuery("UPDATE App\\Entity\\User u SET u.googleId = NULL, u.agentName = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL")
+        $em->createQuery('DELETE FROM '.TimelineEvent::class)->execute();
+        $em->createQuery('UPDATE '.User::class." u SET u.googleId = NULL, u.agentName = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL")
             ->execute();
 
         parent::tearDown();

@@ -39,8 +39,8 @@ class AgentApiTest extends WebTestCase
     protected function tearDown(): void
     {
         $em = $this->entityManager();
-        $em->createQuery('DELETE FROM App\Entity\AgentStat')->execute();
-        $em->createQuery("UPDATE App\\Entity\\User u SET u.googleId = NULL, u.agentName = NULL, u.avatar = NULL, u.avatarSource = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL, u.customMedals = '{}'")
+        $em->createQuery('DELETE FROM '.AgentStat::class)->execute();
+        $em->createQuery('UPDATE '.User::class." u SET u.googleId = NULL, u.agentName = NULL, u.avatar = NULL, u.avatarSource = NULL, u.visibleParts = '[]', u.visibilityChosenAt = NULL, u.customMedals = '{}'")
             ->execute();
 
         parent::tearDown();

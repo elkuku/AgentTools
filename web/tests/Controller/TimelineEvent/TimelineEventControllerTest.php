@@ -27,7 +27,7 @@ class TimelineEventControllerTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        $this->entityManager()->createQuery('DELETE FROM App\Entity\TimelineEvent')->execute();
+        $this->entityManager()->createQuery('DELETE FROM '.TimelineEvent::class)->execute();
 
         parent::tearDown();
     }

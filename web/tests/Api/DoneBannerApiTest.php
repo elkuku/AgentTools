@@ -36,8 +36,8 @@ class DoneBannerApiTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        $this->entityManager()->createQuery('DELETE FROM App\Entity\DoneBanner')->execute();
-        $this->entityManager()->createQuery('UPDATE App\Entity\User u SET u.googleId = NULL, u.bannergress = NULL')->execute();
+        $this->entityManager()->createQuery('DELETE FROM '.DoneBanner::class)->execute();
+        $this->entityManager()->createQuery('UPDATE '.User::class.' u SET u.googleId = NULL, u.bannergress = NULL')->execute();
 
         parent::tearDown();
     }
