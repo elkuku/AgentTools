@@ -40,6 +40,7 @@ class UserAdminCommandTest extends TestCase
 
         $method = new \ReflectionMethod($this->command, 'setRole');
         $result = $method->invoke($this->command, $user, UserRole::USER->value);
+        self::assertInstanceOf(User::class, $result);
 
         self::assertSame(UserRole::USER, $result->getRole());
     }
@@ -50,6 +51,7 @@ class UserAdminCommandTest extends TestCase
 
         $method = new \ReflectionMethod($this->command, 'setRole');
         $result = $method->invoke($this->command, $user, UserRole::ADMIN->value);
+        self::assertInstanceOf(User::class, $result);
 
         self::assertSame(UserRole::ADMIN, $result->getRole());
     }

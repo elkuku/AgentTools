@@ -96,7 +96,7 @@ class MedalCheckerTest extends TestCase
         }
 
         foreach ($checker->customMedals() as $medal) {
-            $images = [...$images, ...\array_map($medal->image(...), $medal->tiers ?: [''])];
+            $images = [...$images, ...\array_map($medal->image(...), [] === $medal->tiers ? [''] : $medal->tiers)];
         }
 
         foreach ($images as $image) {

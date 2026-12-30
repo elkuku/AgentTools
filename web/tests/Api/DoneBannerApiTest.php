@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Repository\DoneBannerRepository;
 use App\Repository\UserRepository;
 use App\Security\FakeGoogleIdTokenVerifier;
+use App\Tests\JsonAccess;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -20,6 +21,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class DoneBannerApiTest extends WebTestCase
 {
+    use JsonAccess;
+
     private const string GOOGLE_ID = 'gid-done-agent';
 
     private const string OTHER_GOOGLE_ID = 'gid-done-admin';
@@ -58,10 +61,10 @@ class DoneBannerApiTest extends WebTestCase
         self::assertIsArray($banners);
         self::assertSame(['new-0', 'old-1', 'kept-2'], \array_column($banners, 'bannerId'));
         // Null values are left out
-        self::assertSame([null, null, '2026-10-01'], \array_map(static fn (array $banner): mixed => $banner['doneAt'] ?? null, $banners));
-        self::assertSame('Banner kept-2', $banners[2]['title']);
-        self::assertSame('/bnrs/pictures/abc', $banners[2]['picture']);
-        self::assertSame([50.94, 6.96], [$banners[2]['startLatitude'], $banners[2]['startLongitude']]);
+        self::assertSame([null, null, '2026-10-01'], \array_map(static fn (mixed $banner): mixed => self::at($banner, 'doneAt'), $banners));
+        self::assertSame('Banner kept-2', self::at($banners, 2, 'title'));
+        self::assertSame('/bnrs/pictures/abc', self::at($banners, 2, 'picture'));
+        self::assertSame([50.94, 6.96], [self::at($banners, 2, 'startLatitude'), self::at($banners, 2, 'startLongitude')]);
     }
 
     public function testEventBannersGetTheFirstDayOfTheEvent(): void
@@ -85,7 +88,7 @@ class DoneBannerApiTest extends WebTestCase
         $this->request(Request::METHOD_PATCH, '/api/me', ['bannergress' => ['done' => 1, 'doneBanners' => [$banner]]]);
 
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
-        self::assertContains('bannergress.doneBanners[0][eventStartDate]', \array_column($this->responseJson()['violations'], 'propertyPath'));
+        self::assertContains('bannergress.doneBanners[0][eventStartDate]', \array_column((array) $this->responseJson()['violations'], 'propertyPath'));
     }
 
     public function testTheOwnerSetsTheDay(): void

@@ -22,10 +22,8 @@ class AdminAccessTest extends WebTestCase
          */
         $userRepository = static::getContainer()->get(UserRepository::class);
 
-        /**
-         * @var \Symfony\Component\Security\Core\User\UserInterface $user
-         */
         $user = $userRepository->findOneBy(['identifier' => 'admin']);
+        self::assertNotNull($user);
 
         $client->loginUser($user);
 

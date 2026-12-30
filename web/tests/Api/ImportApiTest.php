@@ -12,6 +12,7 @@ use App\Repository\UserRepository;
 use App\Security\FakeGoogleIdTokenVerifier;
 use App\State\StatsImportProcessor;
 use App\Tests\Import\AgentStatCsvImporterTest;
+use App\Tests\JsonAccess;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -24,6 +25,8 @@ use Symfony\Component\Notifier\Event\MessageEvent;
  */
 class ImportApiTest extends WebTestCase
 {
+    use JsonAccess;
+
     private const string GOOGLE_ID = 'gid-import-agent';
 
     private KernelBrowser $client;
@@ -72,11 +75,11 @@ class ImportApiTest extends WebTestCase
         self::assertSame([$batch + 51, $batch, false, $batch, 0, []], $this->values($first));
         self::assertSame([], $this->chatMessages());
 
-        $second = $this->post('/api/stats-imports', ['csv' => $csv, 'offset' => $first['done'], 'imported' => $first['imported']]);
+        $second = $this->post('/api/stats-imports', ['csv' => $csv, 'offset' => (int) self::textAt($first, 'done'), 'imported' => (int) self::textAt($first, 'imported')]);
         self::assertSame([$batch + 51, $batch + 51, true, 50, 0], \array_slice($this->values($second), 0, 5));
         self::assertIsArray($second['errors']);
         self::assertCount(1, $second['errors']);
-        self::assertStringStartsWith('152: These stats are for agent Other', (string) $second['errors'][0]);
+        self::assertStringStartsWith('152: These stats are for agent Other', self::textAt($second, 'errors', 0));
         // One message for the whole file
         self::assertSame([\sprintf('📥 <http://localhost/admin/agents/%d|TestAgent> imported 150 stats uploads', $this->user()->id)], $this->chatMessages());
         self::assertCount($batch + 50, $this->stats()->findByOwner($this->user()));
@@ -126,9 +129,10 @@ class ImportApiTest extends WebTestCase
         }
 
         $this->client->request(Request::METHOD_POST, $uri, server: $server, content: (string) \json_encode($body));
+        /** @var array<string, mixed>|null $json */
         $json = \json_decode((string) $this->client->getResponse()->getContent(), true);
 
-        return \is_array($json) ? $json : [];
+        return $json ?? [];
     }
 
     /**

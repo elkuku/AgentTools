@@ -4,8 +4,9 @@ includes:
 	- vendor/symplify/phpstan-rules/config/services/services.neon
 	- vendor/symplify/phpstan-rules/config/code-complexity-rules.neon
 	- vendor/phpstan/phpstan-phpunit/extension.neon
+	- vendor/phpstan/phpstan-strict-rules/rules.neon
 parameters:
-    level: 8
+    level: max
     paths:
         - bin/
         - config/
@@ -17,4 +18,8 @@ parameters:
         analyse:
             - config/reference.php
         analyseAndScan:
+            - public/index.php
             - src/Kernel.php
+    strictRules:
+        # Tests call assertions as $this->assert...()
+        dynamicCallOnStaticMethod: false

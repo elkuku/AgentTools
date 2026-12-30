@@ -25,11 +25,12 @@ final readonly class GoogleIdTokenVerifier implements GoogleIdTokenVerifierInter
         try {
             $client = new Client(['client_id' => $this->oauthGoogleId]);
             $client->setCache($this->cache);
+            /** @var array<string, mixed>|false $payload */
             $payload = $client->verifyIdToken($idToken);
         } catch (\UnexpectedValueException|\LogicException|\OutOfBoundsException) {
             return null;
         }
 
-        return \is_array($payload) ? $payload : null;
+        return false === $payload ? null : $payload;
     }
 }

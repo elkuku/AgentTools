@@ -35,11 +35,13 @@ final class Index extends BaseController
         $missionDays = $request->query->getBoolean('md', !$form);
         $events = \array_values(\array_filter($list->events, static fn (IngressEvent $event): bool => ($paid || !$event->paid) && ($missionDays || EventType::MissionDay !== $event->type)));
 
+        $monthParam = $request->query->getString('month');
+        $dayParam = $request->query->getString('day');
         $month = $calendar->month(
             $events,
             new \DateTimeImmutable(),
-            $request->query->getString('month') ?: null,
-            $request->query->getString('day') ?: null,
+            '' === $monthParam ? null : $monthParam,
+            '' === $dayParam ? null : $dayParam,
         );
         $first = $month->month->format('Y-m-d');
         $last = $month->month->modify('last day of this month')->format('Y-m-d');

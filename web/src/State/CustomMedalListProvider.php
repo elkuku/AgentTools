@@ -34,7 +34,7 @@ final readonly class CustomMedalListProvider implements ProviderInterface
     private function entry(CustomMedal $medal): CustomMedalListEntry
     {
         $images = [];
-        foreach ($medal->tiers ?: [''] as $tier) {
+        foreach ([] === $medal->tiers ? [''] : $medal->tiers as $tier) {
             $images[$tier] = $this->packages->getUrl($medal->image($tier));
         }
 

@@ -104,14 +104,16 @@ final class Bannergress
      */
     public static function fromArray(array $stored): self
     {
-        /* @var array{published?: int, todo?: int, done?: int, todoBanners?: list<array{id: string, title: string, missions: int, picture: string|null, startLatitude?: float|int|null, startLongitude?: float|int|null}>, doneBanners?: list<array{id: string, title: string, missions: int, picture: string|null, startLatitude?: float|int|null, startLongitude?: float|int|null}>, syncedAt?: string} $stored */
+        /** @var array{published?: int, todo?: int, done?: int, todoBanners?: list<array{id: string, title: string, missions: int, picture: string|null, startLatitude?: float|int|null, startLongitude?: float|int|null}>, publishedBanners?: list<array{id: string, title: string, missions: int, picture: string|null, startLatitude?: float|int|null, startLongitude?: float|int|null}>, syncedAt?: string} $data */
+        $data = $stored;
+
         return new self(
-            $stored['published'] ?? 0,
-            $stored['todo'] ?? 0,
-            $stored['done'] ?? 0,
-            $stored['todoBanners'] ?? [],
-            publishedBanners: $stored['publishedBanners'] ?? [],
-            syncedAt: $stored['syncedAt'] ?? null,
+            $data['published'] ?? 0,
+            $data['todo'] ?? 0,
+            $data['done'] ?? 0,
+            $data['todoBanners'] ?? [],
+            publishedBanners: $data['publishedBanners'] ?? [],
+            syncedAt: $data['syncedAt'] ?? null,
         );
     }
 

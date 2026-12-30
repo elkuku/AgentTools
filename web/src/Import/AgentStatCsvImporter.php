@@ -89,7 +89,7 @@ final readonly class AgentStatCsvImporter
         $first = static function (string $column) use ($columns, $rows): string {
             $index = \array_search($column, $columns, true);
             foreach ($rows as $row) {
-                $value = false === $index ? '' : \trim((string) ($row[$index] ?? ''));
+                $value = false === $index ? '' : \trim($row[$index] ?? '');
                 if ('' !== $value) {
                     return $value;
                 }

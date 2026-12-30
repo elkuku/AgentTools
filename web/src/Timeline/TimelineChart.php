@@ -242,7 +242,7 @@ final readonly class TimelineChart
             'width' => \max(2.0, $right - $left),
             'title' => \sprintf('%s – %s: %s', $date->format('Y-m-d'), $endDate->format('Y-m-d'), $event->text),
             // The first line
-            'label' => \mb_strimwidth(\strtok($event->text, "\n") ?: '', 0, 40, '…'),
+            'label' => \mb_strimwidth((string) \strtok($event->text, "\n"), 0, 40, '…'),
             'date' => $date,
             'endDate' => $endDate,
             'text' => $event->text,
@@ -316,7 +316,8 @@ final readonly class TimelineChart
         $months = (((int) $last->format('Y')) - ((int) $first->format('Y'))) * 12 + ((int) $last->format('n')) - ((int) $first->format('n')) + 1;
 
         $every = 1;
-        foreach ([1, 2, 3, 6, 12, 24, 60, 120] as $every) {
+        foreach ([1, 2, 3, 6, 12, 24, 60, 120] as $step) {
+            $every = $step;
             if ($months / $every <= 6) {
                 break;
             }

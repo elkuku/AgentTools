@@ -76,7 +76,7 @@ final readonly class TelegramTestCommand
             return Command::FAILURE;
         }
 
-        $setChats = \array_filter([$this->chat, $this->errorsChat]);
+        $setChats = \array_filter([$this->chat, $this->errorsChat], static fn (string $chat): bool => '' !== $chat);
         $complete = 2 === \count($setChats);
         if ($chats || !$complete) {
             $this->listChats($io, $host, $token, $bot);
@@ -103,8 +103,8 @@ final readonly class TelegramTestCommand
         $io->definitionList(
             ['Token' => $this->masked($token)],
             ['Host' => $host],
-            ['Activity chat' => $this->chat ?: '(not set)'],
-            ['Errors chat' => $this->errorsChat ?: '(not set)'],
+            ['Activity chat' => '' === $this->chat ? '(not set)' : $this->chat],
+            ['Errors chat' => '' === $this->errorsChat ? '(not set)' : $this->errorsChat],
         );
     }
 

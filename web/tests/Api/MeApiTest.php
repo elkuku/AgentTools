@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Enum\ProfilePart;
 use App\Repository\UserRepository;
 use App\Security\FakeGoogleIdTokenVerifier;
+use App\Tests\JsonAccess;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -21,6 +22,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class MeApiTest extends WebTestCase
 {
+    use JsonAccess;
+
     /** A user without an agent name yet. */
     private const string GOOGLE_ID = 'gid-me-agent';
 
@@ -147,7 +150,7 @@ class MeApiTest extends WebTestCase
     public function testOtherChangesKeepTheVisibilityAndTheSync(): void
     {
         $this->request(Request::METHOD_PATCH, payload: ['bannergress' => ['published' => 3]]);
-        $syncedAt = $this->responseJson()['bannergress']['syncedAt'] ?? null;
+        $syncedAt = self::at($this->responseJson(), 'bannergress', 'syncedAt');
         self::assertFalse($this->responseJson()['visibilityChosen']);
 
         \sleep(1);
@@ -156,7 +159,7 @@ class MeApiTest extends WebTestCase
         self::assertResponseIsSuccessful();
         // Not chosen by saving something else, and the sync keeps its time
         self::assertFalse($this->responseJson()['visibilityChosen']);
-        self::assertSame($syncedAt, $this->responseJson()['bannergress']['syncedAt'] ?? null);
+        self::assertSame($syncedAt, self::at($this->responseJson(), 'bannergress', 'syncedAt'));
         $this->entityManager()->clear();
         self::assertNull($this->user('agent')->getVisibilityChosenAt());
     }
@@ -170,7 +173,7 @@ class MeApiTest extends WebTestCase
         ]]);
 
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
-        $paths = \array_column($this->responseJson()['violations'], 'propertyPath');
+        $paths = \array_column((array) $this->responseJson()['violations'], 'propertyPath');
         self::assertContains('bannergress.published', $paths);
         self::assertContains('bannergress.todoBanners[0][picture]', $paths);
         self::assertContains('bannergress.doneBanners[0][id]', $paths);

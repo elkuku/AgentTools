@@ -126,7 +126,7 @@ class TelegramTestCommandTest extends TestCase
     }
 
     /**
-     * @param array<string, mixed> $options
+     * @param array<mixed> $options
      */
     private function sendMessage(string $url, array $options): ResponseInterface
     {

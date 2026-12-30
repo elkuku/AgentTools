@@ -118,8 +118,8 @@ final class EventDateParser
      */
     private function list(string $when, ?int $year): array
     {
-        $parts = \preg_split('/,\s*(?:and\s+)?|\s+and\s+|(?<=(?<!\d)\d{4})\s*(?=\d{1,2} )/', $when) ?: [];
-        $dates = \array_map(fn (string $part): ?\DateTimeImmutable => $this->single(\trim($part), $year), $parts);
+        $parts = \preg_split('/,\s*(?:and\s+)?|\s+and\s+|(?<=(?<!\d)\d{4})\s*(?=\d{1,2} )/', $when);
+        $dates = \array_map(fn (string $part): ?\DateTimeImmutable => $this->single(\trim($part), $year), false === $parts ? [] : $parts);
 
         if (\in_array(null, $dates, true)) {
             return [];

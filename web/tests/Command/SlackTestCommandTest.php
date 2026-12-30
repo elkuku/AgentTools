@@ -6,6 +6,7 @@ namespace App\Tests\Command;
 
 use App\Command\SlackTestCommand;
 use App\Notifier\ChatSender;
+use App\Tests\JsonAccess;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Command\Command;
@@ -19,6 +20,8 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
 
 class SlackTestCommandTest extends TestCase
 {
+    use JsonAccess;
+
     private const string DSN = 'slack://xoxb-1234-5678-abcdefgh@default';
 
     /** @var array<string, array<string, mixed>> Slack's answer to chat.postMessage per channel */
@@ -81,7 +84,7 @@ class SlackTestCommandTest extends TestCase
 
             self::assertStringEndsWith('/api/chat.postMessage', $url);
             self::assertIsString($options['body'] ?? null);
-            $channel = \json_decode($options['body'], true, flags: \JSON_THROW_ON_ERROR)['channel'];
+            $channel = self::textAt(\json_decode($options['body'], true, flags: \JSON_THROW_ON_ERROR), 'channel');
 
             return new JsonMockResponse($this->answers[$channel] ?? ['ok' => true, 'channel' => 'C1', 'ts' => '1.2']);
         });

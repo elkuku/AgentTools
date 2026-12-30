@@ -47,7 +47,7 @@ final class NoOverlappingTravelValidator extends ConstraintValidator
         $this->context->buildViolation($constraint->message)
             ->setParameter('{{ travel }}', \sprintf(
                 '%s (%s – %s)',
-                \strtok($other->text, "\n") ?: '',
+                (string) \strtok($other->text, "\n"),
                 $other->date?->format('Y-m-d'),
                 $other->endDate?->format('Y-m-d'),
             ))

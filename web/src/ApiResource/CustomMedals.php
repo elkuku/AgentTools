@@ -67,7 +67,7 @@ final class CustomMedals
     {
         foreach (self::GROUPS as $group) {
             foreach ($this->{$group} as $medal => $value) {
-                $error = $this->error($group, (string) $medal, $value);
+                $error = $this->error($group, $medal, $value);
                 if (null !== $error) {
                     $context->buildViolation($error[1])->atPath($error[0])->addViolation();
                 }
@@ -78,8 +78,10 @@ final class CustomMedals
     /**
      * @return array{string, string}|null the property path and the message, null if valid
      */
-    private function error(string $group, string $medal, mixed $value): ?array
+    private function error(string $group, int|string $medal, mixed $value): ?array
     {
+        // PHP turns a numeric key into an integer
+        $medal = (string) $medal;
         if (!$this->isKey($medal)) {
             return [$group, 'Not a medal key.'];
         }

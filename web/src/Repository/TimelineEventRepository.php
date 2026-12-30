@@ -66,7 +66,9 @@ class TimelineEventRepository extends ServiceEntityRepository
             $query->andWhere('e.id != :id')->setParameter('id', $event->id);
         }
 
-        /* @var TimelineEvent|null */
-        return $query->getQuery()->getOneOrNullResult();
+        /** @var TimelineEvent|null $travel */
+        $travel = $query->getQuery()->getOneOrNullResult();
+
+        return $travel;
     }
 }

@@ -99,8 +99,8 @@ final class BadgeCatalog
     /** The title without punctuation, case, "Ingress", "Operation" and years. */
     private function key(string $title): string
     {
-        $words = \preg_split('/[^\p{L}\p{N}]+/u', \mb_strtolower($title), flags: \PREG_SPLIT_NO_EMPTY) ?: [];
+        $words = \preg_split('/[^\p{L}\p{N}]+/u', \mb_strtolower($title), flags: \PREG_SPLIT_NO_EMPTY);
 
-        return \implode(' ', \array_filter($words, static fn (string $word): bool => !\in_array($word, ['ingress', 'operation'], true) && 1 !== \preg_match('/^20\d\d$/', $word)));
+        return \implode(' ', \array_filter(false === $words ? [] : $words, static fn (string $word): bool => !\in_array($word, ['ingress', 'operation'], true) && 1 !== \preg_match('/^20\d\d$/', $word)));
     }
 }

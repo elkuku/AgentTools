@@ -49,7 +49,8 @@ final readonly class AgentProvider implements ProviderInterface
             return \array_values(\array_map(fn (User $user): Agent => $this->agent($user, $latest[(int) $user->id] ?? null), $users));
         }
 
-        $user = $this->userRepository->findOneByAgentName((string) ($uriVariables['agentName'] ?? ''));
+        $agentName = $uriVariables['agentName'] ?? null;
+        $user = $this->userRepository->findOneByAgentName(\is_string($agentName) ? $agentName : '');
         if (!$user instanceof User || !$user->isVisible(ProfilePart::AGENT)) {
             return null;
         }

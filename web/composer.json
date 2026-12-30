@@ -62,6 +62,7 @@
         "jawira/doctrine-diagram-bundle": "^2.0",
         "phpstan/phpstan": "^2",
         "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.1",
         "phpunit/phpunit": "^13",
         "rector/rector": "^2",
         "roave/security-advisories": "dev-latest",

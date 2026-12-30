@@ -53,7 +53,7 @@ final readonly class CustomMedal
             $group,
             $key,
             $title,
-            \is_array($tiers) ? \array_values(\array_map(strval(...), $tiers)) : [],
+            \is_array($tiers) ? \array_values(\array_map(static fn (mixed $tier): string => \is_scalar($tier) ? (string) $tier : '', $tiers)) : [],
             \is_string($endDate) ? $endDate : null,
             true === ($medal['season'] ?? false),
         );

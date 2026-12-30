@@ -40,7 +40,9 @@ class AgentStatRepository extends ServiceEntityRepository
             ->orderBy(['datetime' => Order::Descending])
             ->setMaxResults(1);
 
-        return $this->matching($criteria)->first() ?: null;
+        $latest = $this->matching($criteria)->first();
+
+        return false === $latest ? null : $latest;
     }
 
     public function has(User $owner, \DateTimeImmutable $datetime): bool

@@ -9,6 +9,7 @@ use App\Enum\ProfilePart;
 use App\Repository\UserRepository;
 use App\Security\FakeGoogleIdTokenVerifier;
 use App\Tests\Fake\GoogleSignIn;
+use App\Tests\JsonAccess;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -19,6 +20,8 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class AvatarTest extends WebTestCase
 {
+    use JsonAccess;
+
     private const string PICTURE = 'https://lh3.googleusercontent.com/a/picture';
 
     private KernelBrowser $client;
@@ -63,7 +66,7 @@ class AvatarTest extends WebTestCase
         $this->client->request(Request::METHOD_GET, '/api/me', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$token]);
         $json = \json_decode((string) $this->client->getResponse()->getContent(), true);
         self::assertIsArray($json);
-        self::assertStringStartsWith('data:image/jpeg;base64,', (string) $json['avatar']);
+        self::assertStringStartsWith('data:image/jpeg;base64,', self::textAt($json, 'avatar'));
     }
 
     public function testOtherUsersSeeThePictureOnlyWhenVisible(): void

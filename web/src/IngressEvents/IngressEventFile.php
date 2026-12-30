@@ -63,13 +63,16 @@ final readonly class IngressEventFile
     {
         $file ??= $this->file;
 
-        if ($this->load($file)->events == $events && [] !== $events) {
+        $toArray = static fn (IngressEvent $event): array => $event->toArray();
+        $new = \array_map($toArray, $events);
+
+        if ([] !== $new && \array_map($toArray, $this->load($file)->events) === $new) {
             return false;
         }
 
         new Filesystem()->dumpFile($file, \json_encode([
             'generatedAt' => $generatedAt,
-            'events' => \array_map(static fn (IngressEvent $event): array => $event->toArray(), $events),
+            'events' => $new,
         ], \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_THROW_ON_ERROR)."\n");
 
         return true;

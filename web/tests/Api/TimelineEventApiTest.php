@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Enum\ProfilePart;
 use App\Repository\UserRepository;
 use App\Security\FakeGoogleIdTokenVerifier;
+use App\Tests\JsonAccess;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -21,6 +22,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class TimelineEventApiTest extends WebTestCase
 {
+    use JsonAccess;
+
     private const string GOOGLE_ID = 'gid-timeline-agent';
 
     private const string OTHER_GOOGLE_ID = 'gid-timeline-admin';
@@ -90,11 +93,11 @@ class TimelineEventApiTest extends WebTestCase
         self::assertSame($first['id'], $second['id']);
 
         // Only set when adding: an edit keeps the link
-        $changed = $this->request(Request::METHOD_PATCH, '/api/timeline-events/'.$first['id'], self::GOOGLE_ID, ['text' => 'Prague', 'historyKey' => 'other']);
+        $changed = $this->request(Request::METHOD_PATCH, '/api/timeline-events/'.self::textAt($first, 'id'), self::GOOGLE_ID, ['text' => 'Prague', 'historyKey' => 'other']);
 
         self::assertSame($payload['historyKey'], $changed['historyKey']);
 
-        $this->request(Request::METHOD_DELETE, '/api/timeline-events/'.$first['id']);
+        $this->request(Request::METHOD_DELETE, '/api/timeline-events/'.self::textAt($first, 'id'));
     }
 
     public function testListsOnlyOwnEventsNewestFirst(): void
@@ -132,7 +135,7 @@ class TimelineEventApiTest extends WebTestCase
         self::assertSame('2026-10-02', $travel['endDate']);
 
         // A single day again
-        $changed = $this->request(Request::METHOD_PATCH, '/api/timeline-events/'.$travel['id'], self::GOOGLE_ID, ['endDate' => null]);
+        $changed = $this->request(Request::METHOD_PATCH, '/api/timeline-events/'.self::textAt($travel, 'id'), self::GOOGLE_ID, ['endDate' => null]);
         self::assertResponseIsSuccessful();
         self::assertNull($changed['endDate'] ?? null);
 
@@ -158,7 +161,7 @@ class TimelineEventApiTest extends WebTestCase
         // Into a travel by a patch; other agents' travels do not count
         $lima = $this->request(Request::METHOD_POST, '/api/timeline-events', self::GOOGLE_ID, ['date' => '2026-09-01', 'endDate' => '2026-09-19', 'text' => 'Travel to Lima']);
         self::assertResponseStatusCodeSame(Response::HTTP_CREATED);
-        $this->request(Request::METHOD_PATCH, '/api/timeline-events/'.$lima['id'], self::GOOGLE_ID, ['endDate' => '2026-09-21']);
+        $this->request(Request::METHOD_PATCH, '/api/timeline-events/'.self::textAt($lima, 'id'), self::GOOGLE_ID, ['endDate' => '2026-09-21']);
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
         $this->request(Request::METHOD_POST, '/api/timeline-events', self::OTHER_GOOGLE_ID, ['date' => '2026-09-01', 'endDate' => '2026-09-30', 'text' => 'Travel to Quito']);
         self::assertResponseStatusCodeSame(Response::HTTP_CREATED);

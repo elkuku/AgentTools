@@ -64,11 +64,9 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         TokenInterface $token,
         string $firewallName
     ): RedirectResponse {
-        if ($targetPath = $this->getTargetPath(
-            $request->getSession(),
-            $firewallName
-        )
-        ) {
+        $targetPath = $this->getTargetPath($request->getSession(), $firewallName);
+
+        if (null !== $targetPath) {
             return new RedirectResponse($targetPath);
         }
 

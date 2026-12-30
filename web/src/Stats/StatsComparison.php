@@ -86,6 +86,6 @@ final readonly class StatsComparison
     /** Whole days between the two uploads. */
     public function days(): int
     {
-        return (int) $this->from->datetime->diff($this->to->datetime)->days;
+        return $this->from->datetime->diff($this->to->datetime)->days;
     }
 }

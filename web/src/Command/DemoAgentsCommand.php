@@ -170,6 +170,7 @@ final readonly class DemoAgentsCommand
 
     private function removeDemoAgents(): int
     {
+        /** @var list<User> $users */
         $users = $this->userRepository->createQueryBuilder('u')
             ->where('u.identifier LIKE :suffix')
             ->setParameter('suffix', '%'.self::IDENTIFIER_SUFFIX)
@@ -399,7 +400,7 @@ final readonly class DemoAgentsCommand
 
         $image = \imagescale($small, 100, 100, \IMG_NEAREST_NEIGHBOUR);
         \ob_start();
-        \imagejpeg($image ?: $small, null, 90);
+        \imagejpeg(false === $image ? $small : $image, null, 90);
 
         return 'data:image/jpeg;base64,'.\base64_encode((string) \ob_get_clean());
     }

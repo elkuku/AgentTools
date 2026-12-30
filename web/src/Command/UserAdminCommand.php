@@ -32,11 +32,12 @@ class UserAdminCommand extends UserAdminBaseCommand
         return UserRole::cases();
     }
 
-    /**
-     * @param User $user
-     */
     protected function setRole(UserInterface $user, string $role): User
     {
+        if (!$user instanceof User) {
+            throw new \InvalidArgumentException(\sprintf('Expected an instance of "%s", got "%s".', User::class, $user::class));
+        }
+
         return $user->setRole(UserRole::from($role));
     }
 }

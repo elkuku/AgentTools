@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -15,7 +17,8 @@ class StageTest extends WebTestCase
 
     protected function setUp(): void
     {
-        $this->stage = $_SERVER['APP_STAGE'] ?? null;
+        $stage = $_SERVER['APP_STAGE'] ?? null;
+        $this->stage = \is_string($stage) ? $stage : null;
     }
 
     protected function tearDown(): void

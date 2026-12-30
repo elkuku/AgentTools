@@ -148,6 +148,6 @@ final readonly class CustomMedalsJsonImporter
             return;
         }
 
-        $medals[$medal->group][$medal->key] = \is_int($value) ? $value : (string) $value;
+        $medals[$medal->group][$medal->key] = \is_int($value) || \is_string($value) ? $value : '';
     }
 }

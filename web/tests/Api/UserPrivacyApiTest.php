@@ -67,7 +67,7 @@ class UserPrivacyApiTest extends WebTestCase
         // By agent name, those without one last
         $agentNames = \array_map(static fn (array $member): mixed => $member['agentName'] ?? null, $members);
         self::assertSame(['AdminAgent', 'TestAgent'], \array_slice($agentNames, 0, 2));
-        self::assertSame([], \array_filter(\array_slice($agentNames, 2)));
+        self::assertSame([], \array_filter(\array_slice($agentNames, 2), static fn (mixed $name): bool => null !== $name));
 
         $agent = $byIdentifier['agent'];
         self::assertSame(['agent', 'latest_stats'], $agent['visibleParts']);

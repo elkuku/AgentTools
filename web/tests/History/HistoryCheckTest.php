@@ -42,7 +42,8 @@ class HistoryCheckTest extends TestCase
 
     protected function tearDown(): void
     {
-        \array_map(\unlink(...), \glob($this->directory.'/*') ?: []);
+        $files = \glob($this->directory.'/*');
+        \array_map(\unlink(...), false === $files ? [] : $files);
         \rmdir($this->directory);
     }
 
