@@ -5,6 +5,8 @@ includes:
 	- vendor/symplify/phpstan-rules/config/code-complexity-rules.neon
 	- vendor/phpstan/phpstan-phpunit/extension.neon
 	- vendor/phpstan/phpstan-strict-rules/rules.neon
+	- vendor/phpstan/phpstan-doctrine/extension.neon
+	- vendor/phpstan/phpstan-doctrine/rules.neon
 parameters:
     level: max
     paths:
@@ -20,6 +22,10 @@ parameters:
         analyseAndScan:
             - public/index.php
             - src/Kernel.php
+    doctrine:
+        objectManagerLoader: tests/object-manager.php
+        # New entities start empty; the database still requires these columns
+        allowNullablePropertyForRequiredField: true
     strictRules:
         # Tests call assertions as $this->assert...()
         dynamicCallOnStaticMethod: false

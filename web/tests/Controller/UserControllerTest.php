@@ -39,11 +39,7 @@ final class UserControllerTest extends WebTestCase
         $doctrine = self::getContainer()->get('doctrine');
         $this->manager = $doctrine->getManager();
 
-        /**
-         * @var EntityRepository<User> $repository
-         */
-        $repository = $this->manager->getRepository(User::class);
-        $this->userRepository = $repository;
+        $this->userRepository = $this->manager->getRepository(User::class);
 
         /**
          * @var User $user
