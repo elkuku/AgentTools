@@ -15,7 +15,9 @@ fun localProperty(name: String, default: String = ""): String =
 
 android {
     namespace = "com.elkuku.agenttools"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.elkuku.agenttools"
